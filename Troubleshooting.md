@@ -1,0 +1,1 @@
+Here we need to add examples for what is a good/bad genomes. Something along the lines of this page https://github.com/CDCgov/WDPB_CDS_PHL_Tools/tree/master/Crypto_DeconDB_Tool/Example_Stats
