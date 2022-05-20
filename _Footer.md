@@ -1,0 +1,1 @@
+**DISCLAIMER:** The identification methods used and the data summarized are for public health surveillance or investigational purposes only and must **NOT** be communicated to the patient, their care provider, or placed in the patient’s medical record. These results should **NOT** be used for diagnosis, treatment, or assessment of individual patient health or management.
