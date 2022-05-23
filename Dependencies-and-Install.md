@@ -7,7 +7,7 @@
 3. Download the pipeline and test it on a minimal dataset with a single command:
 
     ```console
-    nextflow run nf-core/quaisar -profile test,YOURPROFILE
+    nextflow run CDCgov/quaisar -profile test,YOURPROFILE
     ```
 
     Note that some form of configuration will be needed so that Nextflow knows how to fetch the required software. This is usually done in the form of a config profile (`YOURPROFILE` in the example command above). You can chain multiple config profiles in a comma-separated string.
@@ -20,7 +20,7 @@
 4. Start running your own analysis!
 
     ```console
-    nextflow run nf-core/quaisar -profile <docker/singularity/podman/shifter/charliecloud/conda/institute> --input samplesheet.csv
+    nextflow run CDCgov/quaisar -profile <docker/singularity/podman/shifter/charliecloud/conda/institute> --input samplesheet.csv
     ```
 # All the Details
 ## Install and Set up Dependencies
@@ -35,10 +35,11 @@ To install Nextflow run:
    mamba create -n nextflow -c bioconda -c conda-forge nf-core=2.2 nextflow=21.10.6 git=2.35.0 openjdk=8.0.312 graphviz
    ```
 
-Then you can activate the environment with:
-    ```console
-    conda activate nextflow
-    ```
+Then you can activate the environment with:  
+
+   ```console
+   conda activate nextflow
+   ```
 
 2. Choose a method to fetch software for full pipeline reproducibility and install that software
 
@@ -79,7 +80,7 @@ nextflow run CDCgov/Quaisar-H -profile singularity,test
 To test that the pipeline was installed and configured correctly run the following
 
    ```console
-   nextflow run nf-core/quaisar -profile test,YOURPROFILE
+   nextflow run CDCgov/quaisar -profile test,YOURPROFILE
    ```
 
 This command will run the pipeline on preloaded data. 
