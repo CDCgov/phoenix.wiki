@@ -1,6 +1,6 @@
 # Pipeline Summary:
 
-![Pipeline Workflow](https://github.com/DHQP/QuAISAR_Nextflow/blob/main/Q-H.png)
+![Pipeline Workflow](https://github.com/cdcent/Quaisar-H/blob/master/Q-H_Beta.png)
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
