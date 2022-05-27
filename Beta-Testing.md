@@ -1,8 +1,12 @@
-# Test 1 - Correct install and pipeline runs to completion
+# Beta Testing Process
+
+Thank you for your willingness to be a beta tester! The team appreciates the time and effort in helping to improve the pipeline. 
+
+## Test 1 - Correct install and pipeline runs to completion
 
 The goal of this first test is to determine if the instructions provided are sufficient for correct install. Please follow the instructions on the [Dependencies and install page](https://github.com/DHQP/QuAISAR_Nextflow/wiki/Dependencies-and-Install) and provide any feedback on wording, points of confusion or errors that you run into while going through this process. 
 
-# Test 2 - Download Samples from SRA and Run through pipeline
+## Test 2 - Download Samples from SRA and Run through pipeline
 
 Download the following samples and run them through the pipeline following the instructions in XXX. For this section please provide feedback on the following:
 
