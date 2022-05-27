@@ -2,10 +2,11 @@ You should have already set up your config file to make sure nextflow knows how 
 
 # Inputs
 
-QuAISAR-H can be started from multiple entry points which currently include:
-- Illumina paired-end reads
-- Already assembled contigs (make sure they meet DHQP QC metrics)
-- Reads from SRA
+QuAISAR-H currently only runs on Illumina paired-end reads. 
+
+# QuAISAR-H can be started from multiple entry points which currently include:
+# - Already assembled contigs (make sure they meet DHQP QC metrics)
+# - Reads from SRA
 
 Multiple samples can be run using a `samplesheet.csv` file
 
@@ -23,9 +24,9 @@ You will need to create a samplesheet with information about the samples you wou
 
 ### Full Samplesheet
 
-The pipeline will auto-detect whether a sample is single- or paired-end using the information provided in the samplesheet. The samplesheet can have as many columns as you desire, however, there is a strict requirement for the first 3 columns to match those defined in the table below.
+The samplesheet can have as many columns as you desire, however, there is a strict requirement for the first 3 columns to match those defined in the table below.
 
-A final samplesheet file consisting of both single- and paired-end data may look something like the one below. This is for 4 samples, where `TREATMENT_REP3` has been sequenced twice.
+A final samplesheet file consisting of paired-end data may look something like the one below.
 
 ```console
 sample,fastq_1,fastq_2
@@ -40,14 +41,14 @@ SAMPLE_3,AEG588A3_S3_L002_R1_001.fastq.gz,AEG588A3_S3_L002_R2_001.fastq.gz
 | `fastq_1`      | Full path to FastQ file for Illumina short reads 1. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
 | `fastq_2`      | Full path to FastQ file for Illumina short reads 2. File has to be gzipped and have the extension ".fastq.gz" or ".fq.gz".                                                             |
 
-An [example samplesheet](https://github.com/CDCgov/mycosnp-nf/blob/b4216fec5d1ec2e7d8b136539748c3623a02fb45/assets/samplesheet.csv) has been provided with the pipeline.
+An [example samplesheet](https://github.com/CDCgov/mycosnp-nf/blob/b4216fec5d1ec2e7d8b136539748c3623a02fb45/assets/samplesheet.csv) has been provided with the pipeline and can be used for testing. 
 
 ## Samplesheet Creation - Automated
 
 A script is available to create a samplesheet from a directory of fastq files. The script will search 1 directory deep and attempt to determine sample id names and pairing/multilane information and will automatically create a samplesheet. **Please review the samplesheet for accuracy before using it in the pipeline.**
 
 ```console
-mycosnp-nf/bin/mycosnp_full_samplesheet.sh <directory of fastq files> > new_samplesheet.csv
+quaisar/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 ```
 
 
