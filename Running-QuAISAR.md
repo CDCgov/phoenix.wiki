@@ -2,13 +2,7 @@ You should have already set up your config file to make sure nextflow knows how 
 
 # Inputs
 
-QuAISAR-H currently only runs on Illumina paired-end reads. 
-
-# QuAISAR-H can be started from multiple entry points which currently include:
-# - Already assembled contigs (make sure they meet DHQP QC metrics)
-# - Reads from SRA
-
-Multiple samples can be run using a `samplesheet.csv` file
+QuAISAR-H currently only runs on Illumina paired-end reads. Multiple samples can be run using a `samplesheet.csv` file
 
 ```console
 nextflow run CDCgov/quaisar -profile <docker/singularity/podman/shifter/charliecloud/conda/institute> --input samplesheet.csv
