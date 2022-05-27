@@ -1,1 +1,1 @@
-Put the links for one pagers and overall guidance here.
+When DHQP releases the updated overall guidance and one-pagers links for these documents will be found on this page.
