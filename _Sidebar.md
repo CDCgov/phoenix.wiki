@@ -20,5 +20,5 @@
   * [Troubleshooting](https://github.com/cdcent/Quaisar-H/wiki/Troubleshooting)
   * [Guidance](https://github.com/cdcent/Quaisar-H/wiki/Guidance)
   * [Contributing and Issues](https://github.com/cdcent/Quaisar-H/wiki/Contributing-and-Issues)
-  * [Requesting Changes](https://github.com/cdcent/Quaisar-H/wiki/Contributing-and-Issues#requesting-changes)
+    * [Requesting Changes](https://github.com/cdcent/Quaisar-H/wiki/Contributing-and-Issues#requesting-changes)
   * [Beta Testing](https://github.com/cdcent/Quaisar-H/wiki/Beta-Testing)
