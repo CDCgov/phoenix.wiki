@@ -7,7 +7,6 @@
     * [Testing Install](https://github.com/cdcent/Quaisar-H/wiki/Dependencies-and-Install#testing-install)
   * [Running QuAISAR](https://github.com/cdcent/Quaisar-H/wiki/Running-QuAISAR)
     * [Inputs](https://github.com/cdcent/Quaisar-H/wiki/Running-QuAISAR#inputs)
-      * [Utilizing QuAISAR-H from multiple entry points](https://github.com/cdcent/Quaisar-H/wiki/Running-QuAISAR#utilizing-quaisar-h-from-multiple-entry-points)
     * [Outputs](https://github.com/cdcent/Quaisar-H/wiki/Running-QuAISAR#outputs)
   * [Pipeline Overview](https://github.com/cdcent/Quaisar-H/wiki/Pipeline-Overview)
     * [QC](https://github.com/cdcent/Quaisar-H/wiki/Pipeline-Overview#qc)
