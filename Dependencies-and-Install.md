@@ -21,7 +21,7 @@
 
 5. Download `REFSEQ_20210820_Bacteria_complete.msh` from DHQPs FTP site. 
 
-6. Start running your own analysis!
+6. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
     ```console
     nextflow run CDCgov/phoenix -profile <docker/singularity/conda/institute> --input samplesheet.csv
