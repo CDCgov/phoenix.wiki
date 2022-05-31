@@ -1,11 +1,11 @@
-You should have already set up your config file to make sure nextflow knows how to run the programs within QuAISAR-H. If you haven't please review the [config set up portion of the install page](https://github.com/DHQP/QuAISAR_Nextflow/wiki/Dependencies-and-Install#configuration). 
+You should have already set up your config file to make sure nextflow knows how to run the programs within PHoeNIx . If you haven't please review the [config set up portion of the install page](https://github.com/DHQP/QuAISAR_Nextflow/wiki/Dependencies-and-Install#configuration). 
 
 # Inputs
 
-QuAISAR-H currently only runs on Illumina paired-end reads. Multiple samples can be run using a `samplesheet.csv` file
+PHoeNIx currently only runs on Illumina paired-end reads. Multiple samples can be run using a `samplesheet.csv` file
 
 ```console
-nextflow run CDCgov/quaisar -profile <docker/singularity/conda/institute> --input samplesheet.csv
+nextflow run CDCgov/phoenix -profile <docker/singularity/conda/institute> --input samplesheet.csv
 ```
 
 ## Samplesheet Input
@@ -42,11 +42,8 @@ An [example samplesheet](https://github.com/CDCgov/mycosnp-nf/blob/b4216fec5d1ec
 A script is available to create a samplesheet from a directory of fastq files. The script will search 1 directory deep and attempt to determine sample id names and pairing/multilane information and will automatically create a samplesheet. **Please review the samplesheet for accuracy before using it in the pipeline.**
 
 ```console
-quaisar/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
+phoenix/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 ```
-
-
-
 
 # Outputs
 
@@ -57,5 +54,5 @@ quaisar/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 To run Q-H on an HPC and submit jobs to a cluster you will need to make config file for your executor. We provide a [template](https://github.com/DHQP/QuAISAR_Nextflow/blob/main/conf/HPC_Template.config) in the conf folder to edit. Then run the program by running:
 
 ```console
-nextflow run CDCgov/quaisar -profile singularity,custom_HPC --input samplesheet.csv
+nextflow run CDCgov/phoenix -profile singularity,custom_HPC --input samplesheet.csv
 ```
