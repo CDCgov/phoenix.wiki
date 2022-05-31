@@ -19,7 +19,7 @@
 
 4. Download [mini Kraken2 V2 database](ftp://ftp.ccb.jhu.edu/pub/data/kraken2_dbs/old/minikraken2_v2_8GB_201904.tgz) and add the path to `k2db` parameter in the [nextflow.config](https://github.com/DHQP/QuAISAR_Nextflow/blob/ffbaa13eac72a586568010a7e8bec2a3e9cb2c01/nextflow.config#L30) file. This is an 8GB folder so depending on your internet speed this could take awhile. Remember to unzip this folder after downloading it to allow the PHoeNIx access to the files inside. You can unzip it by running `tar -xvzf minikraken2_v2_8GB_201904.tgz` in your terminal. 
 
-5. Download `REFSEQ_20210820_Bacteria_complete.msh` from DHQPs FTP site. 
+5. Download `REFSEQ_20210820_Bacteria_complete.msh` from DHQPs FTP site. <a href="ftp://ftp.cdc.gov/pub/QUAISAR-FTP/DB_versions.txt" download> here </a>
 
 6. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
