@@ -29,13 +29,13 @@ or report a bug, you can open an issue in this repository. Team members will res
 When submitting an issue please provide a reproducible example that will allow someone else to recreate your problem.
 
 There are some things you need to include to make your example reproducible: 
-1. What environment you are running the pipeline (i.e. HPC, local, cloud etc) in
-2. What version of the pipeline you are using
-3. The command that was run to cause the error
-- If you used a custom config file please provide it
-4. The text of the error itself - screen shots are great for this!
+1. What environment you are running the pipeline (i.e. HPC, local, cloud etc) in  
+2. What version of the pipeline you are using  
+3. The command that was run to cause the error  
+    - If you used a custom config file please provide it
+4. The text of the error itself - screen shots are great for this!  
 5. Include the files that caused the error (if the files contain sensitive information (PII) email HAISeq@cdc.gov with the title QH ISSUE #). 
-6. If you have done any internet sleuthing already please link to any relevant posts on the topic.
+6. If you have done any internet sleuthing already please link to any relevant posts on the topic.  
 
 ### Submit a pull request
 If you would like to contribute code, please submit a pull request. In order for us
@@ -48,4 +48,4 @@ to merge a pull request, it must:
 
 If you are thinking of submitting code for a feature please reach out before hand and let the team know via slack or email (HAISeq@cdc.gov).
 
-For further information or help, don't hesitate to get in touch on the [Slack #quaisar-h-dev channel](https://staph-b-dev.slack.com/channels/quaisar-h-dev).
+For further information or help, don't hesitate to get in touch on the [Slack #phoenix-dev channel](https://staph-b-dev.slack.com/channels/phoenix-h-dev).
