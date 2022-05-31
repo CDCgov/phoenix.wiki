@@ -5,7 +5,7 @@
     * [Configuration](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#configuration-for-cli-users)
     * [Installing PHoeNIx](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-phoenix)
     * [Testing Install](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#testing-install)
-  * [Running PHoeNIx](https://github.com/cdcent/phoenix/wiki/Running-QuAISAR)
+  * [Running PHoeNIx](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx)
     * [Inputs](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#inputs)
     * [Outputs](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#outputs)
     * [Running on a HPC](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#running-on-a-hpc)
