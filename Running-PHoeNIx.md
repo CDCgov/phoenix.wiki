@@ -47,7 +47,145 @@ phoenix/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 
 # Outputs
 
-**This portion should include a screenshot of the outputs and an explanation as to what they mean. Also, we should include a file tree image to show what files are produced by the pipeline.**
+The output of PHoeNIx is structured like the following: 
+
+📦results  
+ ┣ 📂2021GO-01830  
+ ┃ ┣ 📂ANI  
+ ┃ ┃ ┣ 📂mash_sketch  
+ ┃ ┃ ┃ ┣ 📜2021GO-01830.mash_stats  
+ ┃ ┃ ┃ ┗ 📜2021GO-01830.msh  
+ ┃ ┃ ┗ 📜2021GO-01830.ani.txt  
+ ┃ ┣ 📂Assembly  
+ ┃ ┃ ┣ 📜2021GO-01830.assembly.gfa.gz  
+ ┃ ┃ ┣ 📜2021GO-01830.contigs.fa.gz  
+ ┃ ┃ ┣ 📜2021GO-01830.scaffolds.fa.gz  
+ ┃ ┃ ┗ 📜2021GO-01830.spades.log  
+ ┃ ┣ 📂BUSCO  
+ ┃ ┃ ┣ 📜2021GO-01830-auto-busco.batch_summary.txt  
+ ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.2021GO-01830.scaffolds.fa.json  
+ ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.2021GO-01830.scaffolds.fa.txt  
+ ┃ ┃ ┣ 📜short_summary.specific.enterobacterales_odb10.2021GO-01830.scaffolds.fa.json  
+ ┃ ┃ ┗ 📜short_summary.specific.enterobacterales_odb10.2021GO-01830.scaffolds.fa.txt  
+ ┃ ┣ 📂assemblies500plus  
+ ┃ ┃ ┣ 📜2021GO-01830.formatted.scaffolds.fa.gz  
+ ┃ ┃ ┗ 📜2021GO-01830.reformat.log  
+ ┃ ┣ 📂fastp_singles  
+ ┃ ┃ ┣ 📜2021GO-01830.fastp.html  
+ ┃ ┃ ┣ 📜2021GO-01830.fastp.json  
+ ┃ ┃ ┣ 📜2021GO-01830_1.trim.fastq.gz  
+ ┃ ┃ ┗ 📜2021GO-01830_2.trim.fastq.gz  
+ ┃ ┣ 📂fastp_trimd  
+ ┃ ┃ ┣ 📜2021GO-01830.fastp.html  
+ ┃ ┃ ┣ 📜2021GO-01830.fastp.json  
+ ┃ ┃ ┣ 📜2021GO-01830.merged.fastq.gz  
+ ┃ ┃ ┣ 📜2021GO-01830_1.fail.fastq.gz  
+ ┃ ┃ ┣ 📜2021GO-01830_1.trim.fastq.gz  
+ ┃ ┃ ┣ 📜2021GO-01830_2.fail.fastq.gz  
+ ┃ ┃ ┗ 📜2021GO-01830_2.trim.fastq.gz  
+ ┃ ┣ 📂fastqc_stats  
+ ┃ ┃ ┣ 📜2021GO-01830_1_fastqc.html  
+ ┃ ┃ ┣ 📜2021GO-01830_1_fastqc.zip  
+ ┃ ┃ ┣ 📜2021GO-01830_2_fastqc.html  
+ ┃ ┃ ┗ 📜2021GO-01830_2_fastqc.zip  
+ ┃ ┣ 📂gamma_ar  
+ ┃ ┃ ┣ 📜2021GO-01830.gamma  
+ ┃ ┃ ┗ 📜2021GO-01830.psl  
+ ┃ ┣ 📂gamma_prep  
+ ┃ ┃ ┗ 📜2021GO-01830.formatted.scaffolds.fa  
+ ┃ ┣ 📂gamma_s  
+ ┃ ┃ ┣ 📜2021GO-01830.gamma  
+ ┃ ┃ ┗ 📜2021GO-01830.psl  
+ ┃ ┣ 📂hyper_virulence  
+ ┃ ┃ ┣ 📜2021GO-01830.gamma  
+ ┃ ┃ ┗ 📜2021GO-01830.psl  
+ ┃ ┣ 📂kraken2_asmbld  
+ ┃ ┃ ┣ 📜2021GO-01830.classified.fastq.gz  
+ ┃ ┃ ┣ 📜2021GO-01830.kraken2.classifiedreads.txt  
+ ┃ ┃ ┣ 📜2021GO-01830.kraken2.report.txt  
+ ┃ ┃ ┗ 📜2021GO-01830.unclassified.fastq.gz  
+ ┃ ┣ 📂kraken2_trimd  
+ ┃ ┃ ┣ 📜2021GO-01830.classified_1.fastq.gz  
+ ┃ ┃ ┣ 📜2021GO-01830.classified_2.fastq.gz  
+ ┃ ┃ ┣ 📜2021GO-01830.kraken2.classifiedreads.txt  
+ ┃ ┃ ┣ 📜2021GO-01830.kraken2.report.txt  
+ ┃ ┃ ┣ 📜2021GO-01830.unclassified_1.fastq.gz  
+ ┃ ┃ ┗ 📜2021GO-01830.unclassified_2.fastq.gz  
+ ┃ ┣ 📂mlst  
+ ┃ ┃ ┗ 📜2021GO-01830.tsv  
+ ┃ ┣ 📂quast  
+ ┃ ┃ ┗ 📜report.tsv  
+ ┃ ┣ 📂removedAdapters  
+ ┃ ┃ ┣ 📜2021GO-01830.bbduk.log  
+ ┃ ┃ ┣ 📜2021GO-01830_1.fastq.gz  
+ ┃ ┃ ┗ 📜2021GO-01830_2.fastq.gz  
+ ┃ ┗ 📂srst2  
+ ┃ ┃ ┣ 📜1085__blaIMP__blaIMP-27_NG_049191.1__03859__beta-lactam__NCBI.2021GO-01830__2021GO-01830.ResGANNCBI_20210507_srst2.pileup  
+ ┃ ┃ ┣ 📜124__sat2_gen__sat2_gen_NG_051936.1__05541__streptothricin__NCBI.2021GO-01830__2021GO-01830.ResGANNCBI_20210507_srst2.pileup  
+ ┃ ┃ ┣ 📜2021GO-01830__2021GO-01830.ResGANNCBI_20210507_srst2.pileup  
+ ┃ ┃ ┣ 📜2021GO-01830__2021GO-01830.ResGANNCBI_20210507_srst2.sorted.bam  
+ ┃ ┃ ┣ 📜2021GO-01830__fullgenes__ResGANNCBI_20210507_srst2__results.txt  
+ ┃ ┃ ┣ 📜2021GO-01830__genes__ResGANNCBI_20210507_srst2__results.txt  
+ ┃ ┃ ┣ 📜238__tet(59)__tet(59)_NG_056044.1__01798__tetracycline__NCBI.2021GO-01830__2021GO-01830.ResGANNCBI_20210507_srst2.pileup  
+ ┃ ┃ ┣ 📜486__aadA1__aadA1_NG_047327.1__03489__aminoglycoside__NCBI.2021GO-01830__2021GO-01830.ResGANNCBI_20210507_srst2.pileup  
+ ┃ ┃ ┣ 📜967__aadA15__aadA15_NG_047338.1__04467__aminoglycoside__NCBI.2021GO-01830__2021GO-01830.ResGANNCBI_20210507_srst2.pileup  
+ ┃ ┃ ┗ 📜970__aadA11__aadA11_NG_051873.1__03942__aminoglycoside__NCBI.2021GO-01830__2021GO-01830.ResGANNCBI_20210507_srst2.pileup  
+ ┣ 📂multiqc  
+ ┃ ┣ 📂multiqc_data  
+ ┃ ┃ ┣ 📜mqc_fastqc_per_base_n_content_plot_1.txt  
+ ┃ ┃ ┣ 📜mqc_fastqc_per_base_sequence_quality_plot_1.txt  
+ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_gc_content_plot_Counts.txt  
+ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_gc_content_plot_Percentages.txt  
+ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_quality_scores_plot_1.txt  
+ ┃ ┃ ┣ 📜mqc_fastqc_sequence_counts_plot_1.txt  
+ ┃ ┃ ┣ 📜mqc_fastqc_sequence_duplication_levels_plot_1.txt  
+ ┃ ┃ ┣ 📜mqc_fastqc_sequence_length_distribution_plot_1.txt  
+ ┃ ┃ ┣ 📜multiqc.log  
+ ┃ ┃ ┣ 📜multiqc_data.json  
+ ┃ ┃ ┣ 📜multiqc_fastqc.txt  
+ ┃ ┃ ┣ 📜multiqc_general_stats.txt  
+ ┃ ┃ ┗ 📜multiqc_sources.txt  
+ ┃ ┣ 📂multiqc_plots  
+ ┃ ┃ ┣ 📂pdf  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_base_n_content_plot_1.pdf  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_base_sequence_quality_plot_1.pdf  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_gc_content_plot_Counts.pdf  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_gc_content_plot_Percentages.pdf  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_quality_scores_plot_1.pdf  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_sequence_counts_plot_1.pdf  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_sequence_counts_plot_1_pc.pdf  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_sequence_duplication_levels_plot_1.pdf  
+ ┃ ┃ ┃ ┗ 📜mqc_fastqc_sequence_length_distribution_plot_1.pdf  
+ ┃ ┃ ┣ 📂png  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_base_n_content_plot_1.png  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_base_sequence_quality_plot_1.png  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_gc_content_plot_Counts.png  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_gc_content_plot_Percentages.png  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_quality_scores_plot_1.png  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_sequence_counts_plot_1.png  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_sequence_counts_plot_1_pc.png  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_sequence_duplication_levels_plot_1.png  
+ ┃ ┃ ┃ ┗ 📜mqc_fastqc_sequence_length_distribution_plot_1.png  
+ ┃ ┃ ┗ 📂svg  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_base_n_content_plot_1.svg  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_base_sequence_quality_plot_1.svg  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_gc_content_plot_Counts.svg  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_gc_content_plot_Percentages.svg  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_per_sequence_quality_scores_plot_1.svg  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_sequence_counts_plot_1.svg  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_sequence_counts_plot_1_pc.svg  
+ ┃ ┃ ┃ ┣ 📜mqc_fastqc_sequence_duplication_levels_plot_1.svg  
+ ┃ ┃ ┃ ┗ 📜mqc_fastqc_sequence_length_distribution_plot_1.svg  
+ ┃ ┗ 📜multiqc_report.html  
+ ┗ 📂pipeline_info  
+ ┃ ┣ 📜execution_report_2022-05-31_13-00-00.html  
+ ┃ ┣ 📜execution_timeline_2022-05-31_13-00-00.html  
+ ┃ ┣ 📜execution_trace_2022-05-31_13-00-00.txt  
+ ┃ ┣ 📜pipeline_dag_2022-05-31_13-00-00.svg  
+ ┃ ┣ 📜samplesheet.valid.csv    
+ ┃ ┗ 📜software_versions.yml   
+
+This is the case for running one sample.
 
 # Running on a HPC
 
