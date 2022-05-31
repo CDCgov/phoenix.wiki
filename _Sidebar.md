@@ -9,7 +9,7 @@
     * [Inputs](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#inputs)
     * [Outputs](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#outputs)
     * [Running on a HPC](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#running-on-a-hpc)
-  * [Pipeline Overview](https://github.com/cdcentphoenix/wiki/Pipeline-Overview)
+  * [Pipeline Overview](https://github.com/cdcent/phoenix/wiki/Pipeline-Overview)
     * [QC](https://github.com/cdcent/phoenix/wiki/Pipeline-Overview#qc)
     * [Analysis of Trimmed Reads](https://github.com/cdcent/phoenix/wiki/Pipeline-Overview#analysis-of-trimmed-reads)
     * [Analysis Using Trimmed Reads](https://github.com/cdcent/phoenix/wiki/Pipeline-Overview#analysis-using-trimmed-reads)
