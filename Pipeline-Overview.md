@@ -43,14 +43,13 @@
    - Trimmed coverage (total trimmed bases / assembly length)
    - Assembly ratio (assembly size / median genome size of species)
 
-## Analysis of Assembled Reads >= 500bps
+## Analysis of Assembled Scaffolds >= 500bps
 
-11. Assess assembly quality using [`QUAST`](https://github.com/ablab/quast)
-12. Assess genome assembly for completeness using [`BUSCO`](https://busco.ezlab.org/)
-13. A mash sketch is created with [`Mash`](https://mash.readthedocs.io/en/latest/sketches.html) and the `.msh` file is passed into [`FastANI`](https://github.com/ParBLiSS/FastANI) for increased speed in species ID.
-14. Measure the average nucleotide identity (between genomes) using [`FastANI`](https://github.com/ParBLiSS/FastANI) to determine species.
-15. Type multiple loci to characterized isolates of microbial species using [`MLST`](https://github.com/tseemann/mlst)
-16. AR genes, hypervirulence genes and plasmids are detected with [`GAMMA`](https://github.com/rastanton/GAMMA). DHQP has curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. 
+11. Assess genome assembly for completeness using [`BUSCO`](https://busco.ezlab.org/)
+12. A mash sketch is created with [`Mash`](https://mash.readthedocs.io/en/latest/sketches.html) and the `.msh` file is passed into [`FastANI`](https://github.com/ParBLiSS/FastANI) for increased speed in species ID.
+13. Measure the average nucleotide identity (between genomes) using [`FastANI`](https://github.com/ParBLiSS/FastANI) to determine species.
+14. Type multiple loci to characterized isolates of microbial species using [`MLST`](https://github.com/tseemann/mlst)
+15. AR genes, hypervirulence genes and plasmids are detected with [`GAMMA`](https://github.com/rastanton/GAMMA). DHQP has curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. 
   - The DHQP database includes genes from these AR gene databases: 
     - [AMRFinderPlus](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/)  
     - [ARG-ANNOT](http://backup.mediterranee-infection.com/arkotheque/client/ihumed/_depot_arko/articles/2041/arg-annot-v4-aa-may2018_doc.fasta)  
@@ -60,4 +59,4 @@
     - DHQP curated database of hypervirulence genes  
     - [PlasmidFinder](https://bitbucket.org/genomicepidemiology/plasmidfinder/src/master/)  
 
-17. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads it is run on the assembled reads using the same [MiniKraken2_v2_8GB](https://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads). This additional step allows us to check if any contamination made it into the assembly. 
+16. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads it is run on the assembled reads using the same [MiniKraken2_v2_8GB](https://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads). This additional step allows us to check if any contamination made it into the assembly. 
