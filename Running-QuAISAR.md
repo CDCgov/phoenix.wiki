@@ -52,7 +52,7 @@ quaisar/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 
 **This portion should include a screenshot of the outputs and an explanation as to what they mean. Also, we should include a file tree image to show what files are produced by the pipeline.**
 
-# Running on an HPC
+# Running on a HPC
 
 To run Q-H on an HPC and submit jobs to a cluster you will need to make config file for your executor. We provide a [template](https://github.com/DHQP/QuAISAR_Nextflow/blob/main/conf/HPC_Template.config) in the conf folder to edit. Then run the program by running:
 
