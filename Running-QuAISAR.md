@@ -5,7 +5,7 @@ You should have already set up your config file to make sure nextflow knows how 
 QuAISAR-H currently only runs on Illumina paired-end reads. Multiple samples can be run using a `samplesheet.csv` file
 
 ```console
-nextflow run CDCgov/quaisar -profile <docker/singularity/podman/shifter/charliecloud/conda/institute> --input samplesheet.csv
+nextflow run CDCgov/quaisar -profile <docker/singularity/conda/institute> --input samplesheet.csv
 ```
 
 ## Samplesheet Input
@@ -51,3 +51,11 @@ quaisar/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 # Outputs
 
 **This portion should include a screenshot of the outputs and an explanation as to what they mean. Also, we should include a file tree image to show what files are produced by the pipeline.**
+
+# Running on an HPC
+
+To run Q-H on an HPC and submit jobs to a cluster you will need to make config file for your executor. We provide a [template](https://github.com/DHQP/QuAISAR_Nextflow/blob/main/conf/HPC_Template.config) in the conf folder to edit. Then run the program by running:
+
+```console
+nextflow run CDCgov/quaisar -profile singularity,custom_HPC --input samplesheet.csv
+```
