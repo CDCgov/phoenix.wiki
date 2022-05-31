@@ -7,7 +7,7 @@
 3. [Download the pipeline](https://github.com/cdcent/Quaisar-H/wiki/Dependencies-and-Install#install-quaisar-h) and test it on a minimal dataset with a single command:
 
     ```console
-    nextflow run CDCgov/quaisar -profile test,YOURPROFILE
+    nextflow run CDCgov/phoenix -profile test,YOURPROFILE
     ```
 
     Note that some form of configuration will be needed so that Nextflow knows how to fetch the required software. This is usually done in the form of a config profile (`YOURPROFILE` in the example command above). You can chain multiple config profiles in a comma-separated string.
@@ -24,7 +24,7 @@
 6. Start running your own analysis!
 
     ```console
-    nextflow run CDCgov/quaisar -profile <docker/singularity/conda/institute> --input samplesheet.csv
+    nextflow run CDCgov/phoenix -profile <docker/singularity/conda/institute> --input samplesheet.csv
     ```
 # All the Details
 ## Install and Set up Dependencies
@@ -69,20 +69,20 @@ Configuration will be needed so that Nextflow knows how to fetch the required so
 - If you are using `conda`, it is highly recommended to use the [`NXF_CONDA_CACHEDIR` or `conda.cacheDir`](https://www.nextflow.io/docs/latest/conda.html) settings to store the environments in a central location for future pipeline runs.
 
 
-## Install QuAISAR-H
+## Install PHoeNIx
 
-There are a couple options for installing QuAISAR-H 
+There are a couple options for installing PHoeNIx
 
-1. Clone QuSAIAR-H github repo
+1. Clone PHoeNIx github repo
 
 ```console
-git clone https://github.com/CDCgov/Quaisar-H
+git clone https://github.com/CDCgov/phoenix 
 ```
 
-Alternatively, QuAISAR-H can be pulled from github and run directly like so:
+Alternatively, PHoeNIx can be pulled from github and run directly like so:
 
 ```console
-nextflow run CDCgov/Quaisar-H -profile singularity,test
+nextflow run CDCgov/phoenix -profile singularity,test
 ```
 
 ## Testing Install
@@ -90,7 +90,7 @@ nextflow run CDCgov/Quaisar-H -profile singularity,test
 To test that the pipeline was installed and configured correctly run the following
 
    ```console
-   nextflow run CDCgov/Quaisar-H -profile test,YOURPROFILE
+   nextflow run CDCgov/phoenix -profile test,YOURPROFILE
    ```
 
 This command will run the pipeline on preloaded data. 
