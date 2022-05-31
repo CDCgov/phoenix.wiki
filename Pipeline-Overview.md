@@ -1,6 +1,6 @@
 # Pipeline Summary:
 
-![Pipeline Workflow](https://github.com/cdcent/Quaisar-H/blob/master/Q-H_Beta.png)
+![Pipeline Workflow](https://github.com/cdcent/Quaisar-H/blob/master/PHoeNIx_workflow.png)
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
