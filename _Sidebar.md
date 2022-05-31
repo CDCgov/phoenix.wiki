@@ -8,6 +8,7 @@
   * [Running QuAISAR](https://github.com/cdcent/Quaisar-H/wiki/Running-QuAISAR)
     * [Inputs](https://github.com/cdcent/Quaisar-H/wiki/Running-QuAISAR#inputs)
     * [Outputs](https://github.com/cdcent/Quaisar-H/wiki/Running-QuAISAR#outputs)
+    * [Running on a HPC](https://github.com/cdcent/Quaisar-H/wiki/Running-QuAISAR#running-on-a-hpc)
   * [Pipeline Overview](https://github.com/cdcent/Quaisar-H/wiki/Pipeline-Overview)
     * [QC](https://github.com/cdcent/Quaisar-H/wiki/Pipeline-Overview#qc)
     * [Analysis of Trimmed Reads](https://github.com/cdcent/Quaisar-H/wiki/Pipeline-Overview#analysis-of-trimmed-reads)
