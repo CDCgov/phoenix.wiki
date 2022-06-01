@@ -19,11 +19,11 @@
 
 4. Download [mini Kraken2 V2 database](ftp://ftp.ccb.jhu.edu/pub/data/kraken2_dbs/old/minikraken2_v2_8GB_201904.tgz) and add the path to `k2db` parameter in the [nextflow.config](https://github.com/DHQP/QuAISAR_Nextflow/blob/ffbaa13eac72a586568010a7e8bec2a3e9cb2c01/nextflow.config#L30) file. This is an 8GB folder so depending on your internet speed this could take awhile. Remember to unzip this folder after downloading it to allow PHoeNIx access to the files inside. You can unzip it by running `tar -xvzf minikraken2_v2_8GB_201904.tgz` in your terminal. 
 
-5. To download the tarball of RefSEQ assemblies required for ANI comparisons (33Gbs):
+5. Download the tarball (type of zipped file) of RefSEQ assemblies required for ANI comparisons (33Gbs):
    - Email (@cdc.gov) to request access to the sharefile link (provide email address to send invite to)
-   - After the pipeline is setup, make a new folder named ANI in the assets/databases directory
-   - Download or copy the RefSEQ assemblies file(RefSEQ_ANI_220821.tar.gz) to this new folder location.
-   - Navigate to the new ANI folder and untar the file using 'tar xvfz RefSEQ_ANI_220821.tar.gz'
+   - After the pipeline is setup, make a new folder named ANI in the assets/databases directory of the pipeline. 
+   - Download or copy the RefSEQ assemblies file (`RefSEQ_ANI_220821.tar.gz`) to this new folder location.
+   - Navigate to the new ANI folder and untar the file using `tar xvfz RefSEQ_ANI_220821.tar.gz`.
 
 6. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
