@@ -13,7 +13,7 @@ The the pipeline takes in **Illumina paired-end reads** and was designed for use
 
 PHoeNIx generates several files that are compatible with downstream analytic tools, such as those for used for phylogenetic tree-building. PHoeNIx was been developed to support bioinformatics capacity in public health laboratories. This pipeline will be available to run on Terra (coming Fall 2022), Nextflow tower, CLI and is incorporated into the [StaPH-B toolkit](https://github.com/StaPH-B/staphb_toolkit) (coming Fall 2022). Broad distribution of this tool will enhance both local public health capacity and national efficiency in utilizing WGS data for HAI surveillance and investigation.
 
-This pipeline was developed in the [Division of Healthcare Quality Promotion](https://www.cdc.gov/ncezid/dhqp/index.html) at the CDC. For if you require assistance please contact CEMB at HAISeq@cdc.gov.
+This pipeline was developed in the [Division of Healthcare Quality Promotion](https://www.cdc.gov/ncezid/dhqp/index.html) at the CDC. For if you require assistance please contact CEMB at HAISeq@cdc.gov. You can also contact us in the [Slack #phoenix-dev channel](https://staph-b-dev.slack.com/channels/phoenix-h-dev).
 
 Credits: 
 * Maria Diaz [@MzDiaz824](https://github.com/MzDiaz824)
