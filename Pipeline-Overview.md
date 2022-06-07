@@ -22,10 +22,10 @@
    - Number of Q20/Q30 bases
    - Percent Q20/Q30 bases
 
-## Analysis Using Trimmed Reads
+## Analysis using Trimmed Reads
 
-5. Gene detection and allele calling for antibiotic resistance [`srst2`](https://github.com/katholt/srst2) in gene mode. DHQP has curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. 
-  - The DHQP database includes complete genes from these AR gene databases: 
+5. Gene detection and allele calling for antibiotic resistance (AR) [`srst2`](https://github.com/katholt/srst2) in gene mode. We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. 
+  - The curated AR gene database includes complete genes from these AR gene databases: 
     - [AMRFinderPlus](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/)  
     - [ARG-ANNOT](http://backup.mediterranee-infection.com/arkotheque/client/ihumed/_depot_arko/articles/2041/arg-annot-v4-aa-may2018_doc.fasta)  
     - [ResFinder](https://bitbucket.org/genomicepidemiology/resfinder_db/src/master/)  
@@ -49,14 +49,14 @@
 12. A mash sketch is created with [`Mash`](https://mash.readthedocs.io/en/latest/sketches.html) and the `.msh` file is passed into [`FastANI`](https://github.com/ParBLiSS/FastANI) for increased speed in species ID.
 13. Measure the average nucleotide identity (between genomes) using [`FastANI`](https://github.com/ParBLiSS/FastANI) to determine species.
 14. Type multiple loci to characterized isolates of microbial species using [`MLST`](https://github.com/tseemann/mlst)
-15. AR genes, hypervirulence genes and plasmids are detected with [`GAMMA`](https://github.com/rastanton/GAMMA). DHQP has curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. 
-  - The DHQP database includes genes from these AR gene databases: 
+15. AR genes, hypervirulence genes and plasmid markers are detected using [`GAMMA`](https://github.com/rastanton/GAMMA). We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. 
+  - The curated database includes genes from these AR gene databases: 
     - [AMRFinderPlus](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/)  
     - [ARG-ANNOT](http://backup.mediterranee-infection.com/arkotheque/client/ihumed/_depot_arko/articles/2041/arg-annot-v4-aa-may2018_doc.fasta)  
     - [ResFinder](https://bitbucket.org/genomicepidemiology/resfinder_db/src/master/) 
  
-  - The additional databases are used:
-    - DHQP curated database of hypervirulence genes  
+  - Additional databases are used:
+    - Database of hypervirulence genes from [Russo et al.](https://doi.org/10.1128/JCM.00776-18)    
     - [PlasmidFinder](https://bitbucket.org/genomicepidemiology/plasmidfinder/src/master/)  
 
-16. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads it is run on the assembled reads using the same [MiniKraken2_v2_8GB](https://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads). This additional step allows us to check if any contamination made it into the assembly. 
+16. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the assembled reads using the same [MiniKraken2_v2_8GB](https://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads) database. This additional step allows us to check if any contamination made it into the assembly. 
