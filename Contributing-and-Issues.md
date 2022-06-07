@@ -4,7 +4,7 @@ questions or doubts, don't be afraid to send them our way. We appreciate all
 contributions, and we are looking forward to fostering an open, transparent, and
 collaborative environment.
 
-Before contributing, we encourage you to also read or [LICENSE](https://github.com/CDCgov/template/blob/master/LICENSE),
+Before contributing, we encourage you to read [LICENSE](https://github.com/CDCgov/template/blob/master/LICENSE),
 [README](https://github.com/CDCgov/template/blob/master/README.md), and
 [code-of-conduct](https://github.com/CDCgov/template/blob/master/code-of-conduct.md)
 files, also found in this repository. If you have any inquiries or questions not
@@ -17,7 +17,7 @@ submitting a pull request you are agreeing to comply with this waiver of
 copyright interest.
 
 ## Requesting Changes
-Our pull request/merging process is designed to give the CDC DHQP Team 
+Our pull request/merging process is designed to give the CDC PHoeNIx Team 
 and others in our space an opportunity to consider and discuss any suggested
 changes. This policy affects all CDC spaces, both on-line and off, and all users
 are expected to abide by it.
@@ -26,7 +26,7 @@ are expected to abide by it.
 If you don't have specific language (code) to submit, but would like to suggest a change
 or report a bug, you can open an issue in this repository. Team members will respond to the issue as soon as possible.
 
-When submitting an issue please provide a reproducible example that will allow someone else to recreate your problem.
+When submitting an issue, please provide a reproducible example that will allow someone else to recreate your problem.
 
 There are some things you need to include to make your example reproducible: 
 1. What environment you are running the pipeline (i.e. HPC, local, cloud etc) in  
@@ -34,7 +34,7 @@ There are some things you need to include to make your example reproducible:
 3. The command that was run to cause the error  
     - If you used a custom config file please provide it
 4. The text of the error itself - screen shots are great for this!  
-5. Include the files that caused the error (if the files contain sensitive information (PII) email HAISeq@cdc.gov with the title QH ISSUE #). 
+5. Include the files that caused the error (if the files contain sensitive information (PII), email HAISeq@cdc.gov with the Subject "QH ISSUE #" _**BEFORE **_sharing anything to discuss appropriate next steps). 
 6. If you have done any internet sleuthing already please link to any relevant posts on the topic.  
 
 ### Submit a pull request
