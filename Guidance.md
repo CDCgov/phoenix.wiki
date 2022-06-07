@@ -1,1 +1,1 @@
-When DHQP releases the updated overall guidance and one-pagers links for these documents will be found on this page.
+When DHQP releases the updated overall guidance and one-pagers links for these documents will be found on this page. You will need SAMS access the links, if you need to request access please email XXX@cdc.gov.
