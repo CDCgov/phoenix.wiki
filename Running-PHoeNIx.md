@@ -10,7 +10,7 @@ nextflow run CDCgov/phoenix -profile <docker/singularity/conda/institute> --inpu
 
 ## Samplesheet Input
 
-You will need to create a samplesheet with information about the samples you would like to analyze before running the pipeline. Use the `--input` parameter to specify its location. It has to be a comma-separated file (csv) with at least 3 columns, and a header row as shown in the examples below. **DO NOT HAVE ANY SPACES IN THIS FILE**. Do make sure the paths are full paths and not relative. For best results use the automated samplesheet creation scripts described in the [automated section below](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-creation---automated). 
+You will need to create a samplesheet with information about the samples you would like to analyze before running the pipeline. Use the `--input` parameter to specify its location. It must be a comma-separated file (csv) with at least 3 columns and a header row, as shown in the examples below. **DO NOT HAVE ANY SPACES IN THIS FILE**. Do make sure the paths are full paths and not relative. For best results use the automated samplesheet creation scripts described in the [automated section below](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-creation---automated). 
 
 ```console
 --input '[path to samplesheet file]'
@@ -18,7 +18,7 @@ You will need to create a samplesheet with information about the samples you wou
 
 ### Full Samplesheet
 
-The samplesheet can have as many columns as you desire, however, there is a strict requirement for the first 3 columns to match those defined in the table below.
+The samplesheet can have as many columns as you desire; however, there is a strict requirement for the first 3 columns to match those defined in the table below.
 
 A final samplesheet file consisting of paired-end data may look something like the one below.
 
@@ -192,9 +192,9 @@ The output of PHoeNIx is structured like the following:
 
 This is the case for running one sample.
 
-# Running on a HPC
+# Running on a High-Performance Computing (HPC) Cluster 
 
-To run Q-H on an HPC and submit jobs to a cluster you will need to make config file for your executor. We provide a [template](https://github.com/DHQP/QuAISAR_Nextflow/blob/main/conf/HPC_Template.config) in the conf folder to edit. Then run the program by running:
+To run PHoeNIx on an HPC and submit jobs to a cluster you will need to make config file for your executor. We provide a [template](https://github.com/DHQP/QuAISAR_Nextflow/blob/main/conf/HPC_Template.config) in the conf folder to edit. Then run the program by running:
 
 ```console
 nextflow run CDCgov/phoenix -profile singularity,custom_HPC --input samplesheet.csv
