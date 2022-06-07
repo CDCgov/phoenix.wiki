@@ -1,4 +1,4 @@
-You should have already set up your config file to make sure nextflow knows how to run the programs within PHoeNIx . If you haven't please review the [config set up portion of the install page](https://github.com/DHQP/QuAISAR_Nextflow/wiki/Dependencies-and-Install#configuration). 
+You should have already set up your config file to make sure Nextflow knows how to run the programs within PHoeNIx. If you haven't already, please review the [config set up portion of the install page](https://github.com/DHQP/QuAISAR_Nextflow/wiki/Dependencies-and-Install#configuration). 
 
 # Inputs
 
