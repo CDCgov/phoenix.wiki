@@ -1,6 +1,6 @@
 # Beta Testing Process
 
-Thank you for your willingness to be a beta tester! The team appreciates the time and effort in helping to improve the pipeline. 
+Thank you for your willingness to be a PHoeNIx beta tester! The team appreciates the time and effort in helping to improve the pipeline. 
 
 ## Test 1 - Correct install and pipeline runs to completion
 
@@ -10,10 +10,10 @@ The goal of this first test is to determine if the instructions provided are suf
 
 Download the following samples and run them through the pipeline following the instructions in XXX. For this section please provide feedback on the following:
 
-- The process getting Q-H to run (what was your user experience?)
-- What the output looks like and are there other metrics/files you'd like?
+- The process getting PHoeNIx to run (What was your user experience?)
+- What the output looks like and are there other metrics/files you would like included?
 - What was the organism in each SRA?
-- Based on the QC guidance how would you categorize these samples (pass, fail, boarderline pass, boarderline fail). 
+- Based on the QC guidance how would you categorize these samples (pass, fail, borderline pass, borderline fail). 
 
 ## Downloading samples
 
