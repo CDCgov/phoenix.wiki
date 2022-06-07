@@ -39,7 +39,12 @@ An [example samplesheet](https://github.com/CDCgov/mycosnp-nf/blob/b4216fec5d1ec
 
 ## Samplesheet Creation - Automated
 
-A script is available to create a samplesheet from a directory of fastq files. The script will search 1 directory deep and attempt to determine sample id names and pairing/multilane information and will automatically create a samplesheet. **Please review the samplesheet for accuracy before using it in the pipeline.**
+A script is available to create a samplesheet from a directory of fastq files. The script will search 1 directory deep and attempt to determine sample id names and pairing/multilane information and will automatically create a samplesheet. 
+
+```diff
+- Please review the samplesheet for accuracy before using it in the pipeline.
+``` 
+
 
 ```console
 phoenix/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
