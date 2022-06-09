@@ -1,6 +1,6 @@
 # Beta Testing Process
 
-Thank you for your willingness to be a PHoeNIx beta tester! The team appreciates the time and effort in helping to improve the pipeline. As you go through each of these tests [submit issues on github](https://github.com/cdcent/phoenix/wiki/Contributing-and-Issues#open-an-issue-in-the-repository) for whatever problems you come across. 
+Thank you for your willingness to be a PHoeNIx beta tester! The team appreciates the time and effort in helping to improve the pipeline. As you go through each of these tests if you come across a bug submit and issue on this github repo following the [guidelines of what to include](https://github.com/cdcent/phoenix/wiki/Contributing-and-Issues#open-an-issue-in-the-repository). Any feedback you have on typos, wording, points of confusion etc. and the requested documents to be returned can be provided via email to HAISeq@cdc.gov with the subject line "Beta tester feedback". Just one email after all tests are run is sufficient, no need to write one per test. 
 
 ## Test 1 ✔️ - Correct install and pipeline runs to completion
 
@@ -8,7 +8,7 @@ The goal of this first test is to determine if the instructions provided are suf
 
 ## Test 2 🚀 - Download Samples from SRA and Run through pipeline
 
-Download the following samples and run them through the pipeline following the instructions in for [download and install](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install). For this section, after running the samples through the pipeline please provide feedback via email on the following:
+Download the following samples and run them through the pipeline following the instructions in for [download and install](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install). For this section, after running the samples through the pipeline please provide feedback via email (HAISeq@cdc.gov) on the following:
 
 - The process getting PHoeNIx to run (What was your user experience?)
   - Feedback on install/configure process. How long did it take to download database files?
