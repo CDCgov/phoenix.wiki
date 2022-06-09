@@ -11,8 +11,11 @@ The goal of this first test is to determine if the instructions provided are suf
 Download the following samples and run them through the pipeline following the instructions in XXX. For this section please provide feedback on the following:
 
 - The process getting PHoeNIx to run (What was your user experience?)
-- What the output looks like and are there other metrics/files you would like included?
+- Thoughts on the output looks like and are there other metrics/files you would like included?
 - What was the organism in each SRA?
+- Return `Phoenix_Output_Report.tsv`
+- Return nextflow reports?
+- Feedback on install/configure process. How long did it take to download database files?
 - Based on the QC guidance how would you categorize these samples (pass, fail, borderline pass, borderline fail). 
 
 ## Downloading samples
@@ -45,3 +48,4 @@ Once the files are downloaded you will need to convert the `.sra` to fastq forwa
 ```
 fastq-dump SRR11953697.sra --split-files
 ```
+## Test 3 - Throw everything at it...
