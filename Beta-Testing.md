@@ -54,6 +54,8 @@ fastq-dump SRR11953697.sra --split-files
 
 ## Test 3 🔥 - Throw everything at it...
 
-No, seriously run whatever HAI sequences you have laying around at it and see if it complains. 
+No, seriously run whatever HAI sequences you have laying around at it and see if it 💥. 
+
+## Follow up 
 
 After we receive your email/issues we will take some time (~week) to review the information before we ask for a meeting to debrief and discuss any questions/concerns/comments/affirmations you might have. Thanks again for participating and working to make public health better 💪!
