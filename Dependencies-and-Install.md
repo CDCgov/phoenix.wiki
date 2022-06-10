@@ -1,10 +1,20 @@
 # Quick Start
 
-1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`)
+1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`). **This will require a version of Anaconda to be installed on your system.**
 
-2. Install any of [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility; see [docs](https://nf-co.re/usage/configuration#basic-configuration-profiles))_
+    ```console
+   mamba create -n nextflow -c bioconda -c conda-forge nf-core=2.2 nextflow=21.10.6 git=2.35.0 openjdk=8.0.312 graphviz
+   ```
 
-3. Download [Kraken2 hash.k2b database](https://lomanlab.github.io/mockcommunity/mc_databases.html). This is an 32GB folder, so download time will be dependent on your internet speed. 
+2. Install [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility
+
+3. Clone the PHeoNIx Repository from GitHub
+
+    ```console
+    git clone https://github.com/CDCgov/phoenix
+    ```
+
+4. Download [Kraken2 hash.k2b database](https://lomanlab.github.io/mockcommunity/mc_databases.html). This is an 32GB folder, so download time will be dependent on your internet speed. **Do NOT try to drag and drop or otherwise add a local copy of your kraken2 database! This often results in pipeline failures due to faulty copying.**
   
     ```console
     cd ~./assets/databases
@@ -14,31 +24,43 @@
     wget -c https://refdb.s3.climb.ac.uk/kraken2-microbial/hash.k2d
     ```
 
-3. [Download the pipeline](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-quaisar-h) and test it on a minimal dataset with a single command:
+5. Email (@cdc.gov) to request access to the sharefile link and provide the email address to send invite to.
+
+6. Download the additional databases from the CDC sharefile link. You should be in the databases directory. If not, please change to the databases directory:
 
     ```console
-    nextflow run CDCgov/phoenix -profile test,YOURPROFILE
+    cd ~./assets/databases
     ```
 
-    Note that some form of configuration will be needed so that Nextflow knows how to fetch the required software. This is usually done in the form of a config profile (`YOURPROFILE` in the example command above). You can chain multiple config profiles in a comma-separated string.
+   Download the tarball (type of zipped file) of RefSEQ assemblies required for ANI comparisons (33Gbs):
+
+   - Download or copy the RefSeq assemblies file (`RefSEQ_ANI_220821.tar.gz`) to this new folder location
+   - Untar the file 
+
+    ```console
+    tar xvfz RefSEQ_ANI_220821.tar.gz
+    ```
+
+7. Activate the environment with:  
+
+   ```console
+   conda activate nextflow
+   ```
+
+8. Run PHeoNIx on a minimal dataset with a single command: (not sure if we are doing this yet)
+
+    ```console
+    nextflow run CDCgov/phoenix -profile singularity 
+    ```
 
     > * The pipeline comes with config profiles called `docker` and `singularity` which instruct the pipeline to use the named tool for software management. For example, `-profile test,docker`.
     > * Please check [nf-core/configs](https://github.com/nf-core/configs#documentation) to see if a custom config file to run nf-core pipelines already exists for your Institute. If so, you can simply use `-profile <institute>` in your command. This will enable either `docker` or `singularity` and set the appropriate execution settings for your local compute environment.
-    > * If you are using `singularity` and are persistently observing issues downloading Singularity images directly due to timeout or network issues, you can use the `--singularity_pull_docker_container` parameter to pull and convert the Docker image instead. Alternatively, you can use the [`nf-core download`](https://nf-co.re/tools/#downloading-pipelines-for-offline-use) command to download images first, before running the pipeline. Setting the [`NXF_SINGULARITY_CACHEDIR` or `singularity.cacheDir`](https://www.nextflow.io/docs/latest/singularity.html?#singularity-docker-hub) Nextflow options enables you to store and re-use the images from a central location for future pipeline runs.
+ 
 
-
-4. Download [mini Kraken2 V2 database](ftp://ftp.ccb.jhu.edu/pub/data/kraken2_dbs/old/minikraken2_v2_8GB_201904.tgz) and add the path to `k2db` parameter in the [nextflow.config](https://github.com/DHQP/QuAISAR_Nextflow/blob/ffbaa13eac72a586568010a7e8bec2a3e9cb2c01/nextflow.config#L30) file. This is an 8GB folder, so download time will be dependent on your internet speed. Remember to unzip this folder after downloading it to allow PHoeNIx access to the files inside. You can unzip it by running `tar -xvzf minikraken2_v2_8GB_201904.tgz` in your terminal. 
-
-5. Download the tarball (type of zipped file) of RefSEQ assemblies required for ANI comparisons (33Gbs):
-   - Email (@cdc.gov) to request access to the sharefile link (provide email address to send invite to)
-   - After PHoeNIx is setup, make a new folder named ANI in the assets/databases directory of the pipeline 
-   - Download or copy the RefSeq assemblies file (`RefSEQ_ANI_220821.tar.gz`) to this new folder location
-   - Navigate to the new ANI folder and untar the file using `tar xvfz RefSEQ_ANI_220821.tar.gz`
-
-6. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
+9. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
     ```console
-    nextflow run CDCgov/phoenix -profile <docker/singularity/institute> --input samplesheet.csv
+    nextflow run CDCgov/phoenix -profile singularity --input samplesheet.csv
     ```
 # All the Details
 ## Install and Set up Dependencies
@@ -59,10 +81,7 @@ Then you can activate the environment with:
    conda activate nextflow
    ```
 
-2. Choose a method (preferably Docker or Singularity) to fetch software for full pipeline reproducibility and install that software
-
-- [`Docker`](https://docs.docker.com/engine/installation/)  
-- [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/)  
+2. Install [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/)
 
 
 ## Configuration for command-line interface (CLI) users
@@ -95,7 +114,7 @@ git clone https://github.com/CDCgov/phoenix
 2. Alternatively, PHoeNIx can be pulled from github and run directly like so:
 
 ```console
-nextflow run CDCgov/phoenix -profile singularity,test
+nextflow run CDCgov/phoenix -profile singularity --input <path_to_samplesheet.csv>
 ```
 
 ## Testing Install
