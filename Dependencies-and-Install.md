@@ -4,6 +4,16 @@
 
 2. Install any of [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility; see [docs](https://nf-co.re/usage/configuration#basic-configuration-profiles))_
 
+3. Download [Kraken2 hash.k2b database](https://lomanlab.github.io/mockcommunity/mc_databases.html). This is an 32GB folder, so download time will be dependent on your internet speed. 
+  
+    ```console
+    cd ~./assets/databases
+    ```
+   
+    ```console
+    wget -c https://refdb.s3.climb.ac.uk/kraken2-microbial/hash.k2d
+    ```
+
 3. [Download the pipeline](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-quaisar-h) and test it on a minimal dataset with a single command:
 
     ```console
