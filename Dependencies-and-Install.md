@@ -79,7 +79,7 @@ Configuration will be needed so that Nextflow knows how to fetch the required so
      export NXF_SINGULARITY_CACHEDIR=/$PATH/Singularity_Containers
      export PATH
      ```
-    3. Here $PATH is the full path to here you want to store the folder. You can name `Singularity_Containers` folder whatever you want. You will need to restart your terminal or run `source ~/.bash_profile` to allow nextflow to see the new path. 
+    3. Here $PATH is the full path to where you want to store the folder. You can name `Singularity_Containers` folder whatever you want. You will need to restart your terminal or run `source ~/.bash_profile` to allow nextflow to see the new path. 
 
 
 ## Install PHoeNIx
