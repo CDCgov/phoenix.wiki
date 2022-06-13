@@ -8,31 +8,26 @@
 
 2. Install [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility
 
-3. Clone the PHeoNIx Repository from GitHub
+3. Clone the PHoeNIx Repository from GitHub
 
     ```console
     git clone https://github.com/CDCgov/phoenix
     ```
+4. Unzip mash sketch in assets folder:
 
-4. Download [Kraken2 hash.k2b database](https://lomanlab.github.io/mockcommunity/mc_databases.html). This is an 32GB folder, so download time will be dependent on your internet speed. **Do NOT try to drag and drop or otherwise add a local copy of your kraken2 database! This often results in pipeline failures due to faulty copying.**
-  
-    ```console
-    cd ~./assets/databases
-    ```
-   
-    ```console
-    wget -c https://refdb.s3.climb.ac.uk/kraken2-microbial/hash.k2d
-    ```
+```console
+gunzip phoenix/assets/databases/REFSEQ_20210820_Bacteria_complete.msh.gz
+```
 
-5. Email (@cdc.gov) to request access to the sharefile link and provide the email address to send invite to.
+5. Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.
 
-6. Download the additional databases from the CDC sharefile link. You should be in the databases directory. If not, please change to the databases directory:
+6. Download the `hash.k2d` file needed for kraken2 from the CDC sharefile link. At this time this is not downloadable via command line . You will need to downloaded the file and place it into into the databases directory. Please change to the databases directory:
 
     ```console
     cd ~./assets/databases
     ```
 
-   Download the tarball (type of zipped file) of RefSEQ assemblies required for ANI comparisons (33Gbs):
+<!--   Download the tarball (type of zipped file) of RefSEQ assemblies required for ANI comparisons (33Gbs):
 
    - Download or copy the RefSeq assemblies file (`RefSEQ_ANI_220821.tar.gz`) to this new folder location
    - Untar the file 
@@ -40,17 +35,18 @@
     ```console
     tar xvfz RefSEQ_ANI_220821.tar.gz
     ```
+--> 
 
-7. Activate the environment with:  
+7. Activate the nextflow environment with:  
 
    ```console
    conda activate nextflow
    ```
 
-8. Run PHeoNIx on a minimal dataset with a single command: (not sure if we are doing this yet)
+8. Run PHoeNIx on a minimal dataset with a single command:
 
     ```console
-    nextflow run CDCgov/phoenix -profile singularity 
+    nextflow run CDCgov/phoenix -profile singularity,test 
     ```
 
     > * The pipeline comes with config profiles called `docker` and `singularity` which instruct the pipeline to use the named tool for software management. For example, `-profile test,docker`.
