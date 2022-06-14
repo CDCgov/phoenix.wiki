@@ -118,7 +118,7 @@ nextflow run CDCgov/phoenix -profile singularity --input <path_to_samplesheet.cs
 To test that the pipeline was installed and configured correctly run the following
 
    ```console
-   nextflow run CDCgov/phoenix -profile test,YOURPROFILE
+   nextflow run CDCgov/phoenix -profile test,<singularity/docker/custom>
    ```
 
 This command will run the pipeline on preloaded data. If all goes well you should see some output that looks like this:
