@@ -4,11 +4,21 @@ Thank you for your willingness to be a PHoeNIx beta tester! The team appreciates
 
 ## Test 1 ✔️ - Correct install and pipeline runs to completion
 
-The goal of this first test is to determine if the instructions provided are sufficient for correct install. Please follow the instructions on the [Dependencies and install page](https://github.com/DHQP/QuAISAR_Nextflow/wiki/Dependencies-and-Install) and provide any feedback on wording, points of confusion or errors that you run into while going through this process. 
+The goal of this first test is to determine if the instructions provided are sufficient for correct install. Please follow the instructions on the [Dependencies and install page](https://github.com/DHQP/QuAISAR_Nextflow/wiki/Dependencies-and-Install) and [test your install](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#testing-install) with:
+
+   ```console
+   nextflow run CDCgov/phoenix -profile test,<singularity/docker/custom>
+   ```
+
+This command will run the pipeline on preloaded data. If all goes well you should see some output that looks like this:
+
+![run output](https://github.com/cdcent/phoenix/blob/master/Phoenix_run.PNG)
+
+Please provide any feedback on wording, points of confusion or errors that you run into while going through this process. 
 
 ## Test 2 🚀 - Download Samples from SRA and Run through pipeline
 
-Download the following samples and run them through the pipeline following the instructions in for [download and install](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install). For this section, after running the samples through the pipeline please provide feedback via email (HAISeq@cdc.gov) on the following:
+Download the following samples from SRA and run them through the pipeline following the instructions for [using --input to pass a samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#inputs) to PHoeNIx. For this section, after running the samples through the pipeline please provide feedback on the following:
 
 - The process getting PHoeNIx to run (What was your user experience?)
   - Feedback on install/configure process. How long did it take to download database files?
