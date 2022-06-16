@@ -16,13 +16,13 @@
 
 4. Unzip mash sketch in assets folder:
 
-```console
-gunzip phoenix/assets/databases/REFSEQ_20210820_Bacteria_complete.msh.gz
-```
+   ```console
+   gunzip phoenix/assets/databases/REFSEQ_20210820_Bacteria_complete.msh.gz
+   ```
 
 5. Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.
 
-6. Download the `hash.k2d` file needed for kraken2 from the CDC sharefile link. At this time this is not downloadable via command line . You will need to downloaded the file and place it into into the databases directory, <~./assets/databases>.
+6. Download the `hash.k2d` file needed for kraken2 from the CDC sharefile link. At this time this is not downloadable via command line . You will need to downloaded the file and place it into into the databases directory, `~./assets/databases`.
 
 7. Activate the nextflow environment with:  
 
