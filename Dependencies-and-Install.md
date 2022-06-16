@@ -6,13 +6,14 @@
    mamba create -n nextflow -c bioconda -c conda-forge nf-core=2.2 nextflow=21.10.6 git=2.35.0 openjdk=8.0.312 graphviz
    ```
 
-2. Install [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility
+2. Install [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility.
 
-3. Clone the PHoeNIx Repository from GitHub
+3. Clone the PHoeNIx Repository from GitHub.
 
     ```console
     git clone https://github.com/CDCgov/phoenix
     ```
+
 4. Unzip mash sketch in assets folder:
 
 ```console
@@ -21,21 +22,7 @@ gunzip phoenix/assets/databases/REFSEQ_20210820_Bacteria_complete.msh.gz
 
 5. Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.
 
-6. Download the `hash.k2d` file needed for kraken2 from the CDC sharefile link. At this time this is not downloadable via command line . You will need to downloaded the file and place it into into the databases directory. Please change to the databases directory:
-
-    ```console
-    cd ~./assets/databases
-    ```
-
-<!--   Download the tarball (type of zipped file) of RefSEQ assemblies required for ANI comparisons (33Gbs):
-
-   - Download or copy the RefSeq assemblies file (`RefSEQ_ANI_220821.tar.gz`) to this new folder location
-   - Untar the file 
-
-    ```console
-    tar xvfz RefSEQ_ANI_220821.tar.gz
-    ```
---> 
+6. Download the `hash.k2d` file needed for kraken2 from the CDC sharefile link. At this time this is not downloadable via command line . You will need to downloaded the file and place it into into the databases directory, <~./assets/databases>.
 
 7. Activate the nextflow environment with:  
 
