@@ -86,19 +86,27 @@ Configuration will be needed so that Nextflow knows how to fetch the required so
 
 ## Install PHoeNIx
 
-There are different options for installing PHoeNIx
+There are different options for running PHoeNIx
 
-1. Clone PHoeNIx github repo
+1. Install via cloning PHoeNIx github repo
 
 ```console
 git clone https://github.com/CDCgov/phoenix 
 ```
 
-2. Alternatively, PHoeNIx can be pulled from github and run directly like so:
+Then you can run it:
+
+```console
+nextflow run phoenix/main.nf -profile singularity --input <path_to_samplesheet.csv>
+```
+
+2. Alternatively, PHoeNIx run directly without cloning the repo like so:
 
 ```console
 nextflow run CDCgov/phoenix -profile singularity --input <path_to_samplesheet.csv>
 ```
+
+Running PHoeNIx this way means it will just pull the latest version on github to run. So if you want to run the same version every than cloning the repo is a better way to go.  
 
 ## Testing Install
 
