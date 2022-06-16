@@ -118,7 +118,7 @@ To test that the pipeline was installed and configured correctly run the followi
 
 This command will run the pipeline on preloaded data. If all goes well you should see some output that looks like this:
 
-![run output](https://github.com/cdcent/phoenix/blob/master/Phoenix_run.PNG)
+![run output](https://github.com/cdcent/phoenix/images/blob/master/images/Phoenix_run.PNG)
 
 
 
