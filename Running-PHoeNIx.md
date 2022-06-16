@@ -54,111 +54,97 @@ You can change the name of the `samplesheet.csv` above to anything you want.
 
 # Outputs
 
+## Output file structure
+
 The output of PHoeNIx is structured like the following: 
 
-📦results  
- ┣ 📂SRR13183128  
+📦results
+ ┣ 📂SRR17250615  
  ┃ ┣ 📂ANI  
- ┃ ┃ ┣ 📂fastANI   
- ┃ ┃ ┃ ┗ 📜SRR13183128.fastANI.txt  
+ ┃ ┃ ┣ 📂fastANI  
+ ┃ ┃ ┃ ┗ 📜SRR17250615.fastANI.txt  
  ┃ ┃ ┣ 📂mash_dist  
- ┃ ┃ ┃ ┣ 📜SRR13183128.txt  
- ┃ ┃ ┃ ┗ 📜SRR13183128_best_MASH_hits.txt  
- ┃ ┃ ┗ 📜SRR13183128.ani.txt  
+ ┃ ┃ ┃ ┣ 📜SRR17250615.txt  
+ ┃ ┃ ┃ ┗ 📜SRR17250615_best_MASH_hits.txt  
+ ┃ ┃ ┗ 📜SRR17250615.ani.txt  
  ┃ ┣ 📂Assembly  
- ┃ ┃ ┣ 📜SRR13183128.assembly.gfa.gz  
- ┃ ┃ ┣ 📜SRR13183128.bbmap_filtered.log  
- ┃ ┃ ┣ 📜SRR13183128.contigs.fa.gz  
- ┃ ┃ ┣ 📜SRR13183128.filtered.scaffolds.fa.gz  
- ┃ ┃ ┣ 📜SRR13183128.scaffolds.fa.gz  
- ┃ ┃ ┣ 📜SRR13183128.spades.log  
- ┃ ┃ ┗ 📜warnings.log  
+ ┃ ┃ ┣ 📜SRR17250615.assembly.gfa.gz  
+ ┃ ┃ ┣ 📜SRR17250615.bbmap_filtered.log  
+ ┃ ┃ ┣ 📜SRR17250615.contigs.fa.gz  
+ ┃ ┃ ┣ 📜SRR17250615.filtered.scaffolds.fa.gz  
+ ┃ ┃ ┣ 📜SRR17250615.renamed.scaffolds.fa.gz  
+ ┃ ┃ ┣ 📜SRR17250615.scaffolds.fa.gz  
+ ┃ ┃ ┗ 📜SRR17250615.spades.log  
  ┃ ┣ 📂BUSCO  
- ┃ ┃ ┣ 📜SRR13183128-auto-busco.batch_summary.txt  
- ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.SRR13183128.scaffolds.fa.json  
- ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.SRR13183128.scaffolds.fa.txt  
- ┃ ┃ ┣ 📜short_summary.specific.enterobacterales_odb10.SRR13183128.scaffolds.fa.json  
- ┃ ┃ ┗ 📜short_summary.specific.enterobacterales_odb10.SRR13183128.scaffolds.fa.txt  
- ┃ ┣ 📂fastp_singles  
- ┃ ┃ ┣ 📜SRR13183128_singles.fastp.html  
- ┃ ┃ ┗ 📜SRR13183128_singles.fastp.json  
+ ┃ ┃ ┣ 📜SRR17250615-auto-busco.batch_summary.txt  
+ ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.SRR17250615.filtered.scaffolds.fa.json  
+ ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.SRR17250615.filtered.scaffolds.fa.txt  
+ ┃ ┃ ┣ 📜short_summary.specific.enterobacterales_odb10.SRR17250615.filtered.scaffolds.fa.json  
+ ┃ ┃ ┗ 📜short_summary.specific.enterobacterales_odb10.SRR17250615.filtered.scaffolds.fa.txt  
  ┃ ┣ 📂fastp_trimd  
- ┃ ┃ ┣ 📜SRR13183128.fastp.html  
- ┃ ┃ ┣ 📜SRR13183128.fastp.json  
- ┃ ┃ ┣ 📜SRR13183128_1.fail.fastq.gz  
- ┃ ┃ ┣ 📜SRR13183128_1.trim.fastq.gz  
- ┃ ┃ ┣ 📜SRR13183128_2.fail.fastq.gz  
- ┃ ┃ ┣ 📜SRR13183128_2.trim.fastq.gz  
- ┃ ┃ ┣ 📜SRR13183128_raw_read_counts.txt  
- ┃ ┃ ┗ 📜SRR13183128_trimmed_read_counts.txt  
+ ┃ ┃ ┣ 📜SRR17250615.fastp.html  
+ ┃ ┃ ┣ 📜SRR17250615.fastp.json  
+ ┃ ┃ ┣ 📜SRR17250615.singles.fastq.gz  
+ ┃ ┃ ┣ 📜SRR17250615_1.trim.fastq.gz  
+ ┃ ┃ ┣ 📜SRR17250615_2.trim.fastq.gz  
+ ┃ ┃ ┣ 📜SRR17250615_raw_read_counts.txt  
+ ┃ ┃ ┣ 📜SRR17250615_singles.fastp.html  
+ ┃ ┃ ┣ 📜SRR17250615_singles.fastp.json  
+ ┃ ┃ ┗ 📜SRR17250615_trimmed_read_counts.txt  
  ┃ ┣ 📂fastqc_stats  
- ┃ ┃ ┣ 📜SRR13183128_1_fastqc.html  
- ┃ ┃ ┣ 📜SRR13183128_1_fastqc.zip  
- ┃ ┃ ┣ 📜SRR13183128_2_fastqc.html  
- ┃ ┃ ┗ 📜SRR13183128_2_fastqc.zip  
+ ┃ ┃ ┣ 📜SRR17250615_1_fastqc.html  
+ ┃ ┃ ┣ 📜SRR17250615_1_fastqc.zip  
+ ┃ ┃ ┣ 📜SRR17250615_2_fastqc.html  
+ ┃ ┃ ┗ 📜SRR17250615_2_fastqc.zip  
  ┃ ┣ 📂gamma_ar  
- ┃ ┃ ┣ 📜SRR13183128_ResGANNCBI_20210507_srst2.gamma  
- ┃ ┃ ┗ 📜SRR13183128_ResGANNCBI_20210507_srst2.psl  
+ ┃ ┃ ┣ 📜SRR17250615_ResGANNCBI_20210507_srst2.gamma  
+ ┃ ┃ ┗ 📜SRR17250615_ResGANNCBI_20210507_srst2.psl  
  ┃ ┣ 📂gamma_hv  
- ┃ ┃ ┣ 📜SRR13183128_Hyper_Virulence_20220414.gamma  
- ┃ ┃ ┗ 📜SRR13183128_Hyper_Virulence_20220414.psl  
+ ┃ ┃ ┣ 📜SRR17250615_HyperVirulence_20220414.gamma  
+ ┃ ┃ ┗ 📜SRR17250615_HyperVirulence_20220414.psl  
  ┃ ┣ 📂gamma_pf  
- ┃ ┃ ┣ 📜SRR13183128_PF-Replicons_20220414.gamma  
- ┃ ┃ ┗ 📜SRR13183128_PF-Replicons_20220414.psl  
+ ┃ ┃ ┣ 📜SRR17250615_PF-Replicons_20220414.gamma  
+ ┃ ┃ ┗ 📜SRR17250615_PF-Replicons_20220414.psl  
  ┃ ┣ 📂kraken2_asmbld  
  ┃ ┃ ┣ 📂krona  
- ┃ ┃ ┃ ┗ 📜SRR13183128_asmbld.html  
- ┃ ┃ ┣ 📜SRR13183128.classified.fastq.gz  
- ┃ ┃ ┣ 📜SRR13183128.kraken2_asmbld.classifiedreads.txt  
- ┃ ┃ ┣ 📜SRR13183128.kraken2_asmbld.report.txt  
- ┃ ┃ ┣ 📜SRR13183128.mpa  
- ┃ ┃ ┗ 📜SRR13183128.unclassified.fastq.gz  
+ ┃ ┃ ┃ ┣ 📜SRR17250615_asmbld.html  
+ ┃ ┃ ┃ ┗ 📜SRR17250615_asmbld.krona  
+ ┃ ┃ ┣ 📜SRR17250615.asmbld_summary.txt  
+ ┃ ┃ ┣ 📜SRR17250615.classified.fastq.gz  
+ ┃ ┃ ┣ 📜SRR17250615.kraken2_asmbld.classifiedreads.txt  
+ ┃ ┃ ┣ 📜SRR17250615.kraken2_asmbld.report.txt  
+ ┃ ┃ ┣ 📜SRR17250615.mpa  
+ ┃ ┃ ┗ 📜SRR17250615.unclassified.fastq.gz  
  ┃ ┣ 📂kraken2_asmbld_weighted  
  ┃ ┃ ┣ 📂krona  
- ┃ ┃ ┃ ┗ 📜SRR13183128_wtasmbld.html  
- ┃ ┃ ┣ 📜SRR13183128.summary.txt  
- ┃ ┃ ┗ 📜SRR13183128_weighted_report.txt  
+ ┃ ┃ ┃ ┣ 📜SRR17250615_wtasmbld.html  
+ ┃ ┃ ┃ ┗ 📜SRR17250615_wtasmbld.krona  
+ ┃ ┃ ┣ 📜SRR17250615.kraken2_wtasmbld.report.txt  
+ ┃ ┃ ┗ 📜SRR17250615.wtasmbld_summary.txt  
  ┃ ┣ 📂kraken2_trimd  
  ┃ ┃ ┣ 📂krona  
- ┃ ┃ ┃ ┗ 📜SRR13183128_trimd.html  
- ┃ ┃ ┣ 📜SRR13183128.classified_1.fastq.gz  
- ┃ ┃ ┣ 📜SRR13183128.classified_2.fastq.gz  
- ┃ ┃ ┣ 📜SRR13183128.kraken2_trimd.classifiedreads.txt  
- ┃ ┃ ┣ 📜SRR13183128.kraken2_trimd.report.txt  
- ┃ ┃ ┣ 📜SRR13183128.mpa  
- ┃ ┃ ┣ 📜SRR13183128.unclassified_1.fastq.gz  
- ┃ ┃ ┗ 📜SRR13183128.unclassified_2.fastq.gz  
+ ┃ ┃ ┃ ┣ 📜SRR17250615_trimd.html  
+ ┃ ┃ ┃ ┗ 📜SRR17250615_trimd.krona  
+ ┃ ┃ ┣ 📜SRR17250615.classified_1.fastq.gz  
+ ┃ ┃ ┣ 📜SRR17250615.classified_2.fastq.gz  
+ ┃ ┃ ┣ 📜SRR17250615.kraken2_trimd.classifiedreads.txt  
+ ┃ ┃ ┣ 📜SRR17250615.kraken2_trimd.report.txt  
+ ┃ ┃ ┣ 📜SRR17250615.mpa  
+ ┃ ┃ ┣ 📜SRR17250615.trimd_summary.txt  
+ ┃ ┃ ┣ 📜SRR17250615.unclassified_1.fastq.gz  
+ ┃ ┃ ┗ 📜SRR17250615.unclassified_2.fastq.gz  
  ┃ ┣ 📂mlst  
- ┃ ┃ ┗ 📜SRR13183128.tsv  
+ ┃ ┃ ┗ 📜SRR17250615.tsv  
  ┃ ┣ 📂quast  
- ┃ ┃ ┗ 📜SRR13183128_report.tsv  
+ ┃ ┃ ┗ 📜SRR17250615_report.tsv  
  ┃ ┣ 📂removedAdapters  
- ┃ ┃ ┗ 📜SRR13183128.bbduk.log  
+ ┃ ┃ ┗ 📜SRR17250615.bbduk.log  
  ┃ ┣ 📂srst2  
- ┃ ┃ ┣ 📜1160__qnrB2__qnrB2_NG_050480.1__06200__quinolone__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜1210__catA2__catA2_NG_047596.1__00164__phenicol__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜1263__aac(6')__aac(6')-IIc_NG_047273.1__04893__aminoglycoside__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜1491__arr__arr-269927220_NG_047480.1__03781__rifamycin__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜1518__ble__ble-MBL_NG_047559.1__05909__bleomycin__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜1519__qacEdelta1__qacEdelta1_NG_048042.1__05908__quaternary__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜192__ere(A)__ere(A)_NG_047763.1__03540__macrolide__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜214__ere(A)__ere(A)_NG_047764.1__03063__macrolide__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜345__blaACT__blaACT-7_NG_048630.1__00052__beta-lactam__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜356__blaACT__blaACT-56_NG_061415.1__05940__beta-lactam__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜595__blaSHV__blaSHV-39_AY150585__04999__Beta-Lactamase__ARGANNOT.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜664__sul1__sul1_NG_048082.1__04214__sulfonamide__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜688__blaSHV__blaSHV-12_NG_050590.1__00491__beta-lactam__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜767__sul2__sul2_NG_051852.1__04662__sulfonamide__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜883__aadA2__aadA2_NG_051846.1__04091__aminoglycoside__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜906__aac(3)__aac(3)-IIg_NG_047231.1__03587__aminoglycoside__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜96__mcr__mcr-9.1_MK070339.1__00225__colistin__NCBI.SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.pileup  
- ┃ ┃ ┣ 📜SRR13183128__SRR13183128.ResGANNCBI_20210507_srst2.sorted.bam  
- ┃ ┃ ┣ 📜SRR13183128__fullgenes__ResGANNCBI_20210507_srst2__results.txt  
- ┃ ┃ ┗ 📜SRR13183128__genes__ResGANNCBI_20210507_srst2__results.txt  
- ┃ ┣ 📜SRR13183128.tax  
- ┃ ┣ 📜SRR13183128_Assembly_ratio_20210819.txt  
- ┃ ┗ 📜SRR13183128_summaryline.csv  
+ ┃ ┃ ┗ 📜SRR17250615__fullgenes__ResGANNCBI_20210507_srst2__results.txt  
+ ┃ ┣ 📜SRR17250615.synopsis  
+ ┃ ┣ 📜SRR17250615.tax  
+ ┃ ┣ 📜SRR17250615_Assembly_ratio_20210819.txt  
+ ┃ ┗ 📜SRR17250615_summaryline.tsv  
  ┣ 📂multiqc  
  ┃ ┣ 📂multiqc_data  
  ┃ ┃ ┣ 📜mqc_fastqc_per_base_n_content_plot_1.txt  
@@ -207,15 +193,56 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┃ ┗ 📜mqc_fastqc_sequence_length_distribution_plot_1.svg  
  ┃ ┗ 📜multiqc_report.html  
  ┣ 📂pipeline_info  
- ┃ ┣ 📜execution_report_2022-06-13_18-18-01.html  
- ┃ ┣ 📜execution_timeline_2022-06-13_18-18-01.html  
- ┃ ┣ 📜execution_trace_2022-06-13_18-18-01.txt  
- ┃ ┣ 📜pipeline_dag_2022-06-13_18-18-01.svg  
+ ┃ ┣ 📜execution_report_2022-06-16_09-34-32.html  
+ ┃ ┣ 📜execution_timeline_2022-06-16_09-34-32.html  
+ ┃ ┣ 📜execution_trace_2022-06-16_09-22-14.txt  
+ ┃ ┣ 📜execution_trace_2022-06-16_09-24-08.txt  
+ ┃ ┣ 📜execution_trace_2022-06-16_09-26-27.txt  
+ ┃ ┣ 📜execution_trace_2022-06-16_09-34-32.txt  
+ ┃ ┣ 📜pipeline_dag_2022-06-16_09-34-32.svg  
  ┃ ┣ 📜samplesheet.valid.csv  
  ┃ ┗ 📜software_versions.yml  
- ┗ 📜Phoenix_Output_Report.tsv   
+ ┗ 📜Phoenix_Output_Report.tsv  
 
 This is the file tree for running one sample.
+
+## Output Overview
+
+The pipeline is built using [Nextflow](https://www.nextflow.io/) and processes data using the following steps:
+
+* Add other steps...  
+* [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
+* [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
+
+### MultiQC
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `multiqc/`
+    * `multiqc_report.html`: a standalone HTML file that can be viewed in your web browser.
+    * `multiqc_data/`: directory containing parsed statistics from the different tools used in the pipeline.
+    * `multiqc_plots/`: directory containing static images from the report in various formats.
+
+</details>
+
+[MultiQC](http://multiqc.info) is a visualization tool that generates a single HTML report summarising all samples in your project. Most of the pipeline QC results are visualised in the report and further statistics are available in the report data directory.
+
+Results generated by MultiQC collate pipeline QC from supported tools e.g. FastQC. The pipeline has special steps which also allow the software versions to be reported in the MultiQC output for future traceability. For more information about how to use MultiQC reports, see <http://multiqc.info>.
+
+### Pipeline information
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `pipeline_info/`
+    * Reports generated by Nextflow: `execution_report.html`, `execution_timeline.html`, `execution_trace.txt` and `pipeline_dag.dot`/`pipeline_dag.svg`.
+    * Reports generated by the pipeline: `pipeline_report.html`, `pipeline_report.txt` and `software_versions.yml`. The `pipeline_report*` files will only be present if the `--email` / `--email_on_fail` parameter's are used when running the pipeline.
+    * Reformatted samplesheet files used as input to the pipeline: `samplesheet.valid.csv`.
+
+</details>
+
+[Nextflow](https://www.nextflow.io/docs/latest/tracing.html) provides excellent functionality for generating various reports relevant to the running and execution of the pipeline. This will allow you to troubleshoot errors with the running of the pipeline, and also provide you with other information such as launch commands, run times and resource usage.
 
 # Running on a High-Performance Computing (HPC) Cluster 
 
