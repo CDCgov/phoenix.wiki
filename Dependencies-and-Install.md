@@ -3,8 +3,8 @@
 1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`). **This will require a version of Anaconda to be installed on your system.**
 
     ```console
-   mamba create -n nextflow -c bioconda -c conda-forge nf-core=2.2 nextflow=21.10.6 git=2.35.0 openjdk=8.0.312 graphviz
-   ```
+    mamba create -n nextflow -c bioconda -c conda-forge nf-core=2.2 nextflow=21.10.6 git=2.35.0 openjdk=8.0.312 graphviz
+    ```
 
 2. Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility.
 
@@ -30,11 +30,13 @@
    conda activate nextflow
    ```
 
-8. Run PHoeNIx on a minimal dataset with a single command:
+8. Run PHoeNIx on a test sample loaded with the package with a single command:
 
     ```console
     nextflow run CDCgov/phoenix -profile singularity,test 
     ```
+
+Note that we aren't cloning (downloading) the repo with this command just pulling directly. See [below](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-phoenix) for how to clone and have the software locally. 
 
     > * The pipeline comes with config profiles called `docker` and `singularity` which instruct the pipeline to use the named tool for software management. For example, `-profile test,docker`.
     > * Please check [nf-core/configs](https://github.com/nf-core/configs#documentation) to see if a custom config file to run nf-core pipelines already exists for your Institute. If so, you can simply use `-profile <institute>` in your command. This will enable either `docker` or `singularity` and set the appropriate execution settings for your local compute environment.
@@ -45,12 +47,19 @@
     ```console
     nextflow run CDCgov/phoenix -profile singularity --input samplesheet.csv
     ```
+
 # All the Details
 ## Install and Set up Dependencies
 
 1. [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`)
 
 A good way to install Nextflow is with conda or [mamba](https://anaconda.org/conda-forge/mamba). Mamba is much faster so we would recommend that. This will require installation of Anaconda first. A short tutorial on Anaconda and its set up can be found [here](https://jvhagey.github.io/Tutorials/mydoc_Installation.html). 
+
+If you need mamba installed and you already have anaconda on your system run:
+
+   ```console
+   conda install -c conda-forge mamba
+   ```
 
 To install Nextflow run:
 
@@ -64,8 +73,13 @@ Then you can activate the environment with:
    conda activate nextflow
    ```
 
-2. Install [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/)
+   ```diff
+   - You will run PHoeNIx from inside this environment!
+   ```
 
+2. Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/)
+
+Now you are ready to [install and run](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-phoenix) phoenix with the instructions below. 
 
 ## Configuration for command-line interface (CLI) users
 
@@ -90,21 +104,21 @@ There are different options for running PHoeNIx
 
 1. Install via cloning PHoeNIx github repo
 
-```console
-git clone https://github.com/CDCgov/phoenix 
-```
+   ```console
+   git clone https://github.com/CDCgov/phoenix 
+   ```
 
-Then you can run it:
+   Then you can run it (make sure you activate your environment first!):
 
-```console
-nextflow run phoenix/main.nf -profile singularity --input <path_to_samplesheet.csv>
-```
+   ```console
+   nextflow run phoenix/main.nf -profile singularity --input <path_to_samplesheet.csv>
+   ```
 
 2. Alternatively, PHoeNIx run directly without cloning the repo like so:
 
-```console
-nextflow run CDCgov/phoenix -profile singularity --input <path_to_samplesheet.csv>
-```
+   ```console
+   nextflow run CDCgov/phoenix -profile singularity --input <path_to_samplesheet.csv>
+   ```
 
 Running PHoeNIx this way means it will just pull the latest version on github to run. So if you want to run the same version every than cloning the repo is a better way to go.  
 
