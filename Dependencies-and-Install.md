@@ -134,7 +134,7 @@ This command will run the pipeline on preloaded data. If all goes well you shoul
 
 ![run output](https://github.com/cdcent/phoenix/blob/master/images/Phoenix_run.PNG)
 
-As you can see from the screenshot this takes ~30-40mins to run 🐢. This is because the test is limited to 2 cpus. If you want to speed it up into 🐇 mode go into [phoenix/conf/test.config](https://github.com/cdcent/phoenix/blob/master/conf/test.config) and increase the `max_cpus` parameter and save the file before running. Running with the `--input` parameter samples take ~17mins to run currently. 
+As you can see from the screenshot this takes ~30-40mins to run 🐢. This is because the test is limited to 2 cpus. If you want to speed it up into 🐇 mode go into [phoenix/conf/test.config](https://github.com/cdcent/phoenix/blob/master/conf/test.config) and increase the `max_cpus` parameter and save the file before running. 
 
 
 
