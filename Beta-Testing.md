@@ -12,7 +12,7 @@ The goal of this first test is to determine if the instructions provided are suf
 
 This command will run the pipeline on preloaded data. If all goes well you should see some output that looks like this:
 
-![run output](https://github.com/cdcent/phoenix/blob/master/Phoenix_run.PNG)
+![run output](https://github.com/cdcent/phoenix/blob/master/images/Phoenix_run.PNG)
 
 Please provide any feedback on wording, points of confusion or errors that you run into while going through this process. 
 
@@ -64,7 +64,7 @@ fastq-dump SRR11953697.sra --split-files
 
 ## Test 3 🔥 - Throw everything at it...
 
-No, seriously run whatever HAI sequences you have laying around at it and see if it 💥. 
+No, seriously run whatever HAI sequences you have laying around through PHoeNIx and see if it 💥. 
 
 ## Follow up 
 
