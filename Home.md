@@ -20,4 +20,4 @@ Credits:
 * Nick Vlachos [@nvlachos](https://github.com/nvlachos)
 * Jill Hagey [@jvhagey](jvhagey.github.io)
 * Rich Stanton [@astanton](https://github.com/rastanton)
-* Alyssa Kent [@alyssagkent](https://github.com/alyssagkent)
+* Alyssa Kent [@Alyssa-Kent](https://github.com/Alyssa-Kent)
