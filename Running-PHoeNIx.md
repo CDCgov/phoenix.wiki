@@ -220,12 +220,12 @@ The following are an explanations of the files that are output:
   * [kraken2_trimd](#kraken2_trimd) - Output of Kraken2 run on trimmed reads and Krona plots
   * [kraken2_asmbld](#kraken2_asmbld) - Output of Kraken2 run on the assembly and Krona plots
   * [kraken2_asmbld_weighted](#kraken2_asmbld_weighted) - Output of Kraken2 run on the assembly weighted by sequence length and Krona plots
-* [mlst](#mlst) - 
+* [mlst](#mlst) - Output of MLST scans for assembly files against traditional PubMLST typing schemes
 * [quast](#quast) - Assembly QC metrics
 * [removedAdapters](#removedAdapters) - Output of BBDUK step to remove adapters
 * [srst2](#srst2) - 
-* [Sample Specific Files](#samples_pecifc_files) -
-* [Run Specific Files] - 
+* [Sample Specific Files](#samples_specifc_files) - Files that summarize the results for a sample 
+* [Run Specific Files] - A file that summarize
 * [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 * [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -457,7 +457,17 @@ HYPERVIRULENCE                : SUCCESS  : No hypervirulence genes were found fr
 ---------- SRR17250615 completed as WARNING ----------
 ```
 
-* `*.tax`: 
+* `*.tax`: This file contains the best taxa id. This is an example output:
+```
+(ANI_REFSEQ)-99.83%ID-93.46%COV-SRR13183128.fastANI.txt
+D:	Bacteria
+P:	Proteobacteria
+C:	Gammaproteobacteria
+O:	Enterobacterales
+F:	Enterobacteriaceae
+G:	Enterobacter
+s:	cloacae
+```
 
 * `*_Assembly_ratio_20210819.txt`: This file contains information on the assembly ratio and standard dev for the sample. This is an example output:
 ```
@@ -470,6 +480,15 @@ Expected_length: 4980531
 Ratio: 1.0276
 ``` 
 * `*_summaryline.tsv`: This is a one line summary that contains the columns: ID, Coverage, Genome_Length, Assembly_Ratio_(STDev), #_of_Contigs, Species, MLST_Scheme, MLST, GC_%, Beta_Lactam_Resistance_Genes, Other_AR_Genes, Hypervirulence_Genes. This will be combined together later for a full summary. 
+
+</details>
+
+### Run Specific Files
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `Phoenix_Output_Report.tsv`: A file that is a combination of all `*_summaryline.tsv` files that is a good overview of the entire run. 
 
 </details>
 
