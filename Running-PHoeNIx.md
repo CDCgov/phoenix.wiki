@@ -203,27 +203,29 @@ The output of PHoeNIx is structured like the following:
 
 This is the file tree for running one sample.
 
-## Output Overview
+## Output File Overview
 
 The following are an explanations of the files that are output:
  
 * [ANI](#ani) - Output of FastANI and Mash dist
 * [Assembly](#assembly) - Assembly output from SPADes and filtering/header renaming steps. 
 * [BUSCO](#busco) - 
-* [fastp_trimd](#fastp) - 
+* [fastp_trimd](#fastp) - Output of raw reads filtering and stats for trimmed, raw and unpaired reads. 
 * [fastqc](#fastqc) - Raw read QC
 * GAMMA
-  * [gamma_ar](#gamma_ar) - 
-  * [gamma_hv](#gamma_hv) - 
-  * [gamma_pf](#gamma_pf) - 
+  * [gamma_ar](#gamma_ar) - Output of GAMMA hits from curated AR database
+  * [gamma_hv](#gamma_hv) - Output of GAMMA hits from hypervirulence gene database
+  * [gamma_pf](#gamma_pf) - Output of GAMMA-S hits from plasmid finder database
 * Kraken2
-  * [kraken2_trimd](#kraken2_trimd) - 
-  * [kraken2_asmbld](#kraken2_asmbld) - 
-  * [kraken2_asmbld_weighted](#kraken2_asmbld_weighted) - 
+  * [kraken2_trimd](#kraken2_trimd) - Output of Kraken2 run on trimmed reads and Krona plots
+  * [kraken2_asmbld](#kraken2_asmbld) - Output of Kraken2 run on the assembly and Krona plots
+  * [kraken2_asmbld_weighted](#kraken2_asmbld_weighted) - Output of Kraken2 run on the assembly weighted by sequence length and Krona plots
 * [mlst](#mlst) - 
-* [quast](#quast) - 
-* [removedAdapters](#removedAdapters) - 
+* [quast](#quast) - Assembly QC metrics
+* [removedAdapters](#removedAdapters) - Output of BBDUK step to remove adapters
 * [srst2](#srst2) - 
+* [Sample Specific Files](#samples_pecifc_files) -
+* [Run Specific Files] - 
 * [MultiQC](#multiqc) - Aggregate report describing results and QC from the whole pipeline
 * [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
@@ -339,34 +341,137 @@ GAMMA (Gene Allele Mutation Microbial Assessment) is a command line tool that fi
     * `krona/`
       * `*_asmbld.html`: Interactive hierarchical chart of kraken2's taxa calls on the assembly that can be viewed with any modern web browser.
       * `*_asmbld.krona`: Krona file used to make the `*_asmbld.html` file.
-    * `*.asmbld_summary.txt`: 
-    * `*.classified.fastq.gz`: 
-    * `*.kraken2_asmbld.classifiedreads.txt`: 
-    * `*.kraken2_asmbld.report.txt`: 
-    * `*.mpa`:
-    * `*.unclassified.fastq.gz`:
+    * `*.asmbld_summary.txt`: The kraken2 best hit for the scaffolds. 
+    * `*.classified.fastq.gz`: The sequences that were able to be classified by kraken2. 
+    * `*.kraken2_asmbld.classifiedreads.txt`: [Standard Kraken2 output](https://github.com/DerrickWood/kraken2/wiki/Manual#standard-kraken-output-format) on assembly scaffolds.
+    * `*.kraken2_asmbld.report.txt`: [Kraken2 report](https://github.com/DerrickWood/kraken2/wiki/Manual#sample-report-output-format) for assembly scaffolds.
+    * `*.mpa`: Converted Kraken report style output to a mpa (MetaPhlAn)-style TEXT file. Used downstream to collect final stats. 
+    * `*.unclassified.fastq.gz`: The sequences that were unable to be classified by kraken2. 
 * `kraken2_asmbld_weighted/`
     * `krona/`
       * `*_wtasmbld.html`: Interactive hierarchical chart of kraken2's taxa calls on the weighted assembly that can be viewed with any modern web browser.
       * `*_wtasmbld.krona`: Krona file used to make the `*_wtasmbld.html` file.
-    * `*.kraken2_wtasmbld.report.txt`:
-    * `*.wtasmbld_summary.txt`:
+    * `*.kraken2_wtasmbld.report.txt`: [Kraken2 report](https://github.com/DerrickWood/kraken2/wiki/Manual#sample-report-output-format) for weighted assembly.
+    * `*.wtasmbld_summary.txt`: The kraken2 best hit for the weighted assembly. 
 * `kraken2_trimd/`
     * `krona/`
       * `*_trimd.html`: Interactive hierarchical chart of kraken2's taxa calls on the trimmed reads that can be viewed with any modern web browser.
       * `*_trimd.krona`: Krona file used to make the `*_trimd.html` file.
-    * `*.classified_1.fastq.gz`: 
-    * `*.classified_2.fastq.gz`: 
-    * `*.kraken2_trimd.classifiedreads.txt`: 
-    * `*.kraken2_trimd.report.txt`: 
-    * `*.mpa`:
-    * `*.trimd_summary.txt`:
-    * `*.unclassified_1.fastq.gz`:
-    * `*.unclassified_2.fastq.gz`:
+    * `*.classified_1.fastq.gz`: The forward reads that were able to be classified by kraken2. 
+    * `*.classified_2.fastq.gz`: The reverse reads that were able to be classified by kraken2. 
+    * `*.kraken2_trimd.classifiedreads.txt`: [Standard Kraken2 output](https://github.com/DerrickWood/kraken2/wiki/Manual#standard-kraken-output-format) on trimmed reads.
+    * `*.kraken2_trimd.report.txt`: [Kraken2 report](https://github.com/DerrickWood/kraken2/wiki/Manual#sample-report-output-format) for trimmed reads.
+    * `*.mpa`: Converted Kraken report style output to a mpa (MetaPhlAn)-style TEXT file. Used downstream to collect final stats. 
+    * `*.trimd_summary.txt`: The kraken2 best hit for the trimmed reads. 
+    * `*.unclassified_1.fastq.gz`: The forward reads that were unable to be classified by kraken2. 
+    * `*.unclassified_2.fastq.gz`: The reverse reads that were unable to be classified by kraken2. 
 
 </details>
 
-For further reading and documentation see the [Kraken2's github](https://github.com/rastanton/GAMMA). Krona allows hierarchical data to be explored with zooming, multi-layered pie charts. The resulting interactive charts are self-contained and can be viewed with any modern web browser. For further reading and documentation see the [Krona's github](https://github.com/marbl/Krona/wiki).
+Kraken2 is a taxonomic classification system using exact k-mer matches to achieve high accuracy and fast classification speeds. This classifier matches each k-mer within a query sequence to the lowest common ancestor (LCA) of all genomes containing the given k-mer. For further reading and documentation see the [Kraken2's github](https://github.com/DerrickWood/kraken2/wiki). Krona allows hierarchical data to be explored with zooming, multi-layered pie charts. The resulting interactive charts are self-contained and can be viewed with any modern web browser. For further reading and documentation see the [Krona's github](https://github.com/marbl/Krona/wiki).
+
+### MLST
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `mlst/`
+    * `*.tsv`: Output of MLST that contains the filename, matching PubMLST scheme name, ST (sequence type), and allele IDs.
+
+</details>
+
+[MLST](https://github.com/tseemann/mlst) scans assembly files against traditional PubMLST typing schemes. 
+
+### QUAST
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `quast/`
+    * `*_report.tsv`: tab-separated version of the summary, suitable for spreadsheets.
+
+</details>
+
+[QUAST](http://quast.sourceforge.net/quast.html) QUAST evaluates genome assemblies. For further reading and documentation see [QUAST's Manual](http://quast.sourceforge.net/docs/manual.html#sec3).
+
+### removedAdapters
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `removedAdapters/`
+    * `*.bbduk.log`: tab-separated version of the summary, suitable for spreadsheets.
+
+</details>
+
+BBDUK was developed to combine most common data-quality-related trimming, filtering, and masking operations into a single high-performance tool. For further reading and documentation see [BBDUK's Manual](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbduk-guide/).
+
+### srst2
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `srst2/`
+    * `*._fullgenes__*__results.txt`: STs will be printed in tab-delim format to a file called [outputprefix]__mlst__[db]__results.txt, output is explained further [here](https://github.com/katholt/srst2#mlst-results). 
+
+</details>
+
+SRST2 Short Read Sequence Typing for Bacterial Pathogens. For further reading and documentation see [SRST2's GitHub](https://github.com/katholt/srst2).
+
+### Sample Specific Files
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `*.synopsis`: This file contains a summary of stats for the sample and will provide warnings and alerts for metrics that don't meet quality standards. This is an example output: 
+```
+----------Checking SRR17250615 for successful completion on ----------
+Summarized                    : SUCCESS  : Mon Jun 20 00:33:05 EDT 2022
+FASTQs                        : SUCCESS  : R1: 172799474bps R2: 172962956bps
+RAW_READ_COUNTS               : SUCCESS  : 1445648 individual reads found in sample (722824 paired reads)
+RAW_Q30_R1%                   : SUCCESS  : Q30_R1% at 93% (Threshold is 90)
+RAW_Q30_R2%                   : SUCCESS  : Q30_R2% at 84% (Threshold is 70)
+TRIMMED_BPS                   : SUCCESS  : R1: 136957271bps R2: 124338571bps Unpaired: 16137177bps
+TRIMMED_READ_COUNTS           : SUCCESS  : 1292222 individual reads found in sample (603199 paired reads, 85824 singled reads)
+TRIMMED_Q30_R1%               : SUCCESS  : Q30_R1% at 98% (Threshold is 90)
+TRIMMED_Q30_R2%               : SUCCESS  : Q30_R2% at 96% (Threshold is 70)
+KRAKEN2_CLASSIFY_READS        : SUCCESS  : 8.77% Paraliobacillus lotor with 9.15% unclassified reads
+KRAKEN2_READS_CONTAM          : WARNING  : No species have been found above the 25% threshold
+ASSEMBLY                      : SUCCESS  : 394 scaffolds found
+SCAFFOLD_TRIM                 : WARNING  : 272 scaffolds remain which is high. 122 were removed due to shortness
+KRAKEN2_CLASSIFY_ASMBLD       : SUCCESS  :  Paraliobacillus(67.28%) lotor(6.99%) with 0% unclassified contigs
+KRAKEN2_ASMBLD_CONTAM         : ALERT    : No species have been found above 25% abundance
+KRAKEN2_CLASSIFY_WEIGHTED     : SUCCESS  : Paraliobacillus(1783100.00%) lotor(49050.00%) with 0% unclassified contigs
+KRAKEN2_WEIGHTED_CONTAM       : WARNING  : No species have been found above the 25% threshold
+QUAST                         : SUCCESS  : #-272 length-5222859 n50-63306 %GC-50.75
+TAXA-ANI_REFSEQ               : SUCCESS  : Escherichia coli
+ASSEMBLY_RATIO(SD)            : SUCCESS  : 1.0192x(.2825-SD) against E.coli
+COVERAGE                      : SUCCESS  : 53.11x coverage based on trimmed reads
+BUSCO_ENTEROBACTERALES_ODB10  : SUCCESS  : 100% (440/440)
+FASTANI_REFSEQ                : SUCCESS  : 99.03%ID-85.16%COV-Escherichia coli(Escherichia_coli_GCF_016780285.1_ASM1678028v1_genomic.fna.gz)
+MLST-ECOLI                    : SUCCESS  : ST541
+GAMMA_AR                      : SUCCESS  : 10 AR gene(s) found from ResGANNCBI_20210507
+SRST2                         : SUCCESS  : 13 gene(s) found from ResGANNCBI_20210507
+PLASMID_REPLICONS             : SUCCESS  : 7 replicon(s) found from SRR17250615_PF-Replicons
+HYPERVIRULENCE                : SUCCESS  : No hypervirulence genes were found from SRR17250615_HyperVirulence
+---------- SRR17250615 completed as WARNING ----------
+```
+
+* `*.tax`: 
+
+* `*_Assembly_ratio_20210819.txt`: This file contains information on the assembly ratio and standard dev for the sample. This is an example output:
+```
+Tax: Enterobacter cloacae
+NCBI_TAXID: 550
+Species_St.Dev: 506000
+Isolate_St.Devs: .2716
+Actual_length: 5117973
+Expected_length: 4980531
+Ratio: 1.0276
+``` 
+* `*_summaryline.tsv`: This is a one line summary that contains the columns: ID, Coverage, Genome_Length, Assembly_Ratio_(STDev), #_of_Contigs, Species, MLST_Scheme, MLST, GC_%, Beta_Lactam_Resistance_Genes, Other_AR_Genes, Hypervirulence_Genes. This will be combined together later for a full summary. 
+
+</details>
 
 ### MultiQC
 
