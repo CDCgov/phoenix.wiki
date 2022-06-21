@@ -7,7 +7,7 @@ Thank you for your willingness to be a PHoeNIx beta tester! The team appreciates
 The goal of this first test is to determine if the instructions provided are sufficient for correct install. Please follow the instructions on the [Dependencies and install page](https://github.com/DHQP/QuAISAR_Nextflow/wiki/Dependencies-and-Install) and [test your install](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#testing-install) with:
 
    ```console
-   nextflow run CDCgov/phoenix -profile test,<singularity/docker/custom>
+   nextflow run $PATH_TO_CLONED_DIR/phoenix/main.nf -profile test,<singularity/docker/custom>
    ```
 
 This command will run the pipeline on preloaded data. If all goes well you should see some output that looks like this:
