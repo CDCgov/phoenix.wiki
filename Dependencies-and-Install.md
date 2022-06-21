@@ -22,7 +22,9 @@
 
 5. Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.
 
-6. Download the `hash.k2d` file needed for kraken2 from the CDC sharefile link. At this time this is not downloadable via command line . You will need to downloaded the file and place it into into the databases directory, `~./assets/databases`.
+6. Download the `hash.k2d` file needed for kraken2 from the CDC sharefile link. At this time this is not downloadable via command line . You will need to downloaded the file and place it into into the databases directory, `$PATH_TO_CLONED_REPO/assets/databases`.
+
+Here the `$PATH_TO_CLONED_REPO` needs to be changed to your correct path. 
 
 7. Activate the nextflow environment with:  
 
@@ -33,7 +35,7 @@
 8. Run PHoeNIx on a test sample loaded with the package with a single command:
 
     ```console
-    nextflow run CDCgov/phoenix -profile singularity,test 
+    nextflow run $PATH_TO_CLONED_REPO/phoenix/main.nf -profile <singularity/docker/custom>,test 
     ```
 
 Note that we aren't cloning (downloading) the repo with this command just pulling directly. See [below](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-phoenix) for how to clone and have the software locally. 
@@ -45,7 +47,7 @@ Note that we aren't cloning (downloading) the repo with this command just pullin
 9. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
     ```console
-    nextflow run CDCgov/phoenix -profile singularity --input samplesheet.csv
+    nextflow run CDCgov/phoenix -profile <singularity/docker/custom> --input samplesheet.csv
     ```
 
 # All the Details
@@ -100,7 +102,7 @@ Configuration will be needed so that Nextflow knows how to fetch the required so
 
 ## Install PHoeNIx
 
-There are different options for running PHoeNIx
+To run PHoeNIx
 
 1. Install via cloning PHoeNIx github repo
 
@@ -114,20 +116,20 @@ There are different options for running PHoeNIx
    nextflow run phoenix/main.nf -profile singularity --input <path_to_samplesheet.csv>
    ```
 
-2. Alternatively, PHoeNIx run directly without cloning the repo like so:
+<!-- 2. Alternatively, PHoeNIx run directly without cloning the repo like so:
 
    ```console
-   nextflow run CDCgov/phoenix -profile singularity --input <path_to_samplesheet.csv>
+   nextflow run CDCgov/phoenix -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
    ```
 
-Running PHoeNIx this way means it will just pull the latest version on github to run. So if you want to run the same version every than cloning the repo is a better way to go.  
+Running PHoeNIx this way means it will just pull the latest version on github to run. So if you want to run the same version every than cloning the repo is a better way to go.  -->
 
 ## Testing Install
 
 To test that the pipeline was installed and configured correctly run the following
 
    ```console
-   nextflow run CDCgov/phoenix -profile test,<singularity/docker/custom>
+   nextflow run phoenix/main.nf -profile test,<singularity/docker/custom>
    ```
 
 This command will run the pipeline on preloaded data. If all goes well you should see some output that looks like this:
