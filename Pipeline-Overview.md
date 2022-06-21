@@ -46,10 +46,10 @@
 ## Analysis of Assembled Scaffolds >= 500bps
 
 10. Assess genome assembly for completeness using [`BUSCO`](https://busco.ezlab.org/)
-11. A mash sketch is created with [`Mash`](https://mash.readthedocs.io/en/latest/sketches.html) and the `.msh` file is passed into [`FastANI`](https://github.com/ParBLiSS/FastANI) for increased speed in species ID.
+11. The [mast distance](https://mash.readthedocs.io/en/latest/distances.html) is calculated from a pre-calculated sketch created with [`Mash`](https://mash.readthedocs.io/en/latest/sketches.html) and the top 20 best matches are passed into [`FastANI`](https://github.com/ParBLiSS/FastANI) for increased speed in species ID.
 12. Calculate the average nucleotide identity (between genomes) using [`FastANI`](https://github.com/ParBLiSS/FastANI) to determine species.
 13. Type multiple loci to characterize isolates of microbial species using [`MLST`](https://github.com/tseemann/mlst)
-14. AR genes, hypervirulence genes and plasmid markers are detected using [`GAMMA`](https://github.com/rastanton/GAMMA). We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. 
+14. AR genes and hypervirulence genes are detected using [`GAMMA`](https://github.com/rastanton/GAMMA). We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. Plasmid markers are detected with [`GAMMA-S`](https://github.com/rastanton/GAMMA).
   - The curated database includes genes from these AR gene databases: 
     - [AMRFinderPlus](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/)  
     - [ARG-ANNOT](http://backup.mediterranee-infection.com/arkotheque/client/ihumed/_depot_arko/articles/2041/arg-annot-v4-aa-may2018_doc.fasta)  
@@ -59,4 +59,4 @@
     - Database of hypervirulence genes from [Russo et al.](https://doi.org/10.1128/JCM.00776-18)    
     - [PlasmidFinder](https://bitbucket.org/genomicepidemiology/plasmidfinder/src/master/)  
 
-15. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the assembled reads using the same [MiniKraken2_v2_8GB](https://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads) database. This additional step allows us to check if any contamination made it into the assembly. 
+15. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the assembled reads using the same database. This additional step allows us to check if any contamination made it into the assembly. 
