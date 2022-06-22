@@ -4,6 +4,10 @@ Thank you for your willingness to be a PHoeNIx beta tester! The team appreciates
 
 ## Test 1 ✔️ - Correct install and pipeline runs to completion
 
+Make sure you are in the 1.0.0-dev branch:
+
+![Changing_Branch](https://github.com/CDCgov/phoenix/blob/master/images/Changing_Branch.PNG)
+
 The goal of this first test is to determine if the instructions provided are sufficient for correct install. Please follow the instructions on the [Dependencies and install page](https://github.com/DHQP/QuAISAR_Nextflow/wiki/Dependencies-and-Install) and [test your install](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#testing-install) with:
 
    ```console
