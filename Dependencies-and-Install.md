@@ -47,7 +47,7 @@ Note that we aren't cloning (downloading) the repo with this command just pullin
 9. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
     ```console
-    nextflow run CDCgov/phoenix -profile <singularity/docker/custom> --input assets/samplesheet.csv
+    nextflow run phoenix/main.nf -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
     ```
 
 # All the Details
@@ -113,7 +113,7 @@ To run PHoeNIx
    Then you can run it (make sure you activate your environment first!):
 
    ```console
-   nextflow run phoenix/main.nf -profile singularity --input <path_to_samplesheet.csv>
+   nextflow run phoenix/main.nf -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
    ```
 
 <!-- 2. Alternatively, PHoeNIx run directly without cloning the repo like so:
