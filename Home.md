@@ -19,5 +19,5 @@ Credits:
 * Maria Diaz [@MzDiaz824](https://github.com/MzDiaz824)
 * Nick Vlachos [@nvlachos](https://github.com/nvlachos)
 * Jill Hagey [@jvhagey](jvhagey.github.io)
-* Rich Stanton [@astanton](https://github.com/rastanton)
+* Rich Stanton [@rastanton](https://github.com/rastanton)
 * Alyssa Kent [@Alyssa-Kent](https://github.com/Alyssa-Kent)
