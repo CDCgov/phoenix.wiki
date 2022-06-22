@@ -47,7 +47,7 @@ Note that we aren't cloning (downloading) the repo with this command just pullin
 9. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
     ```console
-    nextflow run CDCgov/phoenix -profile <singularity/docker/custom> --input samplesheet.csv
+    nextflow run CDCgov/phoenix -profile <singularity/docker/custom> --input assets/samplesheet.csv
     ```
 
 # All the Details
