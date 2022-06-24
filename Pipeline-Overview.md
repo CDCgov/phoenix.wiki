@@ -1,6 +1,6 @@
 # Pipeline Summary:
 
-![Pipeline Workflow](https://github.com/cdcent/phoenix/blob/master/images/PHoeNIx_workflow.png)
+![Pipeline Workflow](https://github.com/cdcgov/phoenix/blob/master/images/PHoeNIx_workflow.png)
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
