@@ -52,6 +52,13 @@ phoenix/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 
 You can change the name of the `samplesheet.csv` above to anything you want. 
 
+<!-- # Running a Specific version of PHoeNIx
+
+```console
+nextflow run nextflow-io/hello -r mybranch   
+``` -->
+
+
 # Outputs
 
 ## Output file structure
