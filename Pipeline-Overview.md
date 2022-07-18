@@ -1,6 +1,6 @@
 # Pipeline Summary:
 
-![Pipeline Workflow](https://github.com/cdcgov/phoenix/blob/main/images/PHoeNIx_workflow.png)
+![Pipeline Workflow](https://github.com/cdcgov/phoenix/blob/main/images/PHoeNIx_1.0.0.png)
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -58,5 +58,5 @@
   - Additional databases are used:
     - Database of hypervirulence genes from [Russo et al.](https://doi.org/10.1128/JCM.00776-18)    
     - [PlasmidFinder](https://bitbucket.org/genomicepidemiology/plasmidfinder/src/master/)  
-
-15. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the assembled reads using the same database. This additional step allows us to check if any contamination made it into the assembly. 
+15. [`AMRFinderPlus`](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/)
+16. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the weighted assembled scaffolds using the same database. This additional step allows us to check if any contamination made it into the assembly and this taxa call will be used if FASTANI fails.  
