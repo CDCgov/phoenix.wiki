@@ -1,6 +1,9 @@
 You should have already set up your config file to make sure Nextflow knows how to run the programs within PHoeNIx. If you haven't already, please review the [config set up portion of the install page](https://github.com/DHQP/QuAISAR_Nextflow/wiki/Dependencies-and-Install#configuration). 
 
-# Inputs
+# Input Parameters
+![Pipeline Workflow](https://github.com/cdcgov/phoenix/blob/main/images/PHoeNIx_Params.PNG)
+
+## Inputs
 
 PHoeNIx currently only runs on Illumina paired-end reads. Multiple samples can be run using a `samplesheet.csv` file
 
@@ -65,7 +68,7 @@ nextflow run nextflow-io/hello -r mybranch
 
 The output of PHoeNIx is structured like the following: 
 
-📦results
+📦results  
  ┣ 📂SRR17250615  
  ┃ ┣ 📂ANI  
  ┃ ┃ ┣ 📂fastANI  
