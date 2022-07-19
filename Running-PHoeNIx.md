@@ -2,7 +2,11 @@ You should have already set up your config file to make sure Nextflow knows how 
 
 # Input Parameters
 
-The following are the possible parameters you can pass to PHoeNIx.
+The following are the possible parameters you can pass to PHoeNIx. You can get this screen by running:
+
+```console
+nextflow run phoenix/main.nf --help
+```
 
 ![Pipeline Workflow](https://github.com/cdcgov/phoenix/blob/main/images/PHoeNIx_Params.PNG)
 
