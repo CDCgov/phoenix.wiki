@@ -1,12 +1,22 @@
 # Quick Start
 
-1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`). **This will require a version of Anaconda to be installed on your system.**
+1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`). 
 
-    ```console
-    mamba create -n nextflow -c bioconda -c conda-forge nf-core=2.2 nextflow=21.10.6 git=2.35.0 openjdk=8.0.312 graphviz
-    ```
+   There are several options for install if you do not already have it on your system:
 
-2. Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility.
+   * Install into conda environment, which will require a version of Anaconda to be installed on your system.
+
+       ```console
+       mamba create -n nextflow -c bioconda -c conda-forge nextflow=21.10.6  
+       ```
+
+      <!---```console
+       mamba create -n nextflow -c bioconda -c conda-forge nf-core=2.2 nextflow=21.10.6 git=2.35.0 openjdk=8.0.312 graphviz
+       ```--->
+
+   * If you prefer a to use `curl` or `wget` for install see the [Nextflow Documentaiton](https://www.nextflow.io/docs/latest/getstarted.html) 
+
+2. Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity >=3.8.0`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility. 
 
 3. Clone the PHoeNIx Repository from GitHub.
 
@@ -14,19 +24,13 @@
     git clone https://github.com/CDCgov/phoenix
     ```
 
-4. Unzip mash sketch in assets folder:
+4. Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.
 
-   ```console
-   gunzip phoenix/assets/databases/REFSEQ_20210820_Bacteria_complete.msh.gz
-   ```
-
-5. Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.
-
-6. Download the `hash.k2d` file needed for kraken2 from the CDC sharefile link. At this time this is not downloadable via command line . You will need to downloaded the file and place it into into the databases directory, `$PATH_TO_CLONED_REPO/assets/databases`.
+5. Download the `hash.k2d` file needed for kraken2 from the CDC sharefile link. At this time this is not downloadable via command line . You will need to downloaded the file and place it into into the databases directory, `$PATH_TO_CLONED_REPO/assets/databases`.
 
 Here the `$PATH_TO_CLONED_REPO` needs to be changed to your correct path. 
 
-7. Activate the nextflow environment with:  
+6. If you installed nextflow via a conda environment activate the nextflow environment with:  
 
    ```console
    conda activate nextflow
@@ -35,7 +39,7 @@ Here the `$PATH_TO_CLONED_REPO` needs to be changed to your correct path.
 8. Run PHoeNIx on a test sample loaded with the package with a single command:
 
     ```console
-    nextflow run $PATH_TO_CLONED_REPO/phoenix/main.nf -profile <singularity/docker/custom>,test 
+    nextflow run $PATH_TO_CLONED_REPO/phoenix/main.nf -profile <singularity/docker/custom>,test -entry PHOENIX
     ```
 
 Note that we aren't cloning (downloading) the repo with this command just pulling directly. See [below](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-phoenix) for how to clone and have the software locally. 
@@ -47,37 +51,43 @@ Note that we aren't cloning (downloading) the repo with this command just pullin
 9. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
     ```console
-    nextflow run phoenix/main.nf -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
+    nextflow run phoenix/main.nf -profile <singularity/docker/custom> -entry PHOENIX --input <path_to_samplesheet.csv>
     ```
 
 # All the Details
 ## Install and Set up Dependencies
 
-1. [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`)
+1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`). 
 
-A good way to install Nextflow is with conda or [mamba](https://anaconda.org/conda-forge/mamba). Mamba is much faster so we would recommend that. This will require installation of Anaconda first. A short tutorial on Anaconda and its set up can be found [here](https://jvhagey.github.io/Tutorials/mydoc_Installation.html). 
+   There are several options for install if you do not already have it on your system:
 
-If you need mamba installed and you already have anaconda on your system run:
+   * Use `curl` or `wget` for install see the [Nextflow Documentaiton](https://www.nextflow.io/docs/latest/getstarted.html)  
 
-   ```console
-   conda install -c conda-forge mamba
-   ```
+   * A good way to install Nextflow is with conda or [mamba](https://anaconda.org/conda-forge/mamba). Mamba is much faster so we would recommend that. 
+   This will require installation of Anaconda first. A short tutorial on Anaconda and its set up can be found [here] 
+   (https://jvhagey.github.io/Tutorials/mydoc_Installation.html).  
 
-To install Nextflow run:
+     If you need mamba installed and you already have anaconda on your system run:
 
-   ```console
-   mamba create -n nextflow -c bioconda -c conda-forge nf-core=2.2 nextflow=21.10.6 git=2.35.0 openjdk=8.0.312 graphviz
-   ```
+        ```console
+        conda install -c conda-forge mamba
+        ```
 
-Then you can activate the environment with:  
+     To install Nextflow run:
 
-   ```console
-   conda activate nextflow
-   ```
+        ```console
+        mamba create -n nextflow -c bioconda -c conda-forge nextflow=21.10.6
+        ```
 
-   ```diff
-   - You will run PHoeNIx from inside this environment!
-   ```
+     Then you can activate the environment with:  
+
+       ```console
+       conda activate nextflow
+       ```
+
+       ```diff
+       - You will run PHoeNIx from inside this environment!
+       ```  
 
 2. Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/)
 
@@ -113,13 +123,13 @@ To run PHoeNIx
    Then you can run it (make sure you activate your environment first!):
 
    ```console
-   nextflow run phoenix/main.nf -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
+   nextflow run phoenix/main.nf -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
    ```
 
 <!-- 2. Alternatively, PHoeNIx run directly without cloning the repo like so:
 
    ```console
-   nextflow run CDCgov/phoenix -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
+   nextflow run CDCgov/phoenix -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
    ```
 
 Running PHoeNIx this way means it will just pull the latest version on github to run. So if you want to run the same version every than cloning the repo is a better way to go.  -->
@@ -136,7 +146,7 @@ This command will run the pipeline on preloaded data. If all goes well you shoul
 
 ![run output](https://github.com/cdcgov/phoenix/blob/main/images/Phoenix_run.PNG)
 
-As you can see from the screenshot this takes ~30-40mins to run 🐢. This is because the test is limited to 2 cpus. If you want to speed it up into 🐇 mode go into [phoenix/conf/test.config](https://github.com/cdcent/phoenix/blob/master/conf/test.config) and increase the `max_cpus` parameter and save the file before running. 
+As you can see from the screenshot this takes ~18mins to run 🐢. This is because the test is limited to 2 cpus. If you want to speed it up into 🐇 mode go into [phoenix/conf/test.config](https://github.com/cdcent/phoenix/blob/master/conf/test.config) and increase the `max_cpus` parameter and save the file before running. 
 
 
 
