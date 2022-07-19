@@ -1,6 +1,6 @@
 Welcome to the PHoeNIx 🔥🐦🔥 wiki!
 
-Next generation sequencing (NGS) is a powerful tool to aid in outbreak investigations, surveillance of bacteria that cause healthcare-associated infections (HAIs), insight on molecular epidemiology, transmission patterns, and virulence mechanisms, including antimicrobial resistance (AR) mechanisms.
+Next generation sequencing (NGS) is a powerful tool to aid in characterization, prevention and control of bacteria that cause healthcare-associated infections (HAIs) - this includes surveillance, outbreak investigations, molecular epidemiology, transmission patterns, and virulence mechanisms, including antimicrobial resistance (AR) mechanisms.
 
 CDC’s Antibiotic Resistance Laboratory Network ([AR Lab Network](https://www.cdc.gov/drugresistance/laboratories.html)) mission is to rapidly detect emerging and novel antibiotic resistance threats. PHoeNIx (Portable Healthcare Nextgen Informatics pipeline) was developed to advance these objectives. Specifically, it includes quality control, assembly, taxonomic identification, sequence typing (MLST), annotation, plasmid replicons, antimicrobial resistance gene identification, and hypervirulence gene identification. However, PHoeNIx does not currently include phylogenetic analyses, but these are a planned future addition.
 
