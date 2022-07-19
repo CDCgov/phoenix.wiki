@@ -1,14 +1,17 @@
 You should have already set up your config file to make sure Nextflow knows how to run the programs within PHoeNIx. If you haven't already, please review the [config set up portion of the install page](https://github.com/DHQP/QuAISAR_Nextflow/wiki/Dependencies-and-Install#configuration). 
 
 # Input Parameters
+
+The following are the possible parameters you can pass to PHoeNIx.
+
 ![Pipeline Workflow](https://github.com/cdcgov/phoenix/blob/main/images/PHoeNIx_Params.PNG)
 
 ## Inputs
 
-PHoeNIx currently only runs on Illumina paired-end reads. Multiple samples can be run using a `samplesheet.csv` file
+PHoeNIx currently **only runs on Illumina paired-end reads**. Multiple samples can be run using a `samplesheet.csv` file
 
 ```console
-nextflow run phoenix/main.nf -profile <docker/singularity/custom> --input samplesheet.csv
+nextflow run phoenix/main.nf -profile <docker/singularity/custom> -entry PHOENIX --input samplesheet.csv
 ```
 
 ## Samplesheet Input
@@ -40,14 +43,13 @@ SAMPLE_3,AEG588A3_S3_L002_R1_001.fastq.gz,AEG588A3_S3_L002_R2_001.fastq.gz
 
 An [example samplesheet](https://github.com/CDCgov/mycosnp-nf/blob/b4216fec5d1ec2e7d8b136539748c3623a02fb45/assets/samplesheet.csv) has been provided with the pipeline and can be used for testing. 
 
-## Samplesheet Creation - Automated
+## Automated Samplesheet Creation
 
 A script is available to create a samplesheet from a directory of fastq files. The script will search 1 directory deep and attempt to determine sample id names and pairing/multilane information and will automatically create a samplesheet. 
 
 ```diff
 - Please review the samplesheet for accuracy before using it in the pipeline.
 ``` 
-
 
 ```console
 phoenix/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
@@ -56,11 +58,9 @@ phoenix/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 You can change the name of the `samplesheet.csv` above to anything you want. 
 
 <!-- # Running a Specific version of PHoeNIx
-
 ```console
 nextflow run nextflow-io/hello -r mybranch   
 ``` -->
-
 
 # Outputs
 
@@ -85,7 +85,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┣ 📜SRR17250615.renamed.scaffolds.fa.gz  
  ┃ ┃ ┣ 📜SRR17250615.scaffolds.fa.gz  
  ┃ ┃ ┗ 📜SRR17250615.spades.log  
- ┃ ┣ 📂BUSCO  
+ ┃ ┣ 📂BUSCO*  
  ┃ ┃ ┣ 📜SRR17250615-auto-busco.batch_summary.txt  
  ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.SRR17250615.filtered.scaffolds.fa.json  
  ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.SRR17250615.filtered.scaffolds.fa.txt  
@@ -115,7 +115,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┣ 📂gamma_pf  
  ┃ ┃ ┣ 📜SRR17250615_PF-Replicons_20220414.gamma  
  ┃ ┃ ┗ 📜SRR17250615_PF-Replicons_20220414.psl  
- ┃ ┣ 📂kraken2_asmbld  
+ ┃ ┣ 📂kraken2_asmbld*  
  ┃ ┃ ┣ 📂krona  
  ┃ ┃ ┃ ┣ 📜SRR17250615_asmbld.html  
  ┃ ┃ ┃ ┗ 📜SRR17250615_asmbld.krona  
@@ -149,7 +149,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┗ 📜SRR17250615_report.tsv  
  ┃ ┣ 📂removedAdapters  
  ┃ ┃ ┗ 📜SRR17250615.bbduk.log  
- ┃ ┣ 📂srst2  
+ ┃ ┣ 📂srst2*  
  ┃ ┃ ┗ 📜SRR17250615__fullgenes__ResGANNCBI_20210507_srst2__results.txt  
  ┃ ┣ 📜SRR17250615.synopsis  
  ┃ ┣ 📜SRR17250615.tax  
@@ -211,7 +211,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┗ 📜software_versions.yml  
  ┗ 📜Phoenix_Output_Report.tsv  
 
-This is the file tree for running one sample.
+This is the file tree for running one sample. *Designates files that will only be generated when you use the `-entry CDC_PHOENIX` for the pipeline. 
 
 ## Output File Overview
 
@@ -219,7 +219,7 @@ The following are an explanations of the files that are output:
  
 * [ANI](#ani) - Output of FastANI and Mash dist
 * [Assembly](#assembly) - Assembly output from SPADes and filtering/header renaming steps. 
-* [BUSCO](#busco) - 
+* [BUSCO](#busco) - Output from BUSCO run on scaffolds.
 * [fastp_trimd](#fastp) - Output of raw reads filtering and stats for trimmed, raw and unpaired reads. 
 * [fastqc](#fastqc) - Raw read QC
 * GAMMA
@@ -233,7 +233,7 @@ The following are an explanations of the files that are output:
 * [mlst](#mlst) - Output of MLST scans for assembly files against traditional PubMLST typing schemes
 * [quast](#quast) - Assembly QC metrics
 * [removedAdapters](#removedAdapters) - Output of BBDUK step to remove adapters
-* [srst2](#srst2) - 
+* [srst2](#srst2) - Output of calling AR genes using the curated database on trimmed reads. 
 * [Sample Specific Files](#samples_specifc_files) - Files that summarize the results for a sample 
 * [Run Specific Files](#run-specific-files) - A file that summarizes multiple samples *A good first place to start*
 * [MultiQC](#multiqc) - Aggregate report describing results and FastQC from the whole pipeline
@@ -274,7 +274,9 @@ The following are an explanations of the files that are output:
 
 SPAdes – St. Petersburg genome assembler – is an assembly toolkit containing various assembly pipelines.. For further reading and documentation see the [SPAdes manual](https://cab.spbu.ru/files/release3.14.0/manual.html). SPAdes scaffold files are used for downstream analysis. 
 
-### BUSCO
+### BUSCO - only run with `-entry CDC_PHOENIX`
+
+BUSCO output is based on evolutionarily-informed expectations of gene content of near-universal single-copy orthologs, thus the BUSCO metric is complementary to technical metrics like N50.
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -416,7 +418,7 @@ Kraken2 is a taxonomic classification system using exact k-mer matches to achiev
 
 BBDUK was developed to combine most common data-quality-related trimming, filtering, and masking operations into a single high-performance tool. For further reading and documentation see [BBDUK's Manual](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbduk-guide/).
 
-### srst2
+### srst2 - only run with `-entry CDC_PHOENIX`
 
 <details markdown="1">
 <summary>Output files</summary>
