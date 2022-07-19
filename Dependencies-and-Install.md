@@ -146,7 +146,7 @@ This command will run the pipeline on preloaded data. If all goes well you shoul
 
 ![run output](https://github.com/cdcgov/phoenix/blob/main/images/Phoenix_run.PNG)
 
-As you can see from the screenshot this takes ~18mins to run 🐢. This is because the test is limited to 2 cpus. If you want to speed it up into 🐇 mode go into [phoenix/conf/test.config](https://github.com/cdcent/phoenix/blob/master/conf/test.config) and increase the `max_cpus` parameter and save the file before running. 
+As you can see from the screenshot this takes ~18mins to run 🐢. This is because the test is limited to 2 cpus. If you want to speed it up into 🐇 mode go into [phoenix/conf/test.config](https://github.com/cdcent/phoenix/blob/master/conf/test.config) and increase the `max_cpus` parameter and save the file before running. Notice there are some steps that aren't run in this pipeline, specifically some SPADES_WF stats, these will only run if you have a sample fail SPAdes where contigs are created, but not scaffolds, so the this behavior is normal. 
 
 
 
