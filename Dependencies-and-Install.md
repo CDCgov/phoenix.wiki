@@ -7,7 +7,7 @@
    * Install into conda environment, which will require a version of Anaconda to be installed on your system.
 
        ```console
-       mamba create -n nextflow -c bioconda -c conda-forge nextflow=21.10.6  
+       mamba create -n nextflow -c bioconda nextflow=21.10.6  
        ```
 
       <!---```console
