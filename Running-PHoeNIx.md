@@ -10,6 +10,10 @@ nextflow run phoenix/main.nf --help
 
 ![Pipeline Workflow](https://github.com/cdcgov/phoenix/blob/main/images/PHoeNIx_Params.PNG)
 
+```diff
+- The output argument --outdir CANNOT be a relative path. If you want to put the output in the directory you are in then append $PWD to the directory name like: --outdir $PWD/results
+``` 
+
 ## Inputs
 
 PHoeNIx currently **only runs on Illumina paired-end reads**. Multiple samples can be run using a `samplesheet.csv` file
