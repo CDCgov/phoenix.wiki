@@ -18,19 +18,13 @@
 
 2. Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity >=3.8.0`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility. 
 
-3. Clone the PHoeNIx Repository from GitHub.
+3. Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.
 
-    ```console
-    git clone https://github.com/CDCgov/phoenix
-    ```
+4. Download the `hash.k2d`, `opts.k2d`, `taxo.k2d` and `ktax_map.k2` files needed for the kraken2 subworkflow of PHoeNIx from the CDC sharefile link. At this time this is not downloadable via command line. Once downloaded the folder containing these files is passed to PHoeNIx via the `--kraken2db`.
+    
+     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d`, `taxo.k2d` and `ktax_map.k2` are found in `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx. 
 
-4. Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.
-
-5. Download the `hash.k2d` file needed for kraken2 from the CDC sharefile link. At this time this is not downloadable via command line . You will need to downloaded the file and place it into into the databases directory, `$PATH_TO_CLONED_REPO/assets/databases`.
-
-Here the `$PATH_TO_CLONED_REPO` needs to be changed to your correct path. 
-
-6. If you installed nextflow via a conda environment activate the nextflow environment with:  
+7 (optional). If you installed nextflow via a conda environment activate the nextflow environment with:  
 
    ```console
    conda activate nextflow
@@ -39,7 +33,7 @@ Here the `$PATH_TO_CLONED_REPO` needs to be changed to your correct path.
 8. Run PHoeNIx on a test sample loaded with the package with a single command:
 
     ```console
-    nextflow run $PATH_TO_CLONED_REPO/phoenix/main.nf -profile <singularity/docker/custom>,test -entry PHOENIX
+    nextflow run cdcgov/phoenix -profile <singularity/docker/custom>,test -entry PHOENIX --kraken2db $PATH_TO_DB
     ```
 
 Note that we aren't cloning (downloading) the repo with this command just pulling directly. See [below](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-phoenix) for how to clone and have the software locally. 
@@ -51,17 +45,17 @@ Note that we aren't cloning (downloading) the repo with this command just pullin
 9. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
     ```console
-    nextflow run phoenix/main.nf -profile <singularity/docker/custom> -entry PHOENIX --input <path_to_samplesheet.csv>
+    nextflow run cdcgov/phoenix -profile <singularity/docker/custom> -entry PHOENIX --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
     ```
 
 # All the Details
 ## Install and Set up Dependencies
 
-1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`). 
+### 1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`). 
 
    There are several options for install if you do not already have it on your system:
 
-   * Use `curl` or `wget` for install see the [Nextflow Documentaiton](https://www.nextflow.io/docs/latest/getstarted.html)  
+   * Use `curl` or `wget` for install see the [Nextflow Documentation](https://www.nextflow.io/docs/latest/getstarted.html)  
 
    * A good way to install Nextflow is with conda or [mamba](https://anaconda.org/conda-forge/mamba). Mamba is much faster so we would recommend that. 
    This will require installation of Anaconda first. A short tutorial on Anaconda and its set up can be found [here] 
@@ -89,11 +83,7 @@ Note that we aren't cloning (downloading) the repo with this command just pullin
        - You will run PHoeNIx from inside this environment!
        ```  
 
-2. Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/)
-
-Now you are ready to [install and run](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-phoenix) phoenix with the instructions below. 
-
-## Configuration for command-line interface (CLI) users
+### 2. Configuring Nextflow for command-line interface (CLI) users
 
 Configuration will be needed so that Nextflow knows how to fetch the required software. This is usually done in the form of a config profile. You can chain multiple config profiles in a comma-separated string.  
 
@@ -109,37 +99,52 @@ Configuration will be needed so that Nextflow knows how to fetch the required so
      ```
     3. Here $PATH is the full path to where you want to store the folder. You can name `Singularity_Containers` folder whatever you want. You will need to restart your terminal or run `source ~/.bash_profile` to allow nextflow to see the new path. 
 
+### 3. Installing Container Software
 
-## Install PHoeNIx
+Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/)
 
-To run PHoeNIx
+### 4. Download Database files for Kraken2
 
-1. Install via cloning PHoeNIx github repo
+Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to. Download the `hash.k2d`, `opts.k2d`, `taxo.k2d` and `ktax_map.k2` files needed for the kraken2 subworkflow of PHoeNIx from the CDC sharefile link. At this time this is not downloadable via command line. Once downloaded the folder containing these files is passed to PHoeNIx via the `--kraken2db`.
+    
+     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d`, `taxo.k2d` and `ktax_map.k2` are found in `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx. 
+
+## Run PHoeNIx
+
+To run PHoeNIx there are two options:
+
+1. Install the latest version via cloning PHoeNIx github repo
 
    ```console
    git clone https://github.com/CDCgov/phoenix 
    ```
 
-   Then you can run it (make sure you activate your environment first!):
+   If you want to run a particular version then you can download that with:
 
    ```console
-   nextflow run phoenix/main.nf -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
+   git clone -b v1.0.0 https://github.com/CDCgov/phoenix 
    ```
 
-<!-- 2. Alternatively, PHoeNIx run directly without cloning the repo like so:
+   Then you can run it (make sure you activate your conda environment first, if that is how nextflow is installed!):
 
    ```console
-   nextflow run CDCgov/phoenix -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
+   nextflow run $PATH_TO_INSTALL/phoenix/main.nf -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
    ```
 
-Running PHoeNIx this way means it will just pull the latest version on github to run. So if you want to run the same version every than cloning the repo is a better way to go.  -->
+2. Alternatively, PHoeNIx run directly without cloning the repo like so:
+
+   ```console
+   nextflow run cddgov/phoenix -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+   ```
+
+Running PHoeNIx this way means it will just pull the latest version on github to run. So if you want to run the same version every than cloning the repo is a better way to go.
 
 ## Testing Install
 
 To test that the pipeline was installed and configured correctly run the following
 
    ```console
-   nextflow run phoenix/main.nf -profile test,<singularity/docker/custom>
+   nextflow run phoenix/main.nf -profile test,<singularity/docker/custom> -entry PHOENIX --kraken2db $PATH_TO_DB
    ```
 
 This command will run the pipeline on preloaded data. If all goes well you should see some output that looks like this:
