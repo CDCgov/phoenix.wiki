@@ -13,7 +13,7 @@
     - removal of short reads
     - forced polyG tail trimming
 
-3. Contamination check of trimmed reads using [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) and the [MiniKraken2_v2_8GB](https://ccb.jhu.edu/software/kraken2/index.shtml?t=downloads). 
+3. Contamination check of trimmed reads using [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) and Kraken2. 
 
 ## Analysis of Trimmed Reads
 
