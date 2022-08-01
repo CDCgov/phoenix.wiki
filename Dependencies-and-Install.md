@@ -134,7 +134,7 @@ To run PHoeNIx there are two options:
 2. Alternatively, PHoeNIx run directly without cloning the repo like so:
 
    ```console
-   nextflow run cddgov/phoenix -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+   nextflow run cdcgov/phoenix -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
    ```
 
 Running PHoeNIx this way means it will just pull the latest version on github to run. So if you want to run the same version every than cloning the repo is a better way to go.
