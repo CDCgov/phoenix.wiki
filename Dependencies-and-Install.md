@@ -22,9 +22,9 @@
 
 4. Download the `hash.k2d`, `opts.k2d`, and `taxo.k2d` files needed for the kraken2 subworkflow of PHoeNIx from the CDC sharefile link. You **CANNOT** use a different krakenDB for this as it needs to match the `ktax_map.k2` file that is included in the pipeline. At this time this is not downloadable via command line. Once downloaded the folder containing these files is passed to PHoeNIx via the `--kraken2db`.
     
-     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d`, and `taxo.k2d` are found in the `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx. 
+     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d`, and `taxo.k2d` are found in the `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx.  
 
-5 (optional). If you installed nextflow via a conda environment activate the nextflow environment with:  
+5. (optional) If you installed nextflow via a conda environment activate the nextflow environment with:  
 
    ```console
    conda activate nextflow
@@ -107,11 +107,11 @@ Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularit
 
 Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.Download the `hash.k2d`, `opts.k2d`, and `taxo.k2d` files needed for the kraken2 subworkflow of PHoeNIx from the CDC sharefile link. You **CANNOT** use a different krakenDB for this as it needs to match the `ktax_map.k2` file that is included in the pipeline. At this time this is not downloadable via command line. Once downloaded the folder containing these files is passed to PHoeNIx via the `--kraken2db`.
     
-     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d` and `taxo.k2d` are found in `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx. 
+     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d` and `taxo.k2d` are found in `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx.  
 
-## Run PHoeNIx
+## Run PHoeNIx  
 
-To run PHoeNIx there are two options the difference being where you want it installed:
+To run PHoeNIx there are two options the difference being where you want it installed:  
 
 1. Install the latest version via cloning PHoeNIx github repo into a folder of your choosing:
 
@@ -136,9 +136,9 @@ To run PHoeNIx there are two options the difference being where you want it inst
 
    ```console
    nextflow run cdcgov/phoenix -r v1.0.0 -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
-   ```
+   ```  
 
-Running PHoeNIx this way means it will just pull the latest version on github to run. So if you want to run the same version every than cloning the repo is a better way to go.
+   Running PHoeNIx this way means it will just pull the version specified with `-r` on github to run and it will be installed into `~/.nextflow/assets/cdcgov/phoenix`.
 
 ## Testing Install
 
