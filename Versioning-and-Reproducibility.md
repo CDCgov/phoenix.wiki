@@ -13,7 +13,7 @@ git clone -b v1.0.0 https://github.com/CDCgov/phoenix
 or you are using the `nextflow run` command then you can run a particular "revision" (aka version) of the pipeline to run it by passing either a git branch, tag or commit SHA number) with the `-r` argument like:
 
 ```console
-nextflow run cdcgov/phoenix -r v1.0.0 -profile <singularity/docker/custom>,test -entry PHOENIX --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v1.0.0 -profile <singularity/docker/custom> -entry PHOENIX --kraken2db $PATH_TO_DB
 ```
 
 ### Updating PHoeNIx
