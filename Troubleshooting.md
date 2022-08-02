@@ -8,6 +8,24 @@ Once version 1.0 of the pipeline is released after beta-testing this page will c
 
 # Errors 
 
+## "contains uncommitted changes"
+
+If you run PHoeNix with `nextflow run cdcgov/phoenix ...` you may encounter this error:
+
+```
+N E X T F L O W  ~  version 21.10.6
+Project `cdcgov/phoenix` contains uncommitted changes -- Cannot switch to revision: v1.0.0
+```
+
+This happens when the pipeline was not allowed to run to completion and files were changed without the pipeline getting to the steps to reset them for the next run. Do to reset the pipeline run the following:
+
+```console
+gzip ~/.nextflow/assets/cdcgov/phoenix/assets/databases/REFSEQ_20210820_Bacteria_complete.msh
+rm -f ~/.nextflow/assets/cdcgov/phoenix/assets/databases/Ref_Seq/*.gz
+```
+
+## "sticked on revision"
+
 If you run:
 
 ```console
