@@ -15,6 +15,11 @@ or you are using the `nextflow run` command then you can run a particular "revis
 ```console
 nextflow run cdcgov/phoenix -r v1.0.0 -profile <singularity/docker/custom> -entry PHOENIX --kraken2db $PATH_TO_DB
 ```
+If you want to always run the latest version then pass the `latest` parameter:
+
+```console
+nextflow run cdcgov/phoenix -latest -r v1.0.0 -profile <singularity/docker/custom> -entry PHOENIX --kraken2db $PATH_TO_DB
+```
 
 ### Updating PHoeNIx
 
