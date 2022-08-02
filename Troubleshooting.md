@@ -8,18 +8,16 @@ Once version 1.0 of the pipeline is released after beta-testing this page will c
 
 # Errors 
 
-For an error with BBDuk like this:
+If you run:
 
-```
-java -ea -Xmx10g -Xms10g -cp /usr/local/opt/bbmap-38.90-1/current/ jgi.BBDuk -Xmx10g in1=SRR12352255_1.fastq.gz in2=SRR12352255_2.fastq.gz out1=SRR12352255_1.fastq.gz out2=SRR12352255_2.fastq.gz threads=6 hdist=1 k=31 ref=phiX.fasta
-Executing jgi.BBDuk [-Xmx10g, in1=SRR12352255_1.fastq.gz, in2=SRR12352255_2.fastq.gz, out1=SRR12352255_1.fastq.gz, out2=SRR12352255_2.fastq.gz, threads=6, hdist=1, k=31, ref=phiX.fasta]
-Version 38.90
-
-Set threads to 6
-Exception in thread "main" java.lang.RuntimeException: File 'SRR12352255_1.fastq.gz' was specified multiple times.
-	at shared.Tools.testForDuplicateFiles(Tools.java:219)
-	at jgi.BBDuk.<init>(BBDuk.java:918)
-	at jgi.BBDuk.main(BBDuk.java:78)
+```console
+nextflow run cdcgov/phoenix -profile singularity,test -entry PHOENIX --kraken2db $PWD/Kraken2DB/
 ```
 
-Notice here that the `in` file names are the same as the `out` file names and bbduk doesn't like this. To fix this just add something like `Sample_` to the beginning of your sample ids in your samplesheet and rerun the program. 
+You might run into an error that says something like:
+
+```console
+N E X T F L O W  ~  version 21.10.6
+Project `cdcgov/phoenix` currently is sticked on revision: v1.0.0 -- you need to specify explicitly a revision with the option `-r` to use it
+```
+This is because you need to tell nextflow what version (tag/branch) of the PHoeNIx you want to run by using the `-r` option. For more information see the [nf-core documentation](https://nf-co.re/usage/troubleshooting#warning-about-sticked-on-revision)
