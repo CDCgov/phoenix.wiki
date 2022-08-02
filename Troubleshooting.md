@@ -8,6 +8,8 @@ Once version 1.0 of the pipeline is released after beta-testing this page will c
 
 # Errors 
 
+**First make sure your `Nextflow >=21.10.6` and `Singularity >=3.8.0` are up-to-date, we have seen errors with older version of both software.**
+
 ## "contains uncommitted changes"
 
 If you run PHoeNix with `nextflow run cdcgov/phoenix ...` you may encounter this error:
