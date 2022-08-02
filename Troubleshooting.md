@@ -29,7 +29,7 @@ rm -f ~/.nextflow/assets/cdcgov/phoenix/assets/databases/Ref_Seq/*.gz
 If you run:
 
 ```console
-nextflow run cdcgov/phoenix -profile singularity,test -entry PHOENIX --kraken2db $PWD/Kraken2DB/
+nextflow run cdcgov/phoenix -profile singularity,test -entry PHOENIX --kraken2db $PATH_TO_DB
 ```
 
 You might run into an error that says something like:
@@ -41,7 +41,7 @@ Project `cdcgov/phoenix` currently is sticked on revision: v1.0.0 -- you need to
 This is because you need to tell nextflow what version (tag/branch) of the PHoeNIx you want to run by using the `-r` option. So instead run:
 
 ```console
-nextflow run cdcgov/phoenix -r v1.0.0 -profile singularity,test -entry PHOENIX --kraken2db $PWD/Kraken2DB/
+nextflow run cdcgov/phoenix -r v1.0.0 -profile singularity,test -entry PHOENIX --kraken2db $PATH_TO_DB
 ```
 
 For more information see the [nf-core documentation](https://nf-co.re/usage/troubleshooting#warning-about-sticked-on-revision)
