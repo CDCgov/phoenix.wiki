@@ -14,7 +14,7 @@
     * [Outputs](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#outputs)
       * [File Structure](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#output-file-structure)
       * [Output File Overview](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#output-file-overview)
-    * [Running on a HPC](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#running-on-a-high-performance-computing-hpc-cluster)
+  * [Running PHoeNIx on a HPC](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-a-High-Performance-Computing-(HPC)-Cluster)
   * [Pipeline Overview](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview)
     * [QC](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#qc)
     * [Analysis of Trimmed Reads](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-trimmed-reads)
