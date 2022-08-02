@@ -1,6 +1,6 @@
 # Configuration for Running PHoeNIx on a HPC 
 
-To run PHoeNIx on an HPC and submit jobs to a cluster you will need to make config file for your executor. We provide a [template](https://github.com/DHQP/QuAISAR_Nextflow/blob/main/conf/HPC_Template.config) in the conf folder to edit. How to pass this to PHoeNIx depends on the type of install you are using. 
+To run PHoeNIx on an HPC and submit jobs to a cluster you will need to make config file for your executor. We provide a [template](https://github.com/DHQP/QuAISAR_Nextflow/blob/main/conf/HPC_Template.config) in the conf folder to edit. How to pass this to PHoeNIx depends on the type of install you are using. For full details on configs see [nextflow documentation](https://www.nextflow.io/docs/latest/config.html?highlight=params#configuration).
 
 ## If you used `git clone` to install
 
