@@ -20,32 +20,32 @@
 
 3. Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.
 
-4. Download the `hash.k2d`, `opts.k2d`, `taxo.k2d` and `ktax_map.k2` files needed for the kraken2 subworkflow of PHoeNIx from the CDC sharefile link. At this time this is not downloadable via command line. Once downloaded the folder containing these files is passed to PHoeNIx via the `--kraken2db`.
+4. Download the `hash.k2d`, `opts.k2d`, and `taxo.k2d` files needed for the kraken2 subworkflow of PHoeNIx from the CDC sharefile link. You **CANNOT** use a different krakenDB for this as it needs to match the `ktax_map.k2` file that is included in the pipeline. At this time this is not downloadable via command line. Once downloaded the folder containing these files is passed to PHoeNIx via the `--kraken2db`.
     
-     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d`, `taxo.k2d` and `ktax_map.k2` are found in `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx. 
+     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d`, and `taxo.k2d` are found in the `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx. 
 
-7 (optional). If you installed nextflow via a conda environment activate the nextflow environment with:  
+5 (optional). If you installed nextflow via a conda environment activate the nextflow environment with:  
 
    ```console
    conda activate nextflow
    ```
 
-8. Run PHoeNIx on a test sample loaded with the package with a single command:
+6. Run PHoeNIx on a test sample loaded with the package with a single command:
 
     ```console
-    nextflow run cdcgov/phoenix -profile <singularity/docker/custom>,test -entry PHOENIX --kraken2db $PATH_TO_DB
+    nextflow run cdcgov/phoenix -r v1.0.0 -profile <singularity/docker/custom>,test -entry PHOENIX --kraken2db $PATH_TO_DB
     ```
 
-Note that we aren't cloning (downloading) the repo with this command just pulling directly. See [below](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-phoenix) for how to clone and have the software locally. 
+Note that this command clones (downloading) the repo to `~/.nextflow/assets/cdcgov/phoenix`. See [below](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-phoenix) for how to clone and have the software downloaded to a different location. 
 
     > * The pipeline comes with config profiles called `docker` and `singularity` which instruct the pipeline to use the named tool for software management. For example, `-profile test,docker`.
     > * Please check [nf-core/configs](https://github.com/nf-core/configs#documentation) to see if a custom config file to run nf-core pipelines already exists for your Institute. If so, you can simply use `-profile <institute>` in your command. This will enable either `docker` or `singularity` and set the appropriate execution settings for your local compute environment.
  
 
-9. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
+7. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
     ```console
-    nextflow run cdcgov/phoenix -profile <singularity/docker/custom> -entry PHOENIX --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+    nextflow run cdcgov/phoenix -r v1.0.0 -profile <singularity/docker/custom> -entry PHOENIX --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
     ```
 
 # All the Details
@@ -105,21 +105,22 @@ Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularit
 
 ### 4. Download Database files for Kraken2
 
-Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to. Download the `hash.k2d`, `opts.k2d`, `taxo.k2d` and `ktax_map.k2` files needed for the kraken2 subworkflow of PHoeNIx from the CDC sharefile link. At this time this is not downloadable via command line. Once downloaded the folder containing these files is passed to PHoeNIx via the `--kraken2db`.
+Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.Download the `hash.k2d`, `opts.k2d`, and `taxo.k2d` files needed for the kraken2 subworkflow of PHoeNIx from the CDC sharefile link. You **CANNOT** use a different krakenDB for this as it needs to match the `ktax_map.k2` file that is included in the pipeline. At this time this is not downloadable via command line. Once downloaded the folder containing these files is passed to PHoeNIx via the `--kraken2db`.
     
-     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d`, `taxo.k2d` and `ktax_map.k2` are found in `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx. 
+     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d` and `taxo.k2d` are found in `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx. 
 
 ## Run PHoeNIx
 
-To run PHoeNIx there are two options:
+To run PHoeNIx there are two options the difference being where you want it installed:
 
-1. Install the latest version via cloning PHoeNIx github repo
+1. Install the latest version via cloning PHoeNIx github repo into a folder of your choosing:
 
    ```console
+   cd $PATH_TO_INSTALL
    git clone https://github.com/CDCgov/phoenix 
    ```
 
-   If you want to run a particular version then you can download that with:
+   If you want to run a particular version then you can download that using the `-b` argument like this:
 
    ```console
    git clone -b v1.0.0 https://github.com/CDCgov/phoenix 
@@ -131,20 +132,26 @@ To run PHoeNIx there are two options:
    nextflow run $PATH_TO_INSTALL/phoenix/main.nf -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
    ```
 
-2. Alternatively, PHoeNIx run directly without cloning the repo like so:
+2. Alternatively, PHoeNIx run directly (will download to `~/.nextflow/assests/cdcgov/phoenix`:
 
    ```console
-   nextflow run cdcgov/phoenix -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+   nextflow run cdcgov/phoenix -r v1.0.0 -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
    ```
 
 Running PHoeNIx this way means it will just pull the latest version on github to run. So if you want to run the same version every than cloning the repo is a better way to go.
 
 ## Testing Install
 
-To test that the pipeline was installed and configured correctly run the following
+To test that the pipeline was installed and configured correctly run the following by running either:
 
    ```console
    nextflow run phoenix/main.nf -profile test,<singularity/docker/custom> -entry PHOENIX --kraken2db $PATH_TO_DB
+   ```
+
+   or 
+
+   ```console
+   nextflow run cdcgov/phoenix -r v1.0.0 -profile test,<singularity/docker/custom> -entry PHOENIX --kraken2db $PATH_TO_DB
    ```
 
 This command will run the pipeline on preloaded data. If all goes well you should see some output that looks like this:
