@@ -39,3 +39,9 @@ Checking cdcgov/phoenix ...
 ```
 
 Now you are all good to go!
+
+### What version am I running?
+
+PHoeNIx always tells you what version it is in its initial output:  
+
+![PHoeNIx_Version.PNG](https://github.com/CDCgov/phoenix/blob/main/images/PHoeNIx_Version.PNG)
