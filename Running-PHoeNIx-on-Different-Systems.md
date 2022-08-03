@@ -1,4 +1,4 @@
-# How do I adjust CPUs/Memory Usage?
+# How do I Adjust CPUs/Memory Usage?
 
 Nextflow uses config files to determine how many CPUs/Memory to give to jobs which are all found in the `conf` folder. The [test profile has it own config](https://github.com/CDCgov/phoenix/blob/main/conf/test.config) that can be edited to speed up the test sample as its just limited to 2 CPUs. 
 
