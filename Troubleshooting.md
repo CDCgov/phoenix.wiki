@@ -19,7 +19,7 @@ N E X T F L O W  ~  version 21.10.6
 Project `cdcgov/phoenix` contains uncommitted changes -- Cannot switch to revision: v1.0.0
 ```
 
-This happens when the pipeline was not allowed to run to completion and files were changed without the pipeline getting to the steps to reset them for the next run. Do to reset the pipeline run the following:
+This happens when the pipeline was not allowed to run to completion and files were changed without the pipeline getting to the steps to reset them for the next run. To reset the pipeline run the following:
 
 ```console
 gzip ~/.nextflow/assets/cdcgov/phoenix/assets/databases/REFSEQ_20210820_Bacteria_complete.msh
@@ -40,6 +40,7 @@ You might run into an error that says something like:
 N E X T F L O W  ~  version 21.10.6
 Project `cdcgov/phoenix` currently is sticked on revision: v1.0.0 -- you need to specify explicitly a revision with the option `-r` to use it
 ```
+
 This is because you need to tell nextflow what version (tag/branch) of the PHoeNIx you want to run by using the `-r` option. So instead run:
 
 ```console
