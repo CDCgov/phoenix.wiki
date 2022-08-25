@@ -227,27 +227,27 @@ This is the file tree for running one sample. *Designates files that will only b
 
 ## Output File Overview
 
-The following are an explanations of the files that are output:
+The following are an explanation of the files that are output:
  
 * [ANI](#ani) - Output of FastANI and Mash dist
 * [AMRFinder](#AMRFinder) - Output of FastANI and Mash dist
 * [Assembly](#assembly) - Assembly output from SPADes and filtering/header renaming steps. 
-* [BUSCO](#busco) - Output from BUSCO run on scaffolds.
+* [BUSCO](#busco---only-run-with--entry-cdc_phoenix) - Output from BUSCO run on scaffolds summarizing assembly completeness.
 * [fastp_trimd](#fastp) - Output of raw reads filtering and stats for trimmed, raw and unpaired reads. 
 * [fastqc](#fastqc) - Raw read QC
 * GAMMA
-  * [gamma_ar](#gamma_ar) - Output of GAMMA hits from curated AR database
-  * [gamma_hv](#gamma_hv) - Output of GAMMA hits from hypervirulence gene database
-  * [gamma_pf](#gamma_pf) - Output of GAMMA-S hits from plasmid finder database
+  * [gamma_ar](#gamma) - Output of GAMMA hits from curated AR database
+  * [gamma_hv](#gamma) - Output of GAMMA hits from hypervirulence gene database
+  * [gamma_pf](#gamma) - Output of GAMMA-S hits from plasmid finder database
 * Kraken2
-  * [kraken2_trimd](#kraken2_trimd) - Output of Kraken2 run on trimmed reads and Krona plots
-  * [kraken2_asmbld](#kraken2_asmbld) - Output of Kraken2 run on the assembly and Krona plots
-  * [kraken2_asmbld_weighted](#kraken2_asmbld_weighted) - Output of Kraken2 run on the assembly weighted by sequence length and Krona plots
+  * [kraken2_trimd](#kraken2) - Output of Kraken2 run on trimmed reads and Krona plots
+  * [kraken2_asmbld](#kraken2) - Output of Kraken2 run on the assembly and Krona plots
+  * [kraken2_asmbld_weighted](#kraken2) - Output of Kraken2 run on the assembly weighted by sequence length and Krona plots
 * [mlst](#mlst) - Output of MLST scans for assembly files against traditional PubMLST typing schemes
 * [quast](#quast) - Assembly QC metrics
 * [removedAdapters](#removedAdapters) - Output of BBDUK step to remove adapters
-* [srst2](#srst2) - Output of calling AR genes using the curated database on trimmed reads. 
-* [Sample Specific Files](#samples_specifc_files) - Files that summarize the results for a sample 
+* [srst2](#srst2---only-run-with--entry-cdc_phoenix) - Output of from SRST2 after mapping trimmed reads to a curated AR database. 
+* [Sample Specific Files](#sample-specific-files) - Files that summarize the results for a sample 
 * [Run Specific Files](#run-specific-files) - A file that summarizes multiple samples *A good first place to start*
 * [MultiQC](#multiqc) - Aggregate report describing results and FastQC from the whole pipeline
 * [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
@@ -362,10 +362,10 @@ FastP is a tool designed to provide fast all-in-one preprocessing for FastQ file
     * `*_ResGANNCBI_*.psl`: 
 * `gamma_hv/`
     * `*_HyperVirulence_*.gamma`: Output of GAMMA that are the best matches from the [hypervirulence database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps).
-    * `*_HyperVirulence_*.psl`: 
+    * `*_HyperVirulence_*.psl`: blat output in psl format
 * `gamma_pf/`
     * `*_PF-Replicons_*.gamma`: Output of GAMMA-S that are the best matches from the [plasmid finder database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps) without translating them. 
-    * `*_PF-Replicons_*.psl`: 
+    * `*_PF-Replicons_*.psl`: blat output in psl format
 
 </details>
 
@@ -464,36 +464,34 @@ SRST2 Short Read Sequence Typing for Bacterial Pathogens. For further reading an
 
 * `*.synopsis`: This file contains a summary of stats for the sample and will provide warnings and alerts for metrics that don't meet quality standards. This is an example output: 
 ```
-----------Checking SRR17250615 for successful completion on ----------
-Summarized                    : SUCCESS  : Mon Jun 20 00:33:05 EDT 2022
-FASTQs                        : SUCCESS  : R1: 172799474bps R2: 172962956bps
-RAW_READ_COUNTS               : SUCCESS  : 1445648 individual reads found in sample (722824 paired reads)
-RAW_Q30_R1%                   : SUCCESS  : Q30_R1% at 93% (Threshold is 90)
-RAW_Q30_R2%                   : SUCCESS  : Q30_R2% at 84% (Threshold is 70)
-TRIMMED_BPS                   : SUCCESS  : R1: 136957271bps R2: 124338571bps Unpaired: 16137177bps
-TRIMMED_READ_COUNTS           : SUCCESS  : 1292222 individual reads found in sample (603199 paired reads, 85824 singled reads)
-TRIMMED_Q30_R1%               : SUCCESS  : Q30_R1% at 98% (Threshold is 90)
-TRIMMED_Q30_R2%               : SUCCESS  : Q30_R2% at 96% (Threshold is 70)
-KRAKEN2_CLASSIFY_READS        : SUCCESS  : 8.77% Paraliobacillus lotor with 9.15% unclassified reads
-KRAKEN2_READS_CONTAM          : WARNING  : No species have been found above the 25% threshold
-ASSEMBLY                      : SUCCESS  : 394 scaffolds found
-SCAFFOLD_TRIM                 : WARNING  : 272 scaffolds remain which is high. 122 were removed due to shortness
-KRAKEN2_CLASSIFY_ASMBLD       : SUCCESS  :  Paraliobacillus(67.28%) lotor(6.99%) with 0% unclassified contigs
-KRAKEN2_ASMBLD_CONTAM         : ALERT    : No species have been found above 25% abundance
-KRAKEN2_CLASSIFY_WEIGHTED     : SUCCESS  : Paraliobacillus(1783100.00%) lotor(49050.00%) with 0% unclassified contigs
-KRAKEN2_WEIGHTED_CONTAM       : WARNING  : No species have been found above the 25% threshold
-QUAST                         : SUCCESS  : #-272 length-5222859 n50-63306 %GC-50.75
-TAXA-ANI_REFSEQ               : SUCCESS  : Escherichia coli
-ASSEMBLY_RATIO(SD)            : SUCCESS  : 1.0192x(.2825-SD) against E.coli
-COVERAGE                      : SUCCESS  : 53.11x coverage based on trimmed reads
-BUSCO_ENTEROBACTERALES_ODB10  : SUCCESS  : 100% (440/440)
-FASTANI_REFSEQ                : SUCCESS  : 99.03%ID-85.16%COV-Escherichia coli(Escherichia_coli_GCF_016780285.1_ASM1678028v1_genomic.fna.gz)
-MLST-ECOLI                    : SUCCESS  : ST541
-GAMMA_AR                      : SUCCESS  : 10 AR gene(s) found from ResGANNCBI_20210507
-SRST2                         : SUCCESS  : 13 gene(s) found from ResGANNCBI_20210507
-PLASMID_REPLICONS             : SUCCESS  : 7 replicon(s) found from SRR17250615_PF-Replicons
-HYPERVIRULENCE                : SUCCESS  : No hypervirulence genes were found from SRR17250615_HyperVirulence
----------- SRR17250615 completed as WARNING ----------
+----------Checking SRR13965548 for successful completion on Wed Aug 24 20:35:21 EDT 2022----------
+Summarized                    : SUCCESS  : Wed Aug 24 20:35:21 EDT 2022
+FASTQs                        : SUCCESS  : R1: 162619297bps R2: 162746430bps
+RAW_READ_COUNTS               : SUCCESS  : 2292094 individual reads found in sample (1146047 paired reads)
+RAW_Q30_R1%                   : SUCCESS  : Q30_R1% at 96% (Threshold is 90)
+RAW_Q30_R2%                   : SUCCESS  : Q30_R2% at 90% (Threshold is 70)
+TRIMMED_BPS                   : SUCCESS  : R1: 131471220bps R2: 128520056bps Unpaired: 18664421bps
+TRIMMED_READ_COUNTS           : SUCCESS  : 2004967 individual reads found in sample (929887 paired reads, 145193 singled reads)
+TRIMMED_Q30_R1%               : SUCCESS  : Q30_R1% at 99% (Threshold is 90)
+TRIMMED_Q30_R2%               : SUCCESS  : Q30_R2% at 97% (Threshold is 70)
+KRAKEN2_CLASSIFY_READS        : SUCCESS  : 5.15% Acinetobacter baumannii with 1.19% unclassified reads
+KRAKEN2_READS_CONTAM          : SUCCESS  : Only one genus has been found above the 25% threshold
+ASSEMBLY                      : SUCCESS  : 5560 scaffolds found
+SCAFFOLD_TRIM                 : WARNING  : 1235 scaffolds remain which is high. 4325 were removed due to shortness
+KRAKEN2_CLASSIFY_WEIGHTED     : SUCCESS  : Acinetobacter(82.24%) baumannii(81.72%) with 0.08% unclassified contigs
+KRAKEN2_WEIGHTED_CONTAM       : SUCCESS  : Only one genus has been found above the 25% threshold
+QUAST                         : SUCCESS  : #-1235 length-4654578 n50-98939 %GC-41.09
+TAXA-ANI_REFSEQ               : SUCCESS  : Acinetobacter baumannii
+ASSEMBLY_RATIO(SD)            : SUCCESS  : 1.1650x(2.5126-SD) against A.baumannii
+COVERAGE                      : SUCCESS  : 59.86x coverage based on trimmed reads (Target:40x)
+FASTANI_REFSEQ                : SUCCESS  : 99.99%ID-99.59%COV-Acinetobacter baumannii(Acinetobacter_baumannii_GCF_007647215.1_ASM764721v1_genomic.fna.gz)
+MLST-ABAUMANNII(OXFORD)       : FAILED   : No type identified, but scheme is abaumannii(Oxford)
+GAMMA_AR                      : SUCCESS  : 18 AR gene(s) found from ResGANNCBI_20210507
+AMRFINDER                     : SUCCESS  : 3 point mutation(s) found
+PLASMID_REPLICONS             : SUCCESS  : 2 replicon(s) found from SRR13965548_PF-Replicons
+HYPERVIRULENCE                : SUCCESS  : 1 gene(s) found from SRR13965548_HyperVirulence
+Auto Pass/FAIL                : PASS     : Minimum Requirements met for coverage(30x)/ratio_stdev(<2.58)/min_length(>1000000) to pass auto QC filtering
+---------- SRR13965548 completed as WARNING ----------
 ```
 
 * `*.tax`: This file contains the best taxa id. This is an example output:
@@ -518,7 +516,7 @@ Actual_length: 5117973
 Expected_length: 4980531
 Ratio: 1.0276
 ``` 
-* `*_summaryline.tsv`: This is a one line summary that contains the columns: ID, Coverage, Genome_Length, Assembly_Ratio_(STDev), number_of_Contigs, Species, MLST_Scheme, MLST, GC_%, Beta_Lactam_Resistance_Genes, Other_AR_Genes, Hypervirulence_Genes. This will be combined together later for a full summary. 
+* `*_summaryline.tsv`: This is a one line summary that contains the columns: ID, QC_Outcome, Coverage, Genome_Length, Assembly_Ratio_(STDev), number_of_Scaffolds, Species, MLST_Scheme_1, MLST_1, MLST_Scheme_2, MLST_2, GC_%, Beta_Lactam_Resistance_Genes, Other_AR_Genes, Hypervirulence_Genes, AMRFinder_Point_Mutations, QC_Reason. This will be combined together later for a full summary. 
 
 </details>
 
