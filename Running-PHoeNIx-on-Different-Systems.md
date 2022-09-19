@@ -74,11 +74,31 @@ For states that are using [Terra.bio](https://terra.bio/) to run bioinformatic w
 
 16. Once your run is complete navigate to the "DATA" tab and click on "sample" on the left hand navigation pane. 
 17. Click the blue gear "SETTINGS" button above the table. This will open a pop up menu of all the output that is produced by PHoeNIx. 
-18. Select the following fields and place them in this order:
-  * 
-  * 
-  * 
-  * 
-  * 
+18. Select the following fields and place them in this order:  
+  * qc_outcome  
+  * warning_count  
+  * coverage  
+  * genome_length  
+  * assembly_ratio  
+  * scaffold_count  
+  * species  
+  * taxa_confidence  
+  * taxa_source  
+  * mlst_1  
+  * mlst_scheme_1  
+  * mlst_2  
+  * mlst_scheme_2  
+  * gc_percent  
+  * kraken2_trimmed  
+  * kraken2_weighted  
+  * beta_lactam_resistance_genes  
+  * other_ar_genes  
+  * hypervirulence_genes  
+  * amrfinder_point_mutations  
+  * qc_reason  
+ 19. Click "save this column selection" and give it a name so we can load this column selection quicker next time.  
+ 20. These fields will be the same as those in the [`Phoenix_Output_Report.tsv`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) file that is an overview of the entire run.  
+ 21. All files in from the phoenix run on a sample are available for download in a zipped file that is found in the `full_results` column. Or you can download a particular file by selecting the column from the "settings" button and then clicking the hyperlink found in that column.  
+ 22. You will probably also want to have a look at the [`synopsis`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files) file that is found in the `synopsis` column, which well explain the [WARNINGS]() and [ALERTS]() for a particular sample. 
 
 
