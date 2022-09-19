@@ -25,3 +25,60 @@ After editing the [template](https://github.com/DHQP/QuAISAR_Nextflow/blob/main/
 ```console
 nextflow run cdcgov/phoenix -r v1.0.0 -entry PHOENIX -profile singularity -c mycustom_config.config --input samplesheet.csv --kraken2db $PATH_TO_DB
 ```
+
+# Running PHoeNIx on Terra
+
+For states that are using [Terra.bio](https://terra.bio/) to run bioinformatic workflows like SARS-CoV-2 genomic characterization we have provided PHoeNIx as a workflow that can be imported into your workspace. 
+
+1. Upload your samples just as you would for other analysis. Your metadata.tsv file should contain at minimum the headers `entity:sample_id`, `Read_1`, and `Read_2` in a tab delaminated file. Once files are uploaded proceed to importing the workflow into your workspace.  
+2. Email [HAISeq@cdc.gov](mailto:HAISeq@cdc.gov), with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to. Download the `hash.k2d`, `opts.k2d`, and `taxo.k2d` files needed for PHoeNIx from the CDC sharefile link. You CANNOT use a different krakenDB for this as it needs to match the `ktax_map.k2` file that is included in the pipeline. At this time this is not downloadable via command line.  
+3. Upload the `hash.k2d`, `opts.k2d`, and `taxo.k2d` files into a google bucket folder either in your google cloud workspace or under the "Data" tab in your workspace use the left hand navigation pane to go to the "Files" tab and click the blue "Upload" button in the upper right hand corner. 
+4. Under the "Data" tab in your workspace use the left hand navigation pane to go to the "Workspace Data" tab. Create a Key/Value pair for the uploaded kraken2 database.  
+  * The key is just a string of your choosing.  
+  * The value should be the google bucket location of the kraken2 database folder where the `hash.k2d`, `opts.k2d`, and `taxo.k2d` files can be found.  You can find the hyperlink by going to "Files" tab and right clicking on the kraken2_db folder you uploaded and then click "copy link address" in the pop up menu. This can then be copied to the value field in the "workspace data" tab.  
+
+![Steps 4](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra7.PNG)  
+
+5. Under the workflows tab click the `+` blue circle in the "Find a workflow" box to add a new workflow.  
+6. In the pop-up window click dockstore, which will take you to the dockstore website where we will search for the PHoeNIx workflow.  
+
+![Steps 5-6](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra1.PNG)  
+
+7. Search "phoenix" in the search bar of the dockstore webpage.   
+8. The PHoeNIx workflow should then appear in the search output. Make sure it says "WDL" under the format column as there is also a nextflow version of the pipeline that will not work on Terra. Click the workflow hyperlink.   
+
+![Steps 7-8](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra2.PNG)  
+
+9. Now you will should be in a dockstore page for the PHoeNIx workflow. Click on the latest version of the pipeline on the right hand side of the page in the "recent versions" menu. The greyed out "Terra" button should now turn blue. Click it.  
+
+![Step 9](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra3.PNG)  
+
+10. Select the Destination Workspace you want to import the workflow into from the drop down menu. Then click the blue "import" button.  
+
+![Step 10](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra4.PNG)  
+
+11. Importing the workflow should immediately take you to its workflow space in your chosen workspace. Click the "Outputs" table and then click the "Use defaults" hyperlink to auto fill the output names. **If you forget to do this you won't have output saved!**    
+
+![Step 11](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra5.PNG)  
+
+12. Click the "Select Data" blue button and select the samples you want to analyze from the pop up window. Then click save to close the pop up window. 
+13. Click the "Inputs tab" and fill in the following REQUIRED fields.  
+  * `kraken2db`  - `workspace.kraken2_db`  (here kraken2_db should be the key you used when you added the kraken database to your workspace)  
+  * `read1` - `this.read_1` (here "read_1" should match the name of the 2nd column in your metadata.tsv file)  
+  * `read2` - `this.read_2` (here "read_2" should match the name of the 3rd column in your metadata.tsv file)  
+  * `samplename` - this.sample_id (here "sample_id " should match the name of the 1st column in your metadata.tsv file)  
+14. There are optional fields for `CPU`, `disk_size` and `memory` that you can adjust if there are errors regarding lack of resources. You will need at least >40GB of memory. **DO NOT add anything for the docker option**.  
+15. Click the blue "Save" button on the right hand side of the page and this will cause the greyed out "RUN ANAYLISIS" to turn blue. Click "RUN ANAYLISIS" and this will launch the pipeline. 
+
+![Step 12-15](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra6.PNG)
+
+16. Once your run is complete navigate to the "DATA" tab and click on "sample" on the left hand navigation pane. 
+17. Click the blue gear "SETTINGS" button above the table. This will open a pop up menu of all the output that is produced by PHoeNIx. 
+18. Select the following fields and place them in this order:
+  * 
+  * 
+  * 
+  * 
+  * 
+
+
