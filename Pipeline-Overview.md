@@ -72,9 +72,9 @@
 
 Evaluating the quality of a genome assembly is more of an art than clear cut rules. The auto "PASS/FAIL" are metrics we deem to be the bare minimum quality standards and are:
 
-* <30x coverage
-* Assembly ratio stdev >2.58
-* Min assembly length <1,000,000bp
+* &gt;30x coverage
+* Assembly ratio stdev <2.58
+* Min assembly length >1,000,000bp
 
 In addition to this information, staff should also consider other QC metrics (see more below), what species is being sequenced (some species complexes might have lower quality assemblies) and what you plan to do with the data. If there are particular metrics you are interested in then please submit a [feature request](https://github.com/CDCgov/phoenix/wiki/Contributing-and-Issues#requesting-changes) for consideration. 
 
@@ -84,14 +84,14 @@ Warnings are defined as "out of line with what is expected and MAY cause problem
 * <1,000,000 total reads for each raw and trimmed reads   
 * % reads with Q30 average for R1 (<90%) and R2 (<70%)  
 * &gt;200 scaffolds   
-* Checking that %GC content is within 2.85 stdev away from the mean %GC content for the species determined
+* Checking that %GC content is within 2.58 stdev away from the mean %GC content for the species determined
 * Contamination check  
   * &gt;30% unclassified reads   
-  * Only 1 genera >25% of assigned reads
+  * Confirm there is only 1 genera with >25% of assigned reads
 
 ### ALERTS  
 
 Alerts are defined as "something to note, but doesn't mean it's a poor-quality assembly". The following will produce ALERTS in the [synopsis file](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files):  
 * No orphaned reads found after trimming
-* <10 reference genomes for species identiied so no stdev for assembly ratio and %GC content calculated  
+* <10 reference genomes for species identified so no stdev for assembly ratio or %GC content calculated  
 * &gt;150x coverage  
