@@ -24,6 +24,7 @@
   * [Running PHoeNIx on Different Systems](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems)
       * [Adjusting Memory/CPU Usage](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems#how-do-i-adjust-cpusmemory-usage)
       * [Configuration for Running PHoeNIx on a HPC](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems#configuration-for-running-phoenix-on-a-high-performance-computing-hpc-cluster)
+      * [Running PHoeNIx on Terra](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-on-terra)
   * [Versioning Control and Reproducibility](https://github.com/CDCgov/phoenix/wiki/Versioning-and-Reproducibility)
   * [Troubleshooting](https://github.com/CDCgov/phoenix/wiki/Troubleshooting)
   * [Guidance](https://github.com/CDCgov/phoenix/wiki/Guidance)
