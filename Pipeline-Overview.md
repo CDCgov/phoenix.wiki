@@ -65,3 +65,33 @@
 16. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the weighted assembled scaffolds using the same database. This additional step allows us to check if any contamination made it into the assembly and this taxa call will be used if FastANI fails.  
 
 **This step is only run with `-entry CDC_PHOENIX`**
+
+## Pipeline QC Checks
+
+### Auto PASS/FAIL
+
+Evaluating the quality of a genome assembly is more of an art than clear cut rules. The auto "PASS/FAIL" are metrics we deem to be the bare minimum quality standards and are:
+
+* <30x coverage
+* Assembly ratio stdev >2.58
+* Min assembly length <1,000,000bp
+
+In addition to this information, staff should also consider other QC metrics (see more below), what species is being sequenced (some species complexes might have lower quality assemblies) and what you plan to do with the data. If there are particular metrics you are interested in then please submit a [feature request](https://github.com/CDCgov/phoenix/wiki/Contributing-and-Issues#requesting-changes) for consideration. 
+
+### WARNINGS  
+
+Warnings are defined as "out of line with what is expected and MAY cause problems downstream". The following will produce WARNINGS in the [synopsis file](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files):  
+* <1,000,000 total reads for each raw and trimmed reads   
+* % reads with Q30 average for R1 (<90%) and R2 (<70%)  
+* &gt;200 scaffolds   
+* Checking that %GC content is within 2.85 stdev away from the mean %GC content for the species determined
+* Contamination check  
+  * &gt;30% unclassified reads   
+  * Only 1 genera >25% of assigned reads
+
+### ALERTS  
+
+Alerts are defined as "something to note, but doesn't mean it's a poor-quality assembly". The following will produce ALERTS in the [synopsis file](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files):  
+* No orphaned reads found after trimming
+* <10 reference genomes for species identiied so no stdev for assembly ratio and %GC content calculated  
+* &gt;150x coverage  
