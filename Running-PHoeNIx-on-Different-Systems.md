@@ -66,7 +66,7 @@ For states that are using [Terra.bio](https://terra.bio/) to run bioinformatic w
   * `kraken2db`  - `workspace.kraken2_db`  (here kraken2_db should be the key you used when you added the kraken database to your workspace)  
   * `read1` - `this.read_1` (here "read_1" should match the name of the 2nd column in your metadata.tsv file)  
   * `read2` - `this.read_2` (here "read_2" should match the name of the 3rd column in your metadata.tsv file)  
-  * `samplename` - this.sample_id (here "sample_id " should match the name of the 1st column in your metadata.tsv file)  
+  * `samplename` - `this.sample_id` (here "sample_id " should match the name of the 1st column in your metadata.tsv file)  
 14. There are optional fields for `CPU`, `disk_size` and `memory` that you can adjust if there are errors regarding lack of resources. You will need at least >50GB of memory. **DO NOT add anything for the docker option**.  
 15. Click the blue "Save" button on the right hand side of the page and this will cause the greyed out "RUN ANAYLISIS" to turn blue. Click "RUN ANAYLISIS" and this will launch the pipeline. 
 
