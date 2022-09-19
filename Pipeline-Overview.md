@@ -68,6 +68,13 @@
 
 ## Pipeline QC Checks
 
+### Notes on Evaluating Genome Assembly Quality
+
+There are 3 "C"s we are concerned with when evaluating genome assemblies:
+* Contiguity: the size and number of contigs.  
+* Completeness: the content of contigs, particularly the gene content.  
+* Correctness: ordering and location of contigs.  
+
 ### Auto PASS/FAIL
 
 Evaluating the quality of a genome assembly is more of an art than clear cut rules. The auto "PASS/FAIL" are metrics we deem to be the bare minimum quality standards and are:
