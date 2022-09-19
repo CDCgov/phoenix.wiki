@@ -21,6 +21,7 @@
     * [Assembly](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#assembly)
     * [QC of Assembled Scaffolds](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#qc-of-assembled-scaffolds--500bps)
     * [Analysis of Assembled Scaffolds >= 500bps](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps)
+    * [Pipeline QC Checks](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#pipeline-qc-checks)
   * [Running PHoeNIx on Different Systems](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems)
       * [Adjusting Memory/CPU Usage](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems#how-do-i-adjust-cpusmemory-usage)
       * [Configuration for Running PHoeNIx on a HPC](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems#configuration-for-running-phoenix-on-a-high-performance-computing-hpc-cluster)
