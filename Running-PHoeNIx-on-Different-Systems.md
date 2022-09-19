@@ -99,6 +99,6 @@ For states that are using [Terra.bio](https://terra.bio/) to run bioinformatic w
  19. Click "save this column selection" and give it a name so we can load this column selection quicker next time.  
  20. These fields will be the same as those in the [`Phoenix_Output_Report.tsv`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) file that is an overview of the entire run.  
  21. All files in from the phoenix run on a sample are available for download in a zipped file that is found in the `full_results` column. Or you can download a particular file by selecting the column from the "settings" button and then clicking the hyperlink found in that column.  
- 22. You will probably also want to have a look at the [`synopsis`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files) file that is found in the `synopsis` column, which well explain the [WARNINGS]() and [ALERTS]() for a particular sample. 
+ 22. You will probably also want to have a look at the [`synopsis`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files) file that is found in the `synopsis` column, which well explain the [WARNINGS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#warnings) and [ALERTS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#alerts) for a particular sample. 
 
 
