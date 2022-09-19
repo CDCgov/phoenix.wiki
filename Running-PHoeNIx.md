@@ -166,6 +166,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┣ 📜SRR17250615.synopsis  
  ┃ ┣ 📜SRR17250615.tax  
  ┃ ┣ 📜SRR17250615_Assembly_ratio_20210819.txt  
+ ┃ ┣ 📜SRR17250615_GC_content_20210819.txt  
  ┃ ┗ 📜SRR17250615_summaryline.tsv  
  ┣ 📂multiqc  
  ┃ ┣ 📂multiqc_data  
@@ -464,58 +465,75 @@ SRST2 Short Read Sequence Typing for Bacterial Pathogens. For further reading an
 
 * `*.synopsis`: This file contains a summary of stats for the sample and will provide warnings and alerts for metrics that don't meet quality standards. This is an example output: 
 ```
-----------Checking SRR13965548 for successful completion on Wed Aug 24 20:35:21 EDT 2022----------
-Summarized                    : SUCCESS  : Wed Aug 24 20:35:21 EDT 2022
-FASTQs                        : SUCCESS  : R1: 162619297bps R2: 162746430bps
-RAW_READ_COUNTS               : SUCCESS  : 2292094 individual reads found in sample (1146047 paired reads)
-RAW_Q30_R1%                   : SUCCESS  : Q30_R1% at 96% (Threshold is 90)
-RAW_Q30_R2%                   : SUCCESS  : Q30_R2% at 90% (Threshold is 70)
-TRIMMED_BPS                   : SUCCESS  : R1: 131471220bps R2: 128520056bps Unpaired: 18664421bps
-TRIMMED_READ_COUNTS           : SUCCESS  : 2004967 individual reads found in sample (929887 paired reads, 145193 singled reads)
-TRIMMED_Q30_R1%               : SUCCESS  : Q30_R1% at 99% (Threshold is 90)
-TRIMMED_Q30_R2%               : SUCCESS  : Q30_R2% at 97% (Threshold is 70)
-KRAKEN2_CLASSIFY_READS        : SUCCESS  : 5.15% Acinetobacter baumannii with 1.19% unclassified reads
+---------- Checking SRR12352153 for successful completion on Fri Sep 16 15:27:15 EDT 2022 ----------
+Summarized                    : SUCCESS  : Fri Sep 16 15:27:15 EDT 2022
+FASTQs                        : SUCCESS  : R1: 165249420bps R2: 165400291bps
+RAW_READ_COUNTS               : SUCCESS  : 1445464 individual reads found in sample (722732 paired reads)
+RAW_Q30_R1%                   : WARNING  : Q30_R1% at 88% (Threshold is 90%)
+RAW_Q30_R2%                   : SUCCESS  : Q30_R2% at 71% (Threshold is 70%)
+TRIMMED_BPS                   : SUCCESS  : R1: 103339444bps R2: 84715304bps Unpaired: 28753074bps
+TRIMMED_READ_COUNTS           : SUCCESS  : 1147210 individual reads found in sample (494219 paired reads, 158772 singled reads)
+TRIMMED_Q30_R1%               : SUCCESS  : Q30_R1% at 98% (Threshold is 90%)
+TRIMMED_Q30_R2%               : SUCCESS  : Q30_R2% at 96% (Threshold is 70%)
+KRAKEN2_CLASSIFY_READS        : SUCCESS  : 32.86% Klebsiella pneumoniae with 1.63% unclassified reads
 KRAKEN2_READS_CONTAM          : SUCCESS  : Only one genus has been found above the 25% threshold
-ASSEMBLY                      : SUCCESS  : 5560 scaffolds found
-SCAFFOLD_TRIM                 : WARNING  : 1235 scaffolds remain which is high. 4325 were removed due to shortness
-KRAKEN2_CLASSIFY_WEIGHTED     : SUCCESS  : Acinetobacter(82.24%) baumannii(81.72%) with 0.08% unclassified contigs
+ASSEMBLY                      : SUCCESS  : 195 scaffolds found
+SCAFFOLD_TRIM                 : SUCCESS  : 123 scaffolds remain. 72 were removed due to shortness
+KRAKEN2_CLASSIFY_WEIGHTED     : SUCCESS  : Klebsiella(97.59%) pneumoniae(97.28%) with 0.00% unclassified scaffolds
 KRAKEN2_WEIGHTED_CONTAM       : SUCCESS  : Only one genus has been found above the 25% threshold
-QUAST                         : SUCCESS  : #-1235 length-4654578 n50-98939 %GC-41.09
-TAXA-ANI_REFSEQ               : SUCCESS  : Acinetobacter baumannii
-ASSEMBLY_RATIO(SD)            : SUCCESS  : 1.1650x(2.5126-SD) against A.baumannii
-COVERAGE                      : SUCCESS  : 59.86x coverage based on trimmed reads (Target:40x)
-FASTANI_REFSEQ                : SUCCESS  : 99.99%ID-99.59%COV-Acinetobacter baumannii(Acinetobacter_baumannii_GCF_007647215.1_ASM764721v1_genomic.fna.gz)
-MLST-ABAUMANNII(OXFORD)       : FAILED   : No type identified, but scheme is abaumannii(Oxford)
-GAMMA_AR                      : SUCCESS  : 18 AR gene(s) found from ResGANNCBI_20210507
-AMRFINDER                     : SUCCESS  : 3 point mutation(s) found
-PLASMID_REPLICONS             : SUCCESS  : 2 replicon(s) found from SRR13965548_PF-Replicons
-HYPERVIRULENCE                : SUCCESS  : 1 gene(s) found from SRR13965548_HyperVirulence
+QUAST                         : SUCCESS  : #-123 length-5608577 n50-177421 %GC-57.19
+QUAST_GC_Content              : SUCCESS  : %GC-57.19 is within 56.09796-58.11529 (2.58*0.39096stdevs) away from the mean of 57.10662.
+TAXA-ANI_REFSEQ               : SUCCESS  : Klebsiella pneumoniae
+ASSEMBLY_RATIO(SD)            : SUCCESS  : 1.0004x(.0074-SD) against K.pneumoniae
+COVERAGE                      : ALERT    : 38.65x coverage based on trimmed reads (Target:40x)
+FASTANI_REFSEQ                : SUCCESS  : 99.85%ID-94.76%COV-Klebsiella pneumoniae(Klebsiella_pneumoniae_GCF_001855315.1_ASM185531v1_genomic.fna.gz)
+MLST-KLEBSIELLA               : SUCCESS  : ST147
+GAMMA_AR                      : SUCCESS  : 26 AR gene(s) found from ResGANNCBI_20210507
+AMRFINDER                     : SUCCESS  : 5 point mutation(s) found
+PLASMID_REPLICONS             : SUCCESS  : 10 replicon(s) found from SRR12352153_PF-Replicons
+HYPERVIRULENCE                : SUCCESS  : No hypervirulence genes were found from SRR12352153_HyperVirulence
 Auto Pass/FAIL                : PASS     : Minimum Requirements met for coverage(30x)/ratio_stdev(<2.58)/min_length(>1000000) to pass auto QC filtering
----------- SRR13965548 completed as WARNING ----------
+---------- SRR12352153 completed as WARNING ----------
+WARNINGS: out of line with what is expected and MAY cause problems downstream.
+ALERT: something to note, does not mean it is a poor-quality assembly.
 ```
 
 * `*.tax`: This file contains the best taxa id. This is an example output:
 ```
-(ANI_REFSEQ)-99.83%ID-93.46%COV-SRR13183128.fastANI.txt
+(ANI_REFSEQ)-99.85%ID-94.76%COV-SRR12352153.fastANI.txt
 D:	Bacteria
 P:	Proteobacteria
 C:	Gammaproteobacteria
 O:	Enterobacterales
 F:	Enterobacteriaceae
-G:	Enterobacter
-s:	cloacae
+G:	Klebsiella
+s:	pneumoniae
 ```
 
 * `*_Assembly_ratio_20210819.txt`: This file contains information on the assembly ratio and standard dev for the sample. This is an example output:
 ```
-Tax: Enterobacter cloacae
-NCBI_TAXID: 550
-Species_St.Dev: 506000
-Isolate_St.Devs: .2716
-Actual_length: 5117973
-Expected_length: 4980531
-Ratio: 1.0276
-``` 
+Tax: Klebsiella pneumoniae
+NCBI_TAXID: 573
+Species_St.Dev: 264827
+Isolate_St.Devs: .0074
+Actual_length: 5608577
+Expected_length: 5606613
+Ratio: 1.0004
+```
+
+* `*_GC_content_20210819.txt`: This file contains information on the assembly ratio and standard dev for the sample. This is an example output:
+```
+Tax: Klebsiella pneumoniae
+NCBI_TAXID: 573
+Species_GC_StDev: 0.3909562608027466
+Species_GC_Min: 41.6
+Species_GC_Max: 66.5
+Species_GC_Mean: 57.10662490502695
+Species_GC_Count: 11319
+```  
+
+
+
 * `*_summaryline.tsv`: This is a one line summary that contains the columns: ID, QC_Outcome, Coverage, Genome_Length, Assembly_Ratio_(STDev), number_of_Scaffolds, Species, MLST_Scheme_1, MLST_1, MLST_Scheme_2, MLST_2, GC_%, Beta_Lactam_Resistance_Genes, Other_AR_Genes, Hypervirulence_Genes, AMRFinder_Point_Mutations, QC_Reason. This will be combined together later for a full summary. 
 
 </details>
