@@ -61,8 +61,9 @@
   - Additional databases are used:
     - Database of hypervirulence genes from [Russo et al.](https://doi.org/10.1128/JCM.00776-18)    
     - [PlasmidFinder](https://bitbucket.org/genomicepidemiology/plasmidfinder/src/master/)  
-15. [`AMRFinderPlus`](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/) is run and the point mutations are reported in the `Phoenix_Output_Report.tsv`
-16. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the weighted assembled scaffolds using the same database. This additional step allows us to check if any contamination made it into the assembly and this taxa call will be used if FastANI fails.  
+15. [`PROKKA`](https://github.com/tseemann/prokka) is run on the scaffolds to generated a translated `.faa` file and an annotated `.gff` file, which will be passed to AMRFinder.
+16. [`AMRFinderPlus`](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/) is run and the point mutations are reported in the `Phoenix_Output_Report.tsv`. The translated `.faa` and annotated `.gff` files from PROKKA are passed to AMRFinder as described in the [AMRFinder documentation](https://github.com/ncbi/amr/wiki/Methods#combining-translated-nucleotide-and-protein-hits).
+17. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the weighted assembled scaffolds using the same database. This additional step allows us to check if any contamination made it into the assembly and this taxa call will be used if FastANI fails.  
 
 **This step is only run with `-entry CDC_PHOENIX`**
 
