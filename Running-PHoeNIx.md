@@ -79,9 +79,9 @@ The output of PHoeNIx is structured like the following:
 📦results  
  ┣ 📂SRR17250615  
  ┃ ┣ 📂AMRFinder  
- ┃ ┃ ┣ 📜SRR13183128_AMRFinder_Organism.csv  
- ┃ ┃ ┣ 📜SRR13183128_all_mutations.tsv  
- ┃ ┃ ┗ 📜SRR13183128_amr_hits.tsv    
+ ┃ ┃ ┣ 📜SRR17250615_AMRFinder_Organism.csv  
+ ┃ ┃ ┣ 📜SRR17250615_all_mutations.tsv  
+ ┃ ┃ ┗ 📜SRR17250615_amr_hits.tsv    
  ┃ ┣ 📂ANI  
  ┃ ┃ ┣ 📂fastANI  
  ┃ ┃ ┃ ┗ 📜SRR17250615.fastANI.txt  
