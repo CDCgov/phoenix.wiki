@@ -37,6 +37,10 @@ For states that are using [Terra.bio](https://terra.bio/) to run bioinformatic w
   * The key is just a string of your choosing.  
   * The value should be the google bucket location of the kraken2 database folder where the `hash.k2d`, `opts.k2d`, and `taxo.k2d` files can be found.  You can find the hyperlink by going to "Files" tab and right clicking on the kraken2_db folder you uploaded and then click "copy link address" in the pop up menu. This can then be copied to the value field in the "workspace data" tab.  
 
+```diff
+- Note that you need to have the kraken2db in this "files" tab. As in Terra needs have permissions to the google bucket where the kraken2db is saved. For more information visit https://support.terra.bio/hc/en-us/articles/360045971452-Accessing-data-from-an-external-bucket
+```  
+
 ![Steps 4](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra7.PNG)  
 
 5. Under the workflows tab click the `+` blue circle in the "Find a workflow" box to add a new workflow.  
@@ -49,7 +53,9 @@ For states that are using [Terra.bio](https://terra.bio/) to run bioinformatic w
 
 ![Steps 7-8](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra2.PNG)  
 
-9. Now you will should be in a dockstore page for the PHoeNIx workflow. Click on the latest version of the pipeline on the right hand side of the page in the "recent versions" menu. The greyed out "Terra" button should now turn blue. Click it.  
+9. Now you will should be in a dockstore page for the PHoeNIx workflow. Click on the latest version of the pipeline on the right hand side of the page in the "recent versions" menu. The greyed out "Terra" button should now turn blue if it was not already. Click it. 
+
+Note: If you run the "main" branch this will run the latest version of the pipeline, but if you want to run a specific version then you can pick that branch right now the only stable release of PHX is [v1.0.0](https://github.com/CDCgov/phoenix/releases) 
 
 ![Step 9](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra3.PNG)  
 
