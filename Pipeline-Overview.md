@@ -42,7 +42,6 @@
 
 8. Assess assembly quality using [`QUAST`](https://github.com/ablab/quast) and custom scripts
 9. QC Metrics Generated:  
-   - Raw coverage (total raw bases / assembly length)
    - Trimmed coverage (total trimmed bases / assembly length)
    - Assembly ratio (assembly size / median genome size of species)
 
