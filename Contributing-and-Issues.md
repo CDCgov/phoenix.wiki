@@ -34,7 +34,7 @@ There are some things you need to include to make your example reproducible:
 3. The command that was run to cause the error  
     - If you used a custom config file please provide it
 4. The text of the error itself - screen shots are great for this!  
-5. Include the files that caused the error (if the files contain sensitive information (PII), email HAISeq@cdc.gov with the Subject "QH ISSUE #" _**BEFORE **_sharing anything to discuss appropriate next steps). 
+5. Include the files that caused the error (if the files contain sensitive information (PII), email HAISeq@cdc.gov with the Subject "PHX ISSUE #" **BEFORE** sharing anything to discuss appropriate next steps). 
 6. If you have done any internet sleuthing already please link to any relevant posts on the topic.  
 
 ### Submit a pull request
