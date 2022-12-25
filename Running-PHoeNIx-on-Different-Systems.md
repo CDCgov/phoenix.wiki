@@ -25,6 +25,45 @@ After editing the [template](https://github.com/DHQP/QuAISAR_Nextflow/blob/main/
 ```console
 nextflow run cdcgov/phoenix -r v1.0.0 -entry PHOENIX -profile singularity -c mycustom_config.config --input samplesheet.csv --kraken2db $PATH_TO_DB
 ```
+# Running PHoeNIx with the STaPH-B Toolkit
+
+1. Follow the directions on the [STaPH-B Toolkit Github page](https://github.com/StaPH-B/staphb_toolkit) for installing the toolkit. PHoeNIx is in version 2 of the toolkit so you will need to update the toolkit if you have it installed, but it is version 1. You will still need Nextflow and Singularity to run PHoeNIx using the toolkit. 
+
+  - Run `staphb-tk --list_workflows` and phoenix should be listed
+
+2. To run phoenix use `staphb-tk phoenix -entry PHOENIX -profile singularity,test --input samplesheet.csv --kraken2db $KRAKEN_DB_PATH`
+
+**REMEMBER that `KRAKEN_DB_PATH` is a variable you create and it needs to be the FULL path to the Kraken DB that INCLUDES a trailing `/`**
+
+## Running a different version of PHoeNIx using the toolkit
+
+The default is to just use the latest version of PHoeNIx on github, but you may want to specify the version you want to run so you are consistently running the same version. To run a different version of phoenix use the `-wv` parameter for the toolkit like:
+
+```
+staphb-tk -wv v1.0.1 phoenix -entry PHOENIX -profile test --kraken2db $KRAKEN_DB_PATH --outdir $PWD/toolkit
+```
+
+  **Remember to up the `-wv` after `staphb-tk` AND before `phoenix` so the argument gets sent to the toolkit.** This would be the same as running:**
+
+```
+nextflow run cdcgov/phoenix -r v1.0.1 -entry PHOENIX -profile test --kraken2db $KRAKEN_DB_PATH
+```
+
+## Running PHoeNIx with Singularity using the STaPH-B Toolkit
+
+The default for the staphb-tk is to use docker. You can see this when you run PHoeNIx it will print out it's normal information and you can see there is a config file that is being passed by the toolkit (see the red arrow). 
+
+Anything that is in this config file will override what are the default settings in the PHoeNIx pipeline [per nextflow's hierarchical use of config files](https://www.nextflow.io/docs/latest/config.html#configuration-file). 
+
+This file contains the following (as of version 2.0.1 of the toolkit):
+
+To switch and use singularity you just need to pass the singularity config that comes with the toolkit using the `-c` parameter like this:
+
+```
+staphb-tk -wv v1.0.1 -c $PATH_TO_SINGULARITY_CONFIG phoenix -entry PHOENIX -profile test --kraken2db $KRAKEN_DB_PATH 
+```
+
+Note: here again PATH_TO_SINGULARITY_CONFIG is just a holding place and you need to replace this with the path to the config file. It can be found that `~/staphb_toolkit/config/singularity.config`
 
 # Running PHoeNIx on Terra
 
