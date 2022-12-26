@@ -65,6 +65,41 @@ staphb-tk -wv v1.0.1 -c $PATH_TO_SINGULARITY_CONFIG phoenix -entry PHOENIX -prof
 
 Note: here again PATH_TO_SINGULARITY_CONFIG is just a holding place and you need to replace this with the path to the config file. It can be found that `~/staphb_toolkit/config/singularity.config`
 
+If you get the following error:
+```
+Error executing process > 'PHOENIX:PHOENIX_EXTERNAL:AMRFINDERPLUS_UPDATE (update)'
+
+Caused by:
+  Process `PHOENIX:PHOENIX_EXTERNAL:AMRFINDERPLUS_UPDATE (update)` terminated with an error exit status (127)
+
+Command executed:
+
+  mkdir amrfinderdb
+  amrfinder_update -d amrfinderdb
+  tar czvf amrfinderdb.tar.gz -C $(readlink amrfinderdb/latest) ./
+  
+  cat <<-END_VERSIONS > versions.yml
+  "PHOENIX:PHOENIX_EXTERNAL:AMRFINDERPLUS_UPDATE":
+      amrfinderplus: $(amrfinder --version)
+      amrfinderplus_db_version: $(head amrfinderdb/latest/version.txt)
+  END_VERSIONS
+
+Command exit status:
+  127
+
+Command output:
+  (empty)
+
+Command error:
+  /bin/bash: line 0: cd: /scicomp/scratch/qpk9/d6/85357401e4b77ebb45bcbb01cc73e8: No such file or directory
+  /bin/bash: .command.run: No such file or directory
+
+Work dir:
+  /scicomp/scratch/qpk9/d6/85357401e4b77ebb45bcbb01cc73e8
+```
+
+You will need to go into the singularity.config file and add `singularity.autoMounts = true` in a new line at the end of the file, save and rerun the pipeline. 
+
 # Running PHoeNIx on Terra
 
 For states that are using [Terra.bio](https://terra.bio/) to run bioinformatic workflows like SARS-CoV-2 genomic characterization we have provided PHoeNIx as a workflow that can be imported into your workspace. 
