@@ -31,7 +31,7 @@ nextflow run cdcgov/phoenix -r v1.0.0 -entry PHOENIX -profile singularity -c myc
 
   - Run `staphb-tk --list_workflows` and phoenix should be listed
 
-2. To run phoenix use `staphb-tk phoenix -entry PHOENIX -profile singularity,test --input samplesheet.csv --kraken2db $KRAKEN_DB_PATH`
+2. To run phoenix use `staphb-tk phoenix -entry PHOENIX -profile singularity,test --input samplesheet.csv --kraken2db $KRAKEN_DB_PATH --outdir $PWD/toolkit`
 
 **REMEMBER that `KRAKEN_DB_PATH` is a variable you create and it needs to be the FULL path to the Kraken DB that INCLUDES a trailing `/`**
 
@@ -40,7 +40,7 @@ nextflow run cdcgov/phoenix -r v1.0.0 -entry PHOENIX -profile singularity -c myc
 The default is to just use the latest version of PHoeNIx on github, but you may want to specify the version you want to run so you are consistently running the same version. To run a different version of phoenix use the `-wv` parameter for the toolkit like:
 
 ```
-staphb-tk -wv v1.0.1 phoenix -entry PHOENIX -profile test --kraken2db $KRAKEN_DB_PATH --outdir $PWD/toolkit
+staphb-tk -wv v1.0.1 phoenix -entry PHOENIX -profile singularity,test --kraken2db $KRAKEN_DB_PATH --input samplesheet.csv --outdir $PWD/toolkit
 ```
 
   **Remember to up the `-wv` after `staphb-tk` AND before `phoenix` so the argument gets sent to the toolkit.** This would be the same as running:**
