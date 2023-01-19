@@ -71,7 +71,7 @@ Note that this command clones (downloads) the repo to `~/.nextflow/assets/cdcgov
      To install Nextflow run:
 
         ```console
-        mamba create -n nextflow -c bioconda -c conda-forge nextflow=21.10.6
+        mamba create -n nextflow -c conda-forge -c bioconda nextflow=21.10.6  
         ```
 
      Then you can activate the environment with:  
