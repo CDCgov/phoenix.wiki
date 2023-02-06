@@ -14,7 +14,7 @@
     - forced polyG tail trimming
 
 3. Contamination check of trimmed reads using [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual). 
-    - The kraken2 database that is used is the standard-8 one released by Ben Langmead (https://benlangmead.github.io/aws-indexes/k2), but YOU MUST download the [5/17/2021 version](https://genome-idx.s3.amazonaws.com/kraken/k2_standard_8gb_20210517.tar.gz). If you used another kraken_db it is likely that you will have errors during the kraken step as files that are used in the PHoeNIx pipeline depend on matching the taxa IDs in the database. 
+    - The kraken2 database that is used is the standard-8 one released by [Ben Langmead](https://benlangmead.github.io/aws-indexes/k2), but YOU MUST download the [5/17/2021 version](https://genome-idx.s3.amazonaws.com/kraken/k2_standard_8gb_20210517.tar.gz). If you used another kraken_db it is likely that you will have errors during the kraken step as files that are used in the PHoeNIx pipeline depend on matching the taxa IDs in the database. 
     - For information on what species are included in the database see the [inspect.txt](https://genome-idx.s3.amazonaws.com/kraken/standard_8gb_20210517/inspect.txt) file that accompanies the database on Ben's GitHub.
 
 ## Analysis of Trimmed Reads
