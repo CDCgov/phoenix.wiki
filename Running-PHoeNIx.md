@@ -441,7 +441,7 @@ sample_C.filtered.scaffolds.fa   klebsiella      -     gapA(3) infB(3) mdh(-)  p
 ```
 
 
-    * `*_srst2.mlst`: Output of srst2 MLST that contains Sample, database, ST, mismatches, uncertainty, depth, maxMAF as well as all loci for the sample/database. Note: srst2 MLST has the following allele markers '*' : Full length match with 1+ SNP (Novel), '?' : edge depth is below N or average depth is below X (Default edge_depth = 2, Default average_depth = 5), '-' : No allele assigned, usually because no alleles achieved >90% coverage
+   * `*_srst2.mlst`: Output of srst2 MLST that contains Sample, database, ST, mismatches, uncertainty, depth, maxMAF as well as all loci for the sample/database. Note: srst2 MLST has the following allele markers '*' : Full length match with 1+ SNP (Novel), '?' : edge depth is below N or average depth is below X (Default edge_depth = 2, Default average_depth = 5), '-' : No allele assigned, usually because no alleles achieved >90% coverage
 
 Example of novel allele
 ```
@@ -467,6 +467,7 @@ sample_F Escherichia_coli#2      NF       0       -       24.11425        0.1   
 
    * `*_combined.tsv`: Combines output of MLST and srst2 MLST results, if available, and also simplifies reasoning if a type is not able to be assigned.
 What the above isolates look like in _combined.tsv form
+
 Examples of what above entries look like when passed through clean up script
 ```
 Sample  Source  Pulled on       Database        ST      locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 locus_9 locus_10
