@@ -156,7 +156,9 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┣ 📜SRR17250615.unclassified_1.fastq.gz  
  ┃ ┃ ┗ 📜SRR17250615.unclassified_2.fastq.gz  
  ┃ ┣ 📂mlst  
- ┃ ┃ ┗ 📜SRR17250615.tsv  
+ ┃ ┃ ┣ 📜SRR17250615.tsv
+ ┃ ┃ ┣ 📜SRR17250615_combined.tsv
+ ┃ ┃ ┗ 📜SRR17250615_srst2.mlst*  
  ┃ ┣ 📂quast  
  ┃ ┃ ┗ 📜SRR17250615_report.tsv  
  ┃ ┣ 📂removedAdapters  
@@ -417,10 +419,19 @@ Kraken2 is a taxonomic classification system using exact k-mer matches to achiev
 
 * `mlst/`
     * `*.tsv`: Output of MLST that contains the filename, matching PubMLST scheme name, ST (sequence type), and allele IDs.
-
+    *    'To note: MLST has the following allele markers ~ : full length novel allele
+					                 ? : partial match (>min_cov & > min_ID). Default min_cov = 10, Default min_ID=95%
+						         - : Allele is missing'
+    * '*_combined.tsv: Combines output of MLST and srst2 MLST results, if available, and also simplifies reasoning if a type is not able to be assigned
+    * '*_srst2.mlst:  Output of srst2 MLST that contains Sample, database, ST, mismatches, uncertainty, depth, maxMAF as wll as all loci for the 
+                      sample/database
+    *    'To note: srst2 MLST has the following allele markers * : Full length match with 1+ SNP. Novel
+					#	? : edge depth is below N or average depth is below X. Default edge_depth = 2, Default average_depth = 5
+					#	- : No allele assigned, usually because no alleles achieved >90% coverage'
 </details>
 
-[MLST](https://github.com/tseemann/mlst) scans assembly files against traditional PubMLST typing schemes. 
+[MLST](https://github.com/tseemann/mlst) scans assembly files against traditional PubMLST typing schemes.
+[srst2_MLST](https://github.com/katholt/srst2) scans read files against traditional PubMLST typing schemes. 
 
 ### QUAST
 
