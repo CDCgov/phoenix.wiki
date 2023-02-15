@@ -462,7 +462,6 @@ sample_F Escherichia_coli#1      10      0       -       32.0842857143   0.06666
 sample_F Escherichia_coli#2      NF       0       -       24.11425        0.1     dinB(8) icdA(-) pabB(7) polB(3) putP(7) trpA(1) trpB(4) uidA(2)
 ```
 
-\n
 
 
    * `*_combined.tsv`: Combines output of MLST and srst2 MLST results, if available, and also simplifies reasoning if a type is not able to be assigned.
@@ -498,11 +497,11 @@ sample_E standard        2023-01-17      klebsiella      258     gapA(3) infB(3)
 
 ```
 Sample  Source  Pulled on       Database        ST      locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 locus_9 locus_10
-sample_F standard/srst2  2023-01-17      ecoli_2(Pasteur)        -       dinB(8) icdA(-) pabB(7) polB(3) putP(7) trpA(1) trpB(4) uidA(2)
+sample_F standard/srst2  2023-01-17      ecoli_2(Pasteur)        Novel_allele       dinB(8) icdA(-) pabB(7) polB(3) putP(7) trpA(1) trpB(4) uidA(2)
 sample_F standard/srst2  2023-01-17      ecoli(Achtman)  10      adk(10) fumC(11)        gyrB(4) icd(8)  mdh(8)  purA(8) recA(2)
 ```
 
-* If both assembly and read mlst are run and they dont agree, but they are still hitting to the same database, they will be placed on separate lines. If they do agree they source column (2) will indicate it is a match
+* If both assembly and read mlst are run and they dont agree, but they are still hitting to the same database, they will be placed on separate lines. If they do agree the source column (#2) will indicate it is a match
 </details>
 
 [MLST](https://github.com/tseemann/mlst) scans assembly files against traditional PubMLST typing schemes.
