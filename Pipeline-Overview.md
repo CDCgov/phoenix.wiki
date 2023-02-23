@@ -53,7 +53,10 @@
 ## Analysis of Assembled Scaffolds >= 500bps
 
 12. Assess genome assembly for completeness using [`BUSCO`](https://busco.ezlab.org/). **This step is only run with `-entry CDC_PHOENIX`**
-13. The [mast distance](https://mash.readthedocs.io/en/latest/distances.html) is calculated from a pre-calculated sketch created with [`Mash`](https://mash.readthedocs.io/en/latest/sketches.html) and the top 20 best matches are passed into [`FastANI`](https://github.com/ParBLiSS/FastANI) for increased speed in species ID.
+13. The [mast distance](https://mash.readthedocs.io/en/latest/distances.html) is calculated from a pre-calculated sketch of everything in RefSeq created with [`Mash`](https://mash.readthedocs.io/en/latest/sketches.html) and the top 20 best isolate matches based on distances are passed into [`FastANI`](https://github.com/ParBLiSS/FastANI) for increased speed in species ID.
+    - Note that because we take the top 20 distances it is possible to get more than 20 isolates passed to FastANI. In other words, if the
+ 20th distance has several isolates that are the same distance from the query sequence all those isolates are passed to FastANI. 
+
 14. Calculate the average nucleotide identity (between genomes) using [`FastANI`](https://github.com/ParBLiSS/FastANI) to determine species.
 15. Type multiple loci to characterize isolates of microbial species using [`MLST`](https://github.com/tseemann/mlst)
 16. AR genes and hypervirulence genes are detected using [`GAMMA`](https://github.com/rastanton/GAMMA). We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. Plasmid markers are detected with [`GAMMA-S`](https://github.com/rastanton/GAMMA).
