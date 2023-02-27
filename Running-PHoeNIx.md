@@ -10,9 +10,7 @@ nextflow run cdcgov/phoenix -r v1.0.0 --help
 
 ![Pipeline Workflow](https://github.com/cdcgov/phoenix/blob/main/images/PHoeNIx_Params.PNG)
 
-```diff
-- The output argument --outdir CANNOT be a relative path. If you want to put the output in the directory you are in then append $PWD to the directory name like: --outdir $PWD/results 
-``` 
+**Note that for PHX v1.0.0 the output argument --outdir CANNOT be a relative path. If you want to put the output in the directory you are in then append $PWD to the directory name like: --outdir $PWD/results. PHX >=1.1.0 allows relative paths for inputs and outputs.** 
 
 ## Inputs
 
