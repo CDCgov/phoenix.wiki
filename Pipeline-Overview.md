@@ -62,14 +62,21 @@
 16. AR genes and hypervirulence genes are detected using [`GAMMA`](https://github.com/rastanton/GAMMA). We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. Plasmid markers are detected with [`GAMMA-S`](https://github.com/rastanton/GAMMA).
   - The curated database includes genes from these AR gene databases: 
     - [AMRFinderPlus](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/)  
-    - [ARG-ANNOT](http://backup.mediterranee-infection.com/arkotheque/client/ihumed/_depot_arko/articles/2041/arg-annot-v4-aa-may2018_doc.fasta)  
-    - [ResFinder](https://bitbucket.org/genomicepidemiology/resfinder_db/src/master/) 
+        - PHX v1.1.0 uses version [2022-08-19.1](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/3.10/)  
+    - [ARG-ANNOT](http://backup.mediterranee-infection.com/arkotheque/client/ihumed/_depot_arko/articles/2041/arg-annot-v4-aa-may2018_doc.fasta) 
+        - PHX v1.1.0 uses the latest version [NT v6 July 2019](https://www.mediterranee-infection.com/acces-ressources/base-de-donnees/arg-annot-2/)     
+    - [ResFinder](https://bitbucket.org/genomicepidemiology/resfinder_db/src/master/)  
+        - PHX v1.1.0 includes until 2022-08-08 [commit 39f4b26](https://bitbucket.org/genomicepidemiology/resfinder_db/commits/branch/master)   
  
   - Additional databases are used:
     - Database of hypervirulence genes from [Russo et al.](https://doi.org/10.1128/JCM.00776-18)    
-    - [PlasmidFinder](https://bitbucket.org/genomicepidemiology/plasmidfinder/src/master/)  
+    - [PlasmidFinder](https://bitbucket.org/genomicepidemiology/plasmidfinder/src/master/)
+      - [Reference paper](https://pubmed.ncbi.nlm.nih.gov/31584170/)
+      - PHX v1.1.0 includes until 2022-03-30 [commit 9002e72](https://bitbucket.org/genomicepidemiology/plasmidfinder_db/commits/branch/master)    
+
 17. [`PROKKA`](https://github.com/tseemann/prokka) is run on the scaffolds to generated a translated `.faa` file and an annotated `.gff` file, which will be passed to AMRFinder.
 18. [`AMRFinderPlus`](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/) is run and the point mutations are reported in the `Phoenix_Output_Report.tsv`. The translated `.faa` and annotated `.gff` files from PROKKA are passed to AMRFinder as described in the [AMRFinder documentation](https://github.com/ncbi/amr/wiki/Methods#combining-translated-nucleotide-and-protein-hits).
+    - The database that is included in PHX v1.1.0 is [2022-08-19.1](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/3.10/) this matches what is in the [combined database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-using-trimmed-reads).
 19. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the weighted assembled scaffolds using the same database. This additional step allows us to check if any contamination made it into the assembly and this taxa call will be used if FastANI fails.  
    - [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) is also run in its normally on the scaffolds (non-weighted). **This step is only run with `-entry CDC_PHOENIX`**
 
