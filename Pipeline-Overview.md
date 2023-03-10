@@ -30,10 +30,13 @@
 
 5. Gene detection and allele calling for antibiotic resistance (AR) [`srst2`](https://github.com/katholt/srst2) in gene mode. We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized.  
     - **This step is only run with `-entry CDC_PHOENIX`**
-    - The curated AR gene database includes complete genes from these AR gene databases: 
-       - [AMRFinderPlus](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/)  
-       - [ARG-ANNOT](http://backup.mediterranee-infection.com/arkotheque/client/ihumed/_depot_arko/articles/2041/arg-annot-v4-aa-may2018_doc.fasta)  
-       - [ResFinder](https://bitbucket.org/genomicepidemiology/resfinder_db/src/master/)  
+    - The curated database includes genes from these AR gene databases: 
+      - [AMRFinderPlus](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/)  
+          - PHX v1.1.0 uses version [2022-08-09.1](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/3.10/)  
+      - [ARG-ANNOT](http://backup.mediterranee-infection.com/arkotheque/client/ihumed/_depot_arko/articles/2041/arg-annot-v4-aa-may2018_doc.fasta) 
+          - PHX v1.1.0 uses the latest version [NT v6 July 2019](https://www.mediterranee-infection.com/acces-ressources/base-de-donnees/arg-annot-2/)     
+      - [ResFinder](https://bitbucket.org/genomicepidemiology/resfinder_db/src/master/)  
+          - PHX v1.1.0 includes until 2022-08-08 [commit 39f4b26](https://bitbucket.org/genomicepidemiology/resfinder_db/commits/branch/master)   
 6. Contamination is checked by using [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads.
 7. [`srst2`](https://github.com/katholt/srst2) MLST
     - **This step is only run with `-entry CDC_PHOENIX`**
@@ -49,11 +52,13 @@
 11. QC Metrics Generated:  
    - Trimmed coverage (total trimmed bases / assembly length)
    - Assembly ratio (assembly size / median genome size of species)
+     - The [NCBI Assembly stats file](https://github.com/CDCgov/phoenix/blob/main/assets/databases/NCBI_Assembly_stats_20220928.txt) is calculated based on [this file](https://ftp.ncbi.nlm.nih.gov/genomes/GENOME_REPORTS/prokaryotes.txt) from NCBI. 
+     - Standard dev is only calculate for cases where there are have >10 reference genomes
 
 ## Analysis of Assembled Scaffolds >= 500bps
 
 12. Assess genome assembly for completeness using [`BUSCO`](https://busco.ezlab.org/). **This step is only run with `-entry CDC_PHOENIX`**
-13. The [mast distance](https://mash.readthedocs.io/en/latest/distances.html) is calculated from a pre-calculated sketch of everything in RefSeq created with [`Mash`](https://mash.readthedocs.io/en/latest/sketches.html) and the top 20 best isolate matches based on distances are passed into [`FastANI`](https://github.com/ParBLiSS/FastANI) for increased speed in species ID.
+13. The [mast distance](https://mash.readthedocs.io/en/latest/distances.html) is calculated from a pre-calculated sketch of all complete refseq bacteria created with [`Mash`](https://mash.readthedocs.io/en/latest/sketches.html) and the top 20 best isolate matches based on distances are passed into [`FastANI`](https://github.com/ParBLiSS/FastANI) for increased speed in species ID.
     - Note that because we take the top 20 distances it is possible to get more than 20 isolates passed to FastANI. In other words, if the
  20th distance has several isolates that are the same distance from the query sequence all those isolates are passed to FastANI. 
 
