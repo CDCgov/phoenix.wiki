@@ -12,15 +12,15 @@ nextflow run cdcgov/phoenix -r v1.0.0 --help
 
 **Note that for PHX v1.0.0 the output argument --outdir CANNOT be a relative path. If you want to put the output in the directory you are in then append $PWD to the directory name like: --outdir $PWD/results. PHX >=1.1.0 allows relative paths for inputs and outputs.** 
 
-## Inputs
+## Input: `-entry PHOENIX` or `-entry CDC_PHOENIX`
 
-PHoeNIx currently **only runs on Illumina paired-end reads**. Multiple samples can be run using a `samplesheet.csv` file
+The full PHoeNIx pipeline (`-entry PHOENIX` or `-entry CDC_PHOENIX`) **only runs on Illumina paired-end reads**. Multiple samples can be run using a `samplesheet.csv` file
 
 ```console
 nextflow run cdcgov/phoenix -profile <docker/singularity/custom> -entry PHOENIX --input samplesheet.csv --kraken2db $PATH_TO_DB
 ```
 
-## Samplesheet Input
+### Samplesheet Input
 
 You will need to create a samplesheet with information about the samples you would like to analyze before running the pipeline. Use the `--input` parameter to specify its location. It must be a comma-separated file (csv) with at least 3 columns and a header row, as shown in the example below. **DO NOT HAVE ANY SPACES IN THIS FILE**. Do make sure the paths are full paths and not relative. For best results use the automated samplesheet creation scripts described in the [automated section below](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-creation---automated). 
 
@@ -28,7 +28,7 @@ You will need to create a samplesheet with information about the samples you wou
 --input '[path to samplesheet file]'
 ```
 
-### Full Samplesheet
+### Reads Samplesheet
 
 The samplesheet can have as many columns as you desire; however, there is a strict requirement for the first 3 columns to match those defined in the table below.
 
@@ -36,9 +36,9 @@ A final samplesheet file consisting of paired-end data may look something like t
 
 ```console
 sample,fastq_1,fastq_2
-SAMPLE_1,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
-SAMPLE_2,AEG588A2_S2_L002_R1_001.fastq.gz,AEG588A2_S2_L002_R2_001.fastq.gz
-SAMPLE_3,AEG588A3_S3_L002_R1_001.fastq.gz,AEG588A3_S3_L002_R2_001.fastq.gz
+SAMPLE_1,$PATH/AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz
+SAMPLE_2,$PATH/AEG588A2_S2_L002_R1_001.fastq.gz,AEG588A2_S2_L002_R2_001.fastq.gz
+SAMPLE_3,$PATH/AEG588A3_S3_L002_R1_001.fastq.gz,AEG588A3_S3_L002_R2_001.fastq.gz
 ```
 
 | Column         | Description                                                                                                                                                                            |
@@ -49,7 +49,7 @@ SAMPLE_3,AEG588A3_S3_L002_R1_001.fastq.gz,AEG588A3_S3_L002_R2_001.fastq.gz
 
 An [example samplesheet](https://github.com/CDCgov/mycosnp-nf/blob/b4216fec5d1ec2e7d8b136539748c3623a02fb45/assets/samplesheet.csv) has been provided with the pipeline and can be used for testing. 
 
-## Automated Samplesheet Creation
+### Automated Samplesheet Creation
 
 A script is available to create a samplesheet from a directory of fastq files. The script will search 1 directory deep and attempt to determine sample id names and pairing/multilane information and will automatically create a samplesheet. 
 
@@ -62,11 +62,38 @@ phoenix/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 ```
 
 You can change the name of the `samplesheet.csv` above to anything you want. 
+<!---
+## Input: `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS`
 
-<!-- # Running a Specific version of PHoeNIx
+If you already have scaffolds from PHoeNIx or another pipeline and want to run everything post SPAdes you can use `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS`. To do this, you can either pass a samplesheet using `--input` or pass a directory using `--indir` which will search and look for the assemblies in the file directory passed based on the regrex `*/*/*.scaffolds.fa.gz`. If you need to change the regrex based on a different directory output structure or file extension use the argument `--scaffold_regrex`.
+
+### Assembly Samplesheet
+
+The samplesheet can have as many columns as you desire; however, there is a strict requirement for the first 2 columns to match those defined in the table below. A final samplesheet file consisting of comma separated csv file that has a sample name and the location of the assembly. **DO NOT HAVE ANY SPACES IN THIS FILE**. Do make sure the paths are full paths and not relative. For example: 
+
 ```console
-nextflow run nextflow-io/hello -r mybranch   
-``` -->
+sample,assembly
+SAMPLE_1,$PATH/assembly_1.fa.gz
+SAMPLE_2,$PATH/assembly_2.fa.gz
+SAMPLE_3,$PATH/assembly_3.fa.gz
+```
+
+| Column         | Description                                                                                                                                                                            |
+|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `sample`       | Custom sample name. Spaces in sample names are automatically converted to underscores (`_`). |
+| `assembly`     | Full path to a scaffolds fasta file. File has to be gzipped and have the extension ".fasta.gz" or ".fa.gz".                                                             |
+
+### Assembly Directory
+
+If all the assemblies are in one directory you can use the `--indir` and PHoeNIx will find the assemblies for you 😊. **HOWEVER**, this argument assumes a PHoeNIx style output directory and the prefix `.scaffolds.fa.gz`. Thus, the pipeline uses the regrex `*/*/*.scaffolds.fa.gz` to search for files. If the directory you are passing was not created with PHoeNIx you can pass a different scaffold regrex using the argument `--scaffold_regrex` like:
+
+```console
+nextflow run cdcgov/phoenix -r v1.1.1 -profile <docker/singularity/custom> -entry SCAFFOLDS --indir ./some_path --scaffold_regrex "*.special.scaffold.fa.gz" --kraken2db $PATH_TO_DB
+```
+
+NOTE: files with the extensions `*.filtered.scaffolds.fa.gz` and `*.renamed.scaffolds.fa.gz` will be ignored, despite being captured by the regrex `*.scaffolds.fa.gz`, as filtering and renaming steps will occur post SPAdes. 
+
+-->
 
 # Outputs
 
