@@ -63,9 +63,25 @@ phoenix/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 
 You can change the name of the `samplesheet.csv` above to anything you want. 
 <!---
-## Input: `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS`
+## Input: `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS` in versions >=1.2.0
 
-If you already have scaffolds from PHoeNIx or another pipeline and want to run everything post SPAdes you can use `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS`. To do this, you can either pass a samplesheet using `--input` or pass a directory using `--indir` which will search and look for the assemblies in the file directory passed based on the regrex `*/*/*.scaffolds.fa.gz`. If you need to change the regrex based on a different directory output structure or file extension use the argument `--scaffold_regrex`.
+If you already have scaffolds from PHoeNIx or another pipeline and want to run everything in the pipeline post SPAdes you can use `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS`. To do this, you can either pass a samplesheet using `--input` or pass a directory using `--indir` which will search and look for the assemblies in the file directory passed based on the regrex `*.scaffolds.fa.gz`. If you need to change the regrex based on a different directory output structure or file extension use the argument `--scaffolds_ext`. 
+
+For example:
+
+- If your file names are `<sample_id>.fa.gz` then run
+```console
+nextflow run cdcgov/phoenix -r v1.2.0-dev <docker/singularity/custom> -entry PHOENIX --indir <path_to_dir> --scaffolds_ext ".fa.gz" --kraken2db $PATH_TO_DB
+```
+
+- If you want to look through subdirectories for files with the name `<sample_id>.fa.gz` then run 
+```console
+nextflow run cdcgov/phoenix -r v1.2.0-dev -profile <docker/singularity/custom> -entry PHOENIX --indir <path_to_dir> --scaffolds_ext "/*.fa.gz" --kraken2db <path_to_db>
+```
+
+```diff
+**NOTE: The pipeline does not allow "renamed" or "filtered" to be in the name of your scaffold files as this will cause file naming duplicates and make PHoeNIx mad. **😢 
+```
 
 ### Assembly Samplesheet
 
@@ -83,15 +99,26 @@ SAMPLE_3,$PATH/assembly_3.fa.gz
 | `sample`       | Custom sample name. Spaces in sample names are automatically converted to underscores (`_`). |
 | `assembly`     | Full path to a scaffolds fasta file. File has to be gzipped and have the extension ".fasta.gz" or ".fa.gz".                                                             |
 
-### Assembly Directory
 
-If all the assemblies are in one directory you can use the `--indir` and PHoeNIx will find the assemblies for you 😊. **HOWEVER**, this argument assumes a PHoeNIx style output directory and the prefix `.scaffolds.fa.gz`. Thus, the pipeline uses the regrex `*/*/*.scaffolds.fa.gz` to search for files. If the directory you are passing was not created with PHoeNIx you can pass a different scaffold regrex using the argument `--scaffold_regrex` like:
+## Input: `-entry SRA` or `-entry CDC_SRA` in versions >=1.2.0
+
+This entry point will do the following for each SRR number in the input file.
+1. Download the raw fastq from the sequence read archive (SRA)
+2. Separate the fastq file into forward and reverse reads
+3. Use esearch to get the metadata for the isolate
+4. From the metadata, the forward and reverse reads will be renamed with the sample name rather than the SRR number. 
+5. Run samples through PHoeNIx
+
+The `` file will contain the sample name and it's matching SRR number should you need to cross reference them. 
+
+### SRA Samplesheet
+
+The samplesheet has strict requirement for there to be one column with each SRR number on each line. No header is necessary. **DO NOT HAVE ANY SPACES IN THIS FILE**. For example: 
 
 ```console
-nextflow run cdcgov/phoenix -r v1.1.1 -profile <docker/singularity/custom> -entry SCAFFOLDS --indir ./some_path --scaffold_regrex "*.special.scaffold.fa.gz" --kraken2db $PATH_TO_DB
+SRR23709130
+SRR23709131
 ```
-
-NOTE: files with the extensions `*.filtered.scaffolds.fa.gz` and `*.renamed.scaffolds.fa.gz` will be ignored, despite being captured by the regrex `*.scaffolds.fa.gz`, as filtering and renaming steps will occur post SPAdes. 
 
 -->
 
