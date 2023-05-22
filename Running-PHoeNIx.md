@@ -80,7 +80,7 @@ nextflow run cdcgov/phoenix -r v1.2.0-dev -profile <docker/singularity/custom> -
 ```
 
 ```diff
-**NOTE: The pipeline does not allow "renamed" or "filtered" to be in the name of your scaffold files as this will cause file naming duplicates and make PHoeNIx mad. **😢 
+**NOTE: The pipeline does not allow "renamed" or "filtered" to be in the name of your scaffold files as this will cause file naming duplicates and make PHoeNIx confused. **😢 
 ```
 
 ### Assembly Samplesheet
@@ -109,7 +109,7 @@ This entry point will do the following for each SRR number in the input file.
 4. From the metadata, the forward and reverse reads will be renamed with the sample name rather than the SRR number. 
 5. Run samples through PHoeNIx
 
-The `` file will contain the sample name and it's matching SRR number should you need to cross reference them. 
+By default the pipeline will name the samples according to their sample name on NCBI, however, if there are duplicate sample names in your run PHoeNIx will use the SRA number instead. If you prefer to keep samples named after their SRA number then pass the `--use_sra` argument. The file `sra_samplesheet.csv` will contain the sample name and it's matching SRA number should you need to cross reference them. 
 
 ### SRA Samplesheet
 
