@@ -18,14 +18,13 @@
 
 2. Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity >=3.8.0`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility. 
 
-3. Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.
+3. Download kraken database that is required for the kraken2 subworkflow of PHoeNIx.
 
-4. Download the `hash.k2d`, `opts.k2d`, and `taxo.k2d` files needed for the kraken2 subworkflow of PHoeNIx from the CDC sharefile link. You **CANNOT** use a different krakenDB for this as it needs to match the `ktax_map.k2` file that is included in the pipeline. At this time this is not downloadable via command line. Once downloaded the folder containing these files is passed to PHoeNIx via the `--kraken2db`.
-   The kraken2 database used in PHoeNIx was obtained from a github page (https://benlangmead.github.io/aws-indexes/k2) maintained by one of the tools authors and is identified as the Standard-8 version created on May 17, 2021. The download link is https://genome-idx.s3.amazonaws.com/kraken/k2_standard_8gb_20210517.tar.gz
-    
-     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d`, and `taxo.k2d` are found in the `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx.  
+* For PHoeNIx <=1.1.1 you will need to download the public Standard-8 version kraken2 database created on May 17, 2021 from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). The download link is https://genome-idx.s3.amazonaws.com/kraken/k2_standard_8gb_20210517.tar.gz.
 
-5. (optional) If you installed nextflow via a conda environment activate the nextflow environment with:  
+* For PHoeNIx >=1.2.0 you will need to download the public Standard-8 version kraken2 database **created on or after March 14th, 2023** from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). **You CANNOT use an older version of the public kraken databases** on Ben Langmead's github page. We thank @BenLangmead and @jenniferlu717 for taking the time to include an extra file in public kraken databases created after March 14th, 2023 to allow them to work in PHoeNIx!
+
+4. (optional) If you installed nextflow via a conda environment activate the nextflow environment with:  
 
    ```console
    conda activate nextflow
@@ -104,11 +103,11 @@ Configuration will be needed so that Nextflow knows how to fetch the required so
 
 Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity`](https://www.sylabs.io/guides/3.0/user-guide/)
 
-### 4. Download Database files for Kraken2
+### 3. Download Database files for Kraken2
 
-Email HAISeq@cdc.gov, with the subject line "krakenDB invite request" to request access to the sharefile link and provide the email address to send invite to.Download the `hash.k2d`, `opts.k2d`, and `taxo.k2d` files needed for the kraken2 subworkflow of PHoeNIx from the CDC sharefile link. You **CANNOT** use a different krakenDB for this as it needs to match the `ktax_map.k2` file that is included in the pipeline. At this time this is not downloadable via command line. Once downloaded the folder containing these files is passed to PHoeNIx via the `--kraken2db`.
-    
-     > If you ran the v1.0.0-dev version of the pipeline and already downloaded the `hash.k2d` file there is no need to redownload it. The `opts.k2d` and `taxo.k2d` are found in `phoenix/assets/databases` folder. You can just copy these over into a new folder to pass to the PHoeNIx.  
+* For PHoeNIx <=1.1.1 you will need to download the public Standard-8 version kraken2 database created on May 17, 2021 from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). The download link is https://genome-idx.s3.amazonaws.com/kraken/k2_standard_8gb_20210517.tar.gz.
+
+* For PHoeNIx >=1.2.0 you will need to download the public Standard-8 version kraken2 database **created on or after March 14th, 2023** from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). **You CANNOT use an older version of the public kraken databases** on Ben Langmead's github page. We thank @BenLangmead and @jenniferlu717 for taking the time to include an extra file in public kraken databases created after March 14th, 2023 to allow them to work in PHoeNIx!
 
 ## Run PHoeNIx  
 
