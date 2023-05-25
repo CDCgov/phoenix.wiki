@@ -120,4 +120,4 @@ Warnings are defined as "out of line with what is expected and MAY cause problem
 Alerts are defined as "something to note, but doesn't mean it's a poor-quality assembly". The following will produce ALERTS in the [synopsis file](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files):  
 * No orphaned reads found after trimming
 * <10 reference genomes for species identified so no stdev for assembly ratio or %GC content calculated  
-* &gt;150x coverage  
+* &gt;150x coverage or &lt;30x coverage
