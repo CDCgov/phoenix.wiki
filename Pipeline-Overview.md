@@ -98,7 +98,7 @@ There are 3 "C"s we are concerned with when evaluating genome assemblies:
 
 Evaluating the quality of a genome assembly is more of an art than clear cut rules. The auto "PASS/FAIL" are metrics we deem to be the bare minimum quality standards and are:
 
-* &gt;30x coverage
+* &gt;30x coverage (default, but can be increased with --coverage in phx >=1.2.0)
 * Assembly ratio stdev <2.58
 * Min assembly length >1,000,000bp
 
