@@ -108,7 +108,7 @@ In addition to this information, staff should also consider other QC metrics (se
 
 Warnings are defined as "out of line with what is expected and MAY cause problems downstream". The following will produce WARNINGS in the [synopsis file](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files):  
 * <1,000,000 total reads for each raw and trimmed reads   
-* % reads with Q30 average for R1 (<90%) and R2 (<70%)  
+* % trimmed reads with Q30 average for R1 (<90%) and R2 (<70%)  
 * &gt;200 scaffolds   
 * Checking that %GC content is within 2.58 stdev away from the mean %GC content for the species determined
 * Contamination check  
