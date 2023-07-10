@@ -1,6 +1,6 @@
 # Pipeline Summary:
 
-![Pipeline Workflow](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHoeNIx_workflow_v1.0.0.png)
+![Pipeline Workflow](https://github.com/CDCgov/phoenix/blob/v1.2.0-dev/images/PHX_v2.0.0.PNG)
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -30,13 +30,10 @@
 
 5. Gene detection and allele calling for antibiotic resistance (AR) [`srst2`](https://github.com/katholt/srst2) in gene mode. We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized.  
     - **This step is only run with `-entry CDC_PHOENIX`**
-    - The curated database includes genes from these AR gene databases: 
+    - The curated database includes genes from these AR gene databases (for specifics on versions see "database updates" section of [CHANGELOG.md](https://github.com/CDCgov/phoenix/blob/main/CHANGELOG.md)): 
       - [AMRFinderPlus](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/)  
-          - PHX v1.1.0 uses version [2022-08-09.1](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/3.10/)  
       - [ARG-ANNOT](http://backup.mediterranee-infection.com/arkotheque/client/ihumed/_depot_arko/articles/2041/arg-annot-v4-aa-may2018_doc.fasta) 
-          - PHX v1.1.0 uses the latest version [NT v6 July 2019](https://www.mediterranee-infection.com/acces-ressources/base-de-donnees/arg-annot-2/)     
       - [ResFinder](https://bitbucket.org/genomicepidemiology/resfinder_db/src/master/)  
-          - PHX v1.1.0 includes until 2022-08-08 [commit 39f4b26](https://bitbucket.org/genomicepidemiology/resfinder_db/commits/branch/master)   
 6. Contamination is checked by using [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads.
 7. [`srst2`](https://github.com/katholt/srst2) MLST
     - **This step is only run with `-entry CDC_PHOENIX`**
@@ -66,22 +63,19 @@
 
 14. Calculate the average nucleotide identity (between genomes) using [`FastANI`](https://github.com/ParBLiSS/FastANI) to determine species.
 15. Type multiple loci to characterize isolates of microbial species using [`MLST`](https://github.com/tseemann/mlst)
-    - For PHoeNix <2.0.0 the database that is included in the MLST program is used. 
-    - For PHoeNix >=2.0.0 a "custom" MLST database is used (the same one is used for SRST2). This database is created by pulling organism, scheme and allele information from a static version of PubMLST.org (https://pubmlst.org/static/data/dbases.xml) to make a database in the form expected by SRST2 and the MLST program.  
+    - For PHoeNIx <v2.0.0 the database that is included in the MLST program is used. 
+    - For PHoeNIx >=v2.0.0 a "custom" MLST database is used (the same one is used for SRST2). This database is created by pulling organism, scheme and allele information from a static version of PubMLST.org (https://pubmlst.org/static/data/dbases.xml) to make a database in the form expected by SRST2 and the MLST program.  
 16. AR genes and hypervirulence genes are detected using [`GAMMA`](https://github.com/rastanton/GAMMA). We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. Plasmid markers are detected with [`GAMMA-S`](https://github.com/rastanton/GAMMA).
-  - The curated database includes genes from these AR gene databases: 
+  - The curated database includes genes from these AR gene databases (for specifics on versions see "database updates" section of [CHANGELOG.md](https://github.com/CDCgov/phoenix/blob/main/CHANGELOG.md)): 
     - [AMRFinderPlus](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/)  
-        - PHX v1.1.0 uses version [2022-08-09.1](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/3.10/)  
     - [ARG-ANNOT](http://backup.mediterranee-infection.com/arkotheque/client/ihumed/_depot_arko/articles/2041/arg-annot-v4-aa-may2018_doc.fasta) 
-        - PHX v1.1.0 uses the latest version [NT v6 July 2019](https://www.mediterranee-infection.com/acces-ressources/base-de-donnees/arg-annot-2/)     
     - [ResFinder](https://bitbucket.org/genomicepidemiology/resfinder_db/src/master/)  
-        - PHX v1.1.0 includes until 2022-08-08 [commit 39f4b26](https://bitbucket.org/genomicepidemiology/resfinder_db/commits/branch/master)   
  
   - Additional databases are used:
     - Database of hypervirulence genes from [Russo et al.](https://doi.org/10.1128/JCM.00776-18)    
     - [PlasmidFinder](https://bitbucket.org/genomicepidemiology/plasmidfinder/src/master/)
       - [Reference paper](https://pubmed.ncbi.nlm.nih.gov/31584170/)
-      - PHX v1.1.0 includes until 2022-03-30 [commit 9002e72](https://bitbucket.org/genomicepidemiology/plasmidfinder_db/commits/branch/master)    
+      - PHoeNIx v1.1.0 includes until 2022-03-30 [commit 9002e72](https://bitbucket.org/genomicepidemiology/plasmidfinder_db/commits/branch/master)    
 
 17. [`PROKKA`](https://github.com/tseemann/prokka) is run on the scaffolds to generated a translated `.faa` file and an annotated `.gff` file, which will be passed to AMRFinder.
 18. [`AMRFinderPlus`](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/) is run and the point mutations are reported in the `Phoenix_Output_Report.tsv`. The translated `.faa` and annotated `.gff` files from PROKKA are passed to AMRFinder as described in the [AMRFinder documentation](https://github.com/ncbi/amr/wiki/Methods#combining-translated-nucleotide-and-protein-hits).
@@ -102,7 +96,7 @@ There are 3 "C"s we are concerned with when evaluating genome assemblies:
 
 Evaluating the quality of a genome assembly is more of an art than clear cut rules. The auto "PASS/FAIL" are metrics we deem to be the bare minimum quality standards and are:
 
-* &gt;30x coverage (default, but can be increased with --coverage in phx >=1.2.0)
+* &gt;30x coverage (default, but can be increased with --coverage in phx >=2.0.0)
 * Assembly ratio stdev &lt;2.58  
   * The assembly ratio is the ratio between the total number of bases in the sample assembly compared to the expected genome size.
 * Min assembly length >1,000,000bp
