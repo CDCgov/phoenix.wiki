@@ -67,7 +67,7 @@
 14. Calculate the average nucleotide identity (between genomes) using [`FastANI`](https://github.com/ParBLiSS/FastANI) to determine species.
 15. Type multiple loci to characterize isolates of microbial species using [`MLST`](https://github.com/tseemann/mlst)
     - For PHoeNix <2.0.0 the database that is included in the MLST program is used. 
-    - For PHoeNix >=2.0.0 a "custom" MLST database is used (the same one is used for the MLST program). This database is created by pulling organism, scheme and allele information from a static version of PubMLST.org (https://pubmlst.org/static/data/dbases.xml) to make a database in the form expected by SRST2 and the MLST program.  
+    - For PHoeNix >=2.0.0 a "custom" MLST database is used (the same one is used for SRST2). This database is created by pulling organism, scheme and allele information from a static version of PubMLST.org (https://pubmlst.org/static/data/dbases.xml) to make a database in the form expected by SRST2 and the MLST program.  
 16. AR genes and hypervirulence genes are detected using [`GAMMA`](https://github.com/rastanton/GAMMA). We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. Plasmid markers are detected with [`GAMMA-S`](https://github.com/rastanton/GAMMA).
   - The curated database includes genes from these AR gene databases: 
     - [AMRFinderPlus](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/)  
