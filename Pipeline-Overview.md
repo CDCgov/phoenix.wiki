@@ -110,9 +110,10 @@ Warnings are defined as "out of line with what is expected and MAY cause problem
 * % reads with Q30 average for R1 (<90%) and R2 (<70%) -- Checked for both trimmed and raw reads
 * &gt;200 scaffolds   
 * Checking that %GC content isn't >2.58 stdev away from the mean %GC content for the species determined
-* Contamination check  
-  * &gt;30% unclassified reads   
-  * Confirm there is only 1 genera with >25% of assigned reads
+* Contamination check on kraken trimmed and assembly weighted data  
+  * &lt;30% unclassified reads/weighted scaffolds   
+  * &gt;50% of reads/weighted scaffolds assigned to top genus hit
+  * Confirm there is only 1 genera with >25% of assigned reads/weighted scaffolds
 
 ### ALERTS  
 
