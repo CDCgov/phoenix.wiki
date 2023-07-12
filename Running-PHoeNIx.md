@@ -62,8 +62,8 @@ phoenix/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 ```
 
 You can change the name of the `samplesheet.csv` above to anything you want. 
-<!---
-## Input: `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS` in versions >=1.2.0
+
+## Input: `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS` in versions >=2.0.0
 
 If you already have scaffolds from PHoeNIx or another pipeline and want to run everything in the pipeline post SPAdes you can use `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS`. To do this, you can either pass a samplesheet using `--input` or pass a directory using `--indir` which will search and look for the assemblies in the file directory passed based on the regrex `*.scaffolds.fa.gz`. If you need to change the regrex based on a different directory output structure or file extension use the argument `--scaffolds_ext`. 
 
@@ -71,17 +71,15 @@ For example:
 
 - If your file names are `<sample_id>.fa.gz` then run
 ```console
-nextflow run cdcgov/phoenix -r v1.2.0-dev <docker/singularity/custom> -entry PHOENIX --indir <path_to_dir> --scaffolds_ext ".fa.gz" --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v2.0.0 <docker/singularity/custom> -entry PHOENIX --indir <path_to_dir> --scaffolds_ext ".fa.gz" --kraken2db $PATH_TO_DB
 ```
 
 - If you want to look through subdirectories for files with the name `<sample_id>.fa.gz` then run 
 ```console
-nextflow run cdcgov/phoenix -r v1.2.0-dev -profile <docker/singularity/custom> -entry PHOENIX --indir <path_to_dir> --scaffolds_ext "/*.fa.gz" --kraken2db <path_to_db>
+nextflow run cdcgov/phoenix -r v2.0.0 -profile <docker/singularity/custom> -entry PHOENIX --indir <path_to_dir> --scaffolds_ext "/*.fa.gz" --kraken2db <path_to_db>
 ```
 
-```diff
-**NOTE: The pipeline does not allow "renamed" or "filtered" to be in the name of your scaffold files as this will cause file naming duplicates and make PHoeNIx confused. **😢 
-```
+**NOTE: The pipeline does not allow "renamed" or "filtered" to be in the name of your scaffold files as this will cause file naming duplicates & confuse PHoeNIx.** 😢 
 
 ### Assembly Samplesheet
 
@@ -89,9 +87,9 @@ The samplesheet can have as many columns as you desire; however, there is a stri
 
 ```console
 sample,assembly
-SAMPLE_1,$PATH/assembly_1.fa.gz
-SAMPLE_2,$PATH/assembly_2.fa.gz
-SAMPLE_3,$PATH/assembly_3.fa.gz
+SAMPLE_1,/FULL_PATH/assembly_1.fa.gz
+SAMPLE_2,/FULL_PATH/assembly_2.fa.gz
+SAMPLE_3,/FULL_PATH/assembly_3.fa.gz
 ```
 
 | Column         | Description                                                                                                                                                                            |
@@ -100,13 +98,13 @@ SAMPLE_3,$PATH/assembly_3.fa.gz
 | `assembly`     | Full path to a scaffolds fasta file. File has to be gzipped and have the extension ".fasta.gz" or ".fa.gz".                                                             |
 
 
-## Input: `-entry SRA` or `-entry CDC_SRA` in versions >=1.2.0
+## Input: `-entry SRA` or `-entry CDC_SRA` in versions >=2.0.0
 
 This entry point will do the following for each SRR number in the input file.
 1. Download the raw fastq from the sequence read archive (SRA)
 2. Separate the fastq file into forward and reverse reads
 3. Use esearch to get the metadata for the isolate
-4. From the metadata, the forward and reverse reads will be renamed with the sample name rather than the SRR number. 
+4. From the metadata, the forward and reverse reads will be renamed with the sample name rather than the SRR number (unless you pass `--use_sra`). 
 5. Run samples through PHoeNIx
 
 By default the pipeline will name the samples according to their sample name on NCBI, however, if there are duplicate sample names in your run PHoeNIx will use the SRA number instead. If you prefer to keep samples named after their SRA number then pass the `--use_sra` argument. The file `sra_samplesheet.csv` will contain the sample name and it's matching SRA number should you need to cross reference them. 
@@ -120,7 +118,11 @@ SRR23709130
 SRR23709131
 ```
 
--->
+The SRA entry points are different in that you need to use `--input_sra` rather than `--input` to pass the samplesheet. This is because the structure of the samplesheet is quite different and requires different checks. For example:
+
+```console
+nextflow run cdcgov/phoenix -r v2.0.0 <docker/singularity/custom> -entry SRA --input_sra <path_to_samplesheet> --use_sra --kraken2db $PATH_TO_DB
+```
 
 # Outputs
 
@@ -130,18 +132,21 @@ The output of PHoeNIx is structured like the following:
 
 📦results  
  ┣ 📂SRR17250615  
- ┃ ┣ 📂AMRFinder  
+ ┃ ┣ 📂AMRFinder‡  
  ┃ ┃ ┣ 📜SRR17250615_AMRFinder_Organism.csv  
  ┃ ┃ ┣ 📜SRR17250615_all_mutations.tsv  
  ┃ ┃ ┗ 📜SRR17250615_amr_genes.tsv    
- ┃ ┣ 📂ANI  
- ┃ ┃ ┣ 📂fastANI  
- ┃ ┃ ┃ ┗ 📜SRR17250615.fastANI.txt  
+ ┃ ┣ 📂ANI‡  
  ┃ ┃ ┣ 📂mash_dist  
- ┃ ┃ ┃ ┣ 📜SRR17250615.txt  
- ┃ ┃ ┃ ┗ 📜SRR17250615_best_MASH_hits.txt  
- ┃ ┃ ┗ 📜SRR17250615.ani.txt  
- ┃ ┣ 📂Assembly  
+ ┃ ┃ ┃ ┣ 📜SRR17250615_<date>.txt  
+ ┃ ┃ ┃ ┗ 📜SRR17250615_<date>_best_MASH_hits.txt 
+ ┃ ┃ ┣ 📜SRR17250615.fastANI.txt   
+ ┃ ┃ ┗ 📜SRR17250615_<date>.ani.txt  
+ ┃ ┣ 📂annotation‡  
+ ┃ ┃ ┣ 📜SRR17250615.faa 
+ ┃ ┃ ┣ 📜SRR17250615.fna 
+ ┃ ┃ ┗ 📜SRR17250615.gff 
+ ┃ ┣ 📂assembly  
  ┃ ┃ ┣ 📜SRR17250615.assembly.gfa.gz  
  ┃ ┃ ┣ 📜SRR17250615.bbmap_filtered.log  
  ┃ ┃ ┣ 📜SRR17250615.contigs.fa.gz  
@@ -149,7 +154,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┣ 📜SRR17250615.renamed.scaffolds.fa.gz  
  ┃ ┃ ┣ 📜SRR17250615.scaffolds.fa.gz  
  ┃ ┃ ┗ 📜SRR17250615.spades.log  
- ┃ ┣ 📂BUSCO*  
+ ┃ ┣ 📂BUSCO*‡  
  ┃ ┃ ┣ 📜SRR17250615-auto-busco.batch_summary.txt  
  ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.SRR17250615.filtered.scaffolds.fa.json  
  ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.SRR17250615.filtered.scaffolds.fa.txt  
@@ -163,13 +168,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┣ 📜SRR17250615_2.trim.fastq.gz  
  ┃ ┃ ┣ 📜SRR17250615_raw_read_counts.txt  
  ┃ ┃ ┣ 📜SRR17250615_singles.fastp.html  
- ┃ ┃ ┣ 📜SRR17250615_singles.fastp.json  
- ┃ ┃ ┗ 📜SRR17250615_trimmed_read_counts.txt  
- ┃ ┣ 📂fastqc  
- ┃ ┃ ┣ 📜SRR17250615_1_fastqc.html  
- ┃ ┃ ┣ 📜SRR17250615_1_fastqc.zip  
- ┃ ┃ ┣ 📜SRR17250615_2_fastqc.html  
- ┃ ┃ ┗ 📜SRR17250615_2_fastqc.zip  
+ ┃ ┃ ┗ 📜SRR17250615_singles.fastp.json  
  ┃ ┣ 📂gamma_ar  
  ┃ ┃ ┣ 📜SRR17250615_ResGANNCBI_20210507_srst2.gamma  
  ┃ ┃ ┗ 📜SRR17250615_ResGANNCBI_20210507_srst2.psl  
@@ -184,43 +183,50 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┃ ┣ 📜SRR17250615_asmbld.html  
  ┃ ┃ ┃ ┗ 📜SRR17250615_asmbld.krona  
  ┃ ┃ ┣ 📜SRR17250615.asmbld_summary.txt  
- ┃ ┃ ┣ 📜SRR17250615.classified.fastq.gz  
+ ┃ ┃ ┣ 📜SRR17250615.classified.fasta.gz  
  ┃ ┃ ┣ 📜SRR17250615.kraken2_asmbld.classifiedreads.txt  
  ┃ ┃ ┣ 📜SRR17250615.kraken2_asmbld.report.txt  
  ┃ ┃ ┣ 📜SRR17250615.mpa  
- ┃ ┃ ┗ 📜SRR17250615.unclassified.fastq.gz  
+ ┃ ┃ ┗ 📜SRR17250615.unclassified.fasta.gz  
  ┃ ┣ 📂kraken2_asmbld_weighted  
  ┃ ┃ ┣ 📂krona  
  ┃ ┃ ┃ ┣ 📜SRR17250615_wtasmbld.html  
  ┃ ┃ ┃ ┗ 📜SRR17250615_wtasmbld.krona  
+ ┃ ┃ ┣ 📜SRR17250615.kraken2_wtasmbld.classifiedreads.txt
  ┃ ┃ ┣ 📜SRR17250615.kraken2_wtasmbld.report.txt  
  ┃ ┃ ┗ 📜SRR17250615.wtasmbld_summary.txt  
  ┃ ┣ 📂kraken2_trimd  
  ┃ ┃ ┣ 📂krona  
  ┃ ┃ ┃ ┣ 📜SRR17250615_trimd.html  
  ┃ ┃ ┃ ┗ 📜SRR17250615_trimd.krona  
- ┃ ┃ ┣ 📜SRR17250615.classified_1.fastq.gz  
- ┃ ┃ ┣ 📜SRR17250615.classified_2.fastq.gz  
+ ┃ ┃ ┣ 📜SRR17250615.classified_1.fasta.gz  
+ ┃ ┃ ┣ 📜SRR17250615.classified_2.fasta.gz  
  ┃ ┃ ┣ 📜SRR17250615.kraken2_trimd.classifiedreads.txt  
  ┃ ┃ ┣ 📜SRR17250615.kraken2_trimd.report.txt  
  ┃ ┃ ┣ 📜SRR17250615.mpa  
  ┃ ┃ ┣ 📜SRR17250615.trimd_summary.txt  
- ┃ ┃ ┣ 📜SRR17250615.unclassified_1.fastq.gz  
- ┃ ┃ ┗ 📜SRR17250615.unclassified_2.fastq.gz  
+ ┃ ┃ ┣ 📜SRR17250615.unclassified_1.fasta.gz  
+ ┃ ┃ ┗ 📜SRR17250615.unclassified_2.fasta.gz  
  ┃ ┣ 📂mlst  
  ┃ ┃ ┣ 📜SRR17250615.tsv  
- ┃ ┃ ┣ 📜SRR17250615_combined.tsv  
- ┃ ┃ ┗ 📜SRR17250615_srst2.mlst*  
+ ┃ ┃ ┗ 📜SRR17250615_combined.tsv   
+ ┃ ┣ 📂qc_stats  
+ ┃ ┃ ┣ 📜SRR17250615_1_fastqc.html  
+ ┃ ┃ ┣ 📜SRR17250615_1_fastqc.zip  
+ ┃ ┃ ┣ 📜SRR17250615_2_fastqc.html  
+ ┃ ┃ ┣ 📜SRR17250615_2_fastqc.zip
+ ┃ ┃ ┣ 📜SRR17250615.bbduk.log  
+ ┃ ┃ ┗ 📜SRR17250615_trimmed_read_counts.txt  
  ┃ ┣ 📂quast  
  ┃ ┃ ┗ 📜SRR17250615_report.tsv  
- ┃ ┣ 📂removedAdapters  
- ┃ ┃ ┗ 📜SRR17250615.bbduk.log  
+ ┃ ┣ 📂raw_stats
+ ┃ ┃ ┗ 📜SRR17250615_raw_read_counts.txt   
  ┃ ┣ 📂srst2*  
  ┃ ┃ ┗ 📜SRR17250615__fullgenes__ResGANNCBI_20210507_srst2__results.txt  
  ┃ ┣ 📜SRR17250615.synopsis  
  ┃ ┣ 📜SRR17250615.tax  
- ┃ ┣ 📜SRR17250615_Assembly_ratio_20210819.txt  
- ┃ ┣ 📜SRR17250615_GC_content_20210819.txt  
+ ┃ ┣ 📜SRR17250615_Assembly_ratio_<date>.txt  
+ ┃ ┣ 📜SRR17250615_GC_content_<date>.txt  
  ┃ ┗ 📜SRR17250615_summaryline.tsv  
  ┣ 📂multiqc  
  ┃ ┣ 📂multiqc_data  
@@ -276,6 +282,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┣ 📜pipeline_dag_2022-06-16_09-34-32.svg  
  ┃ ┣ 📜samplesheet.valid.csv  
  ┃ ┗ 📜software_versions.yml  
+ ┣ 📜results_GRiPHin_Report.xlsx
  ┗ 📜Phoenix_Output_Report.tsv  
 
 This is the file tree for running one sample. *Designates files that will only be generated when you use the `-entry CDC_PHOENIX` for the pipeline. 
@@ -286,7 +293,8 @@ The following are an explanation of the files that are output:
  
 * [ANI](#ani) - Output of FastANI and Mash dist
 * [AMRFinder](#AMRFinder) - Output of FastANI and Mash dist
-* [Assembly](#assembly) - Assembly output from SPADes and filtering/header renaming steps. 
+* [assembly](#assembly) - Assembly output from SPADes and filtering/header renaming steps. 
+* [annotation](#annotation) - Annotation output from PROKKA. 
 * [BUSCO](#busco---only-run-with--entry-cdc_phoenix) - Output from BUSCO run on scaffolds summarizing assembly completeness.
 * [fastp_trimd](#fastp) - Output of raw reads filtering and stats for trimmed, raw and unpaired reads. 
 * [fastqc](#fastqc) - Raw read QC
@@ -300,7 +308,7 @@ The following are an explanation of the files that are output:
   * [kraken2_asmbld_weighted](#kraken2) - Output of Kraken2 run on the assembly weighted by sequence length and Krona plots
 * [mlst](#mlst) - Output of MLST scans for assembly files against traditional PubMLST typing schemes
 * [quast](#quast) - Assembly QC metrics
-* [removedAdapters](#removedAdapters) - Output of BBDUK step to remove adapters
+* [qc_stats](#qc_stats) - Output of fastqc on trimmed reads, BBDUK log (remove adapters and PhiX reads). 
 * [srst2](#srst2---only-run-with--entry-cdc_phoenix) - Output of from SRST2 after mapping trimmed reads to a curated AR database. 
 * [Sample Specific Files](#sample-specific-files) - Files that summarize the results for a sample 
 * [Run Specific Files](#run-specific-files) - A file that summarizes multiple samples *A good first place to start*
@@ -338,12 +346,12 @@ The following are an explanation of the files that are output:
 
 [AMRFinder](https://github.com/ncbi/amr/wiki) AMRFinder and the accompanying database identify acquired antimicrobial resistance genes in bacterial protein and/or assembled nucleotide sequences as well as known resistance-associated point mutations for several taxa. AMRFinderPlus has added select members of additional classes of genes such as virulence factors, biocide, heat, acid, and metal resistance genes.
 
-### Assembly
+### assembly
 
 <details markdown="1">
 <summary>Output files</summary>
 
-* `Assembly/`
+* `assembly/`
     * `*.assembly.gfa.gz`: Contains SPAdes assembly graph and scaffolds paths in [GFA 1.0 format](https://github.com/GFA-spec/GFA-spec/blob/master/GFA1.md)
     * `*.bbmap_filtered.log`: The log file of bbmap which is used to remove scaffolds that have <500bp
     * `*.contigs.fa.gz`: Contains contigs generated by SPAdes
@@ -354,7 +362,19 @@ The following are an explanation of the files that are output:
 
 </details>
 
-SPAdes – St. Petersburg genome assembler – is an assembly toolkit containing various assembly pipelines.. For further reading and documentation see the [SPAdes manual](https://cab.spbu.ru/files/release3.14.0/manual.html). SPAdes scaffold files are used for downstream analysis. 
+### annotation
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `annotation/`
+    * `*.faa`: Protein FASTA file of the translated CDS sequences.
+    * `*.fna`: Nucleotide FASTA file of the input contig sequences.
+    * `*.gff`: This is the master annotation in GFF3 format, containing both sequences and annotations. It can be viewed directly in Artemis or IGV.
+
+</details>
+
+PROKKA – ⚡ ♒ Rapid prokaryotic genome annotation – Whole genome annotation is the process of identifying features of interest in a set of genomic DNA sequences, and labelling them with useful information. Prokka is a software tool to annotate bacterial, archaeal and viral genomes quickly and produce standards-compliant output files. For further reading and documentation see [PROKKA Output Details](https://github.com/tseemann/prokka#output-files).  
 
 ### BUSCO - only run with `-entry CDC_PHOENIX`
 
