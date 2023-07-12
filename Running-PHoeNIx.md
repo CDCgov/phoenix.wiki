@@ -65,7 +65,7 @@ You can change the name of the `samplesheet.csv` above to anything you want.
 
 ## Input: `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS` in versions >=2.0.0
 
-If you already have scaffolds from PHoeNIx or another pipeline and want to run everything in the pipeline post SPAdes you can use `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS`. To do this, you can either pass a samplesheet using `--input` or pass a directory using `--indir` which will search and look for the assemblies in the file directory passed based on the regrex `*.scaffolds.fa.gz`. If you need to change the regrex based on a different directory output structure or file extension use the argument `--scaffolds_ext`. 
+If you already have scaffolds from PHoeNIx or another pipeline and want to run everything in the pipeline post SPAdes you can use `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS`. To do this, you can either pass a samplesheet using `--input` or pass a directory using `--indir` which will search and look for the assemblies in the file directory passed based on the regrex `*.scaffolds.fa.gz`. If you need to change the regrex based on a different directory output structure or file extension use the argument `--scaffolds_ext`. Assemblies must end in '.fa.gz' or '.fasta.gz'.
 
 For example:
 
@@ -132,21 +132,21 @@ The output of PHoeNIx is structured like the following:
 
 📦results  
  ┣ 📂SRR17250615  
- ┃ ┣ 📂AMRFinder‡  
+ ┃ ┣ 📂AMRFinder  
  ┃ ┃ ┣ 📜SRR17250615_AMRFinder_Organism.csv  
  ┃ ┃ ┣ 📜SRR17250615_all_mutations.tsv  
  ┃ ┃ ┗ 📜SRR17250615_amr_genes.tsv    
- ┃ ┣ 📂ANI‡  
+ ┃ ┣ 📂ANI  
  ┃ ┃ ┣ 📂mash_dist  
  ┃ ┃ ┃ ┣ 📜SRR17250615_<date>.txt  
  ┃ ┃ ┃ ┗ 📜SRR17250615_<date>_best_MASH_hits.txt 
  ┃ ┃ ┣ 📜SRR17250615.fastANI.txt   
  ┃ ┃ ┗ 📜SRR17250615_<date>.ani.txt  
- ┃ ┣ 📂annotation‡  
- ┃ ┃ ┣ 📜SRR17250615.faa 
- ┃ ┃ ┣ 📜SRR17250615.fna 
- ┃ ┃ ┗ 📜SRR17250615.gff 
- ┃ ┣ 📂assembly  
+ ┃ ┣ 📂annotation  
+ ┃ ┃ ┣ 📜SRR17250615.faa  
+ ┃ ┃ ┣ 📜SRR17250615.fna  
+ ┃ ┃ ┗ 📜SRR17250615.gff  
+ ┃ ┣ 📂assembly‡  
  ┃ ┃ ┣ 📜SRR17250615.assembly.gfa.gz  
  ┃ ┃ ┣ 📜SRR17250615.bbmap_filtered.log  
  ┃ ┃ ┣ 📜SRR17250615.contigs.fa.gz  
@@ -154,13 +154,13 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┣ 📜SRR17250615.renamed.scaffolds.fa.gz  
  ┃ ┃ ┣ 📜SRR17250615.scaffolds.fa.gz  
  ┃ ┃ ┗ 📜SRR17250615.spades.log  
- ┃ ┣ 📂BUSCO*‡  
+ ┃ ┣ 📂BUSCO*  
  ┃ ┃ ┣ 📜SRR17250615-auto-busco.batch_summary.txt  
  ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.SRR17250615.filtered.scaffolds.fa.json  
  ┃ ┃ ┣ 📜short_summary.generic.bacteria_odb10.SRR17250615.filtered.scaffolds.fa.txt  
  ┃ ┃ ┣ 📜short_summary.specific.enterobacterales_odb10.SRR17250615.filtered.scaffolds.fa.json  
  ┃ ┃ ┗ 📜short_summary.specific.enterobacterales_odb10.SRR17250615.filtered.scaffolds.fa.txt  
- ┃ ┣ 📂fastp_trimd  
+ ┃ ┣ 📂fastp_trimd‡  
  ┃ ┃ ┣ 📜SRR17250615.fastp.html  
  ┃ ┃ ┣ 📜SRR17250615.fastp.json  
  ┃ ┃ ┣ 📜SRR17250615.singles.fastq.gz  
@@ -169,7 +169,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┣ 📜SRR17250615_raw_read_counts.txt  
  ┃ ┃ ┣ 📜SRR17250615_singles.fastp.html  
  ┃ ┃ ┗ 📜SRR17250615_singles.fastp.json  
- ┃ ┣ 📂gamma_ar  
+ ┃ ┣ 📂gamma_ar   
  ┃ ┃ ┣ 📜SRR17250615_ResGANNCBI_20210507_srst2.gamma  
  ┃ ┃ ┗ 📜SRR17250615_ResGANNCBI_20210507_srst2.psl  
  ┃ ┣ 📂gamma_hv  
@@ -192,10 +192,10 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┣ 📂krona  
  ┃ ┃ ┃ ┣ 📜SRR17250615_wtasmbld.html  
  ┃ ┃ ┃ ┗ 📜SRR17250615_wtasmbld.krona  
- ┃ ┃ ┣ 📜SRR17250615.kraken2_wtasmbld.classifiedreads.txt
+ ┃ ┃ ┣ 📜SRR17250615.kraken2_wtasmbld.classifiedreads.txt  
  ┃ ┃ ┣ 📜SRR17250615.kraken2_wtasmbld.report.txt  
  ┃ ┃ ┗ 📜SRR17250615.wtasmbld_summary.txt  
- ┃ ┣ 📂kraken2_trimd  
+ ┃ ┣ 📂kraken2_trimd‡  
  ┃ ┃ ┣ 📂krona  
  ┃ ┃ ┃ ┣ 📜SRR17250615_trimd.html  
  ┃ ┃ ┃ ┗ 📜SRR17250615_trimd.krona  
@@ -210,18 +210,18 @@ The output of PHoeNIx is structured like the following:
  ┃ ┣ 📂mlst  
  ┃ ┃ ┣ 📜SRR17250615.tsv  
  ┃ ┃ ┗ 📜SRR17250615_combined.tsv   
- ┃ ┣ 📂qc_stats  
+ ┃ ┣ 📂qc_stats‡  
  ┃ ┃ ┣ 📜SRR17250615_1_fastqc.html  
  ┃ ┃ ┣ 📜SRR17250615_1_fastqc.zip  
  ┃ ┃ ┣ 📜SRR17250615_2_fastqc.html  
- ┃ ┃ ┣ 📜SRR17250615_2_fastqc.zip
+ ┃ ┃ ┣ 📜SRR17250615_2_fastqc.zip  
  ┃ ┃ ┣ 📜SRR17250615.bbduk.log  
  ┃ ┃ ┗ 📜SRR17250615_trimmed_read_counts.txt  
  ┃ ┣ 📂quast  
  ┃ ┃ ┗ 📜SRR17250615_report.tsv  
- ┃ ┣ 📂raw_stats
- ┃ ┃ ┗ 📜SRR17250615_raw_read_counts.txt   
- ┃ ┣ 📂srst2*  
+ ┃ ┣ 📂raw_stats‡  
+ ┃ ┃ ┗ 📜SRR17250615_raw_read_counts.txt    
+ ┃ ┣ 📂srst2*‡  
  ┃ ┃ ┗ 📜SRR17250615__fullgenes__ResGANNCBI_20210507_srst2__results.txt  
  ┃ ┣ 📜SRR17250615.synopsis  
  ┃ ┣ 📜SRR17250615.tax  
@@ -282,10 +282,12 @@ The output of PHoeNIx is structured like the following:
  ┃ ┣ 📜pipeline_dag_2022-06-16_09-34-32.svg  
  ┃ ┣ 📜samplesheet.valid.csv  
  ┃ ┗ 📜software_versions.yml  
- ┣ 📜results_GRiPHin_Report.xlsx
+ ┣ 📜results_GRiPHin_Report.xlsx  
  ┗ 📜Phoenix_Output_Report.tsv  
 
-This is the file tree for running one sample. *Designates files that will only be generated when you use the `-entry CDC_PHOENIX` for the pipeline. 
+This is the file tree for running one sample. 
+- *Designates files that will only be generated when you use the `-entry CDC_PHOENIX` for the pipeline. 
+- ‡Designates steps that are SKIPPED when you use `-entry CDC_SCAFFOLDS` or `-entry SCAFFOLDS`.
 
 ## Output File Overview
 
@@ -297,7 +299,6 @@ The following are an explanation of the files that are output:
 * [annotation](#annotation) - Annotation output from PROKKA. 
 * [BUSCO](#busco---only-run-with--entry-cdc_phoenix) - Output from BUSCO run on scaffolds summarizing assembly completeness.
 * [fastp_trimd](#fastp) - Output of raw reads filtering and stats for trimmed, raw and unpaired reads. 
-* [fastqc](#fastqc) - Raw read QC
 * GAMMA
   * [gamma_ar](#gamma) - Output of GAMMA hits from curated AR database
   * [gamma_hv](#gamma) - Output of GAMMA hits from hypervirulence gene database
@@ -307,9 +308,10 @@ The following are an explanation of the files that are output:
   * [kraken2_asmbld](#kraken2) - Output of Kraken2 run on the assembly and Krona plots
   * [kraken2_asmbld_weighted](#kraken2) - Output of Kraken2 run on the assembly weighted by sequence length and Krona plots
 * [mlst](#mlst) - Output of MLST scans for assembly files against traditional PubMLST typing schemes
+* [qc_stats](#qc_stats) - Output of fastqc on trimmed reads, BBDUK log (remove adapters and PhiX reads) and Fastp summary file `_trimmed_read_counts.txt`
 * [quast](#quast) - Assembly QC metrics
-* [qc_stats](#qc_stats) - Output of fastqc on trimmed reads, BBDUK log (remove adapters and PhiX reads). 
-* [srst2](#srst2---only-run-with--entry-cdc_phoenix) - Output of from SRST2 after mapping trimmed reads to a curated AR database. 
+* [raw_stats](#raw_stats)- Summary file of Fastp run `_raw_read_counts.txt`
+* [srst2](#srst2---only-run-with--entry-cdc_phoenix) - Output of from SRST2 after mapping trimmed reads to a curated AR database 
 * [Sample Specific Files](#sample-specific-files) - Files that summarize the results for a sample 
 * [Run Specific Files](#run-specific-files) - A file that summarizes multiple samples *A good first place to start*
 * [MultiQC](#multiqc) - Aggregate report describing results and FastQC from the whole pipeline
@@ -346,7 +348,7 @@ The following are an explanation of the files that are output:
 
 [AMRFinder](https://github.com/ncbi/amr/wiki) AMRFinder and the accompanying database identify acquired antimicrobial resistance genes in bacterial protein and/or assembled nucleotide sequences as well as known resistance-associated point mutations for several taxa. AMRFinderPlus has added select members of additional classes of genes such as virulence factors, biocide, heat, acid, and metal resistance genes.
 
-### assembly
+### Assembly
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -362,7 +364,7 @@ The following are an explanation of the files that are output:
 
 </details>
 
-### annotation
+### Annotation
 
 <details markdown="1">
 <summary>Output files</summary>
@@ -404,28 +406,13 @@ For further reading and documentation see the [BUSCO Users Guide](https://busco.
     * `*.fastp.json`: Same as the html output, just in json format
     * `*.singles.fastq.gz`: Unpaired reads that passed the QC filters when running fastp on the raw reads.
     * `*_1.trim.fastq.gz`: Forward reads from paired-end reads that passed the QC filters of fastp. 
-    * `*_2.trim.fastq.gz `: Reverse reads from paired-end reads that passed the QC filters of fastp.
-    * `*_raw_read_counts.txt`: Parsed `*.fastp.json` on raw reads and custom stat calculations. 
+    * `*_2.trim.fastq.gz `: Reverse reads from paired-end reads that passed the QC filters of fastp. 
     * `*_singles.fastp.html`: Html output of fastp run on unpaired reads.
     * `*_singles.fastp.json`: Same as the html output, just in json format.
-    * `*_trimmed_read_counts.txt`: Parsed `*.fastp.json` on trimmed reads and single reads with custom stat calculations. 
 
 </details>
 
 FastP is a tool designed to provide fast all-in-one preprocessing for FastQ files. This tool is developed in C++ with multithreading supported to afford high performance. For further reading and documentation see the [Fastp documentation](https://github.com/OpenGene/fastp#input-and-output).
-
-### FastQC
-
-<details markdown="1">
-<summary>Output files</summary>
-
-* `fastqc/`
-    * `*_fastqc.html`: FastQC report containing quality metrics.
-    * `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
-
-</details>
-
-[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about your sequenced reads. It provides information about the quality score distribution across your reads, per base sequence content (%A/T/G/C), adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
 
 ### GAMMA
 
@@ -456,11 +443,11 @@ GAMMA (Gene Allele Mutation Microbial Assessment) is a command line tool that fi
       * `*_asmbld.html`: Interactive hierarchical chart of kraken2's taxa calls on the assembly that can be viewed with any modern web browser.
       * `*_asmbld.krona`: Krona file used to make the `*_asmbld.html` file.
     * `*.asmbld_summary.txt`: The kraken2 best hit for the scaffolds. 
-    * `*.classified.fastq.gz`: The sequences that were able to be classified by kraken2. 
+    * `*.classified.fasta.gz`: The sequences that were able to be classified by kraken2. 
     * `*.kraken2_asmbld.classifiedreads.txt`: [Standard Kraken2 output](https://github.com/DerrickWood/kraken2/wiki/Manual#standard-kraken-output-format) on assembly scaffolds.
     * `*.kraken2_asmbld.report.txt`: [Kraken2 report](https://github.com/DerrickWood/kraken2/wiki/Manual#sample-report-output-format) for assembly scaffolds.
     * `*.mpa`: Converted Kraken report style output to a mpa (MetaPhlAn)-style TEXT file. Used downstream to collect final stats. 
-    * `*.unclassified.fastq.gz`: The sequences that were unable to be classified by kraken2. 
+    * `*.unclassified.fasta.gz`: The sequences that were unable to be classified by kraken2. 
 * `kraken2_asmbld_weighted/`
     * `krona/`
       * `*_wtasmbld.html`: Interactive hierarchical chart of kraken2's taxa calls on the weighted assembly that can be viewed with any modern web browser.
@@ -471,14 +458,14 @@ GAMMA (Gene Allele Mutation Microbial Assessment) is a command line tool that fi
     * `krona/`
       * `*_trimd.html`: Interactive hierarchical chart of kraken2's taxa calls on the trimmed reads that can be viewed with any modern web browser.
       * `*_trimd.krona`: Krona file used to make the `*_trimd.html` file.
-    * `*.classified_1.fastq.gz`: The forward reads that were able to be classified by kraken2. 
-    * `*.classified_2.fastq.gz`: The reverse reads that were able to be classified by kraken2. 
+    * `*.classified_1.fasta.gz`: The forward reads that were able to be classified by kraken2. 
+    * `*.classified_2.fasta.gz`: The reverse reads that were able to be classified by kraken2. 
     * `*.kraken2_trimd.classifiedreads.txt`: [Standard Kraken2 output](https://github.com/DerrickWood/kraken2/wiki/Manual#standard-kraken-output-format) on trimmed reads.
     * `*.kraken2_trimd.report.txt`: [Kraken2 report](https://github.com/DerrickWood/kraken2/wiki/Manual#sample-report-output-format) for trimmed reads.
     * `*.mpa`: Converted Kraken report style output to a mpa (MetaPhlAn)-style TEXT file. Used downstream to collect final stats. 
     * `*.trimd_summary.txt`: The kraken2 best hit for the trimmed reads. 
-    * `*.unclassified_1.fastq.gz`: The forward reads that were unable to be classified by kraken2. 
-    * `*.unclassified_2.fastq.gz`: The reverse reads that were unable to be classified by kraken2. 
+    * `*.unclassified_1.fasta.gz`: The forward reads that were unable to be classified by kraken2. 
+    * `*.unclassified_2.fasta.gz`: The reverse reads that were unable to be classified by kraken2. 
 
 </details>
 
@@ -586,6 +573,24 @@ sample_F standard/srst2  2023-01-17      ecoli(Achtman)  10      adk(10) fumC(11
 [MLST](https://github.com/tseemann/mlst) scans assembly files against traditional PubMLST typing schemes.
 [srst2_MLST](https://github.com/katholt/srst2) scans read files against traditional PubMLST typing schemes. 
 
+### QC_Stats
+Output of fastqc on trimmed reads, BBDUK log (remove adapters and PhiX reads) and Fastp summary file `_trimmed_read_counts.txt`. 
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `qc_stats/`
+    * `*_fastqc.html`: FastQC report containing quality metrics.
+    * `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
+    * `*.bbduk.log`: log file for the bbduk run.
+    * `*_trimmed_read_counts.txt`: Parsed `*.fastp.json` on trimmed reads and single reads with custom stat calculations. 
+
+</details>
+
+[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about your sequenced reads. It provides information about the quality score distribution across your reads, per base sequence content (%A/T/G/C), adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
+
+BBDUK was developed to combine most common data-quality-related trimming, filtering, and masking operations into a single high-performance tool. For further reading and documentation see [BBDUK's Manual](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbduk-guide/).
+
 ### QUAST
 
 <details markdown="1">
@@ -598,17 +603,15 @@ sample_F standard/srst2  2023-01-17      ecoli(Achtman)  10      adk(10) fumC(11
 
 [QUAST](http://quast.sourceforge.net/quast.html) QUAST evaluates genome assemblies. For further reading and documentation see [QUAST's Manual](http://quast.sourceforge.net/docs/manual.html#sec3).
 
-### removedAdapters
+### Raw Stats
 
 <details markdown="1">
 <summary>Output files</summary>
 
-* `removedAdapters/`
-    * `*.bbduk.log`: log file for the bbduk run.
+* `raw_stats/`
+     * `*_raw_read_counts.txt`: Parsed `*.fastp.json` on raw reads and custom stat calculations.
 
 </details>
-
-BBDUK was developed to combine most common data-quality-related trimming, filtering, and masking operations into a single high-performance tool. For further reading and documentation see [BBDUK's Manual](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbduk-guide/).
 
 ### srst2 - only run with `-entry CDC_PHOENIX`
 
