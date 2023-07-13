@@ -138,10 +138,10 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┗ 📜SRR17250615_amr_genes.tsv    
  ┃ ┣ 📂ANI  
  ┃ ┃ ┣ 📂mash_dist  
- ┃ ┃ ┃ ┣ 📜SRR17250615_<date>.txt  
- ┃ ┃ ┃ ┗ 📜SRR17250615_<date>_best_MASH_hits.txt 
- ┃ ┃ ┣ 📜SRR17250615.fastANI.txt   
- ┃ ┃ ┗ 📜SRR17250615_<date>.ani.txt  
+ ┃ ┃ ┃ ┣ 📜SRR17250615_REFSEQ_[date].txt  
+ ┃ ┃ ┃ ┗ 📜SRR17250615_REFSEQ\_[date]\_best_MASH_hits.txt   
+ ┃ ┃ ┣ 📜SRR17250615_REFSEQ_[date].fastANI.txt   
+ ┃ ┃ ┗ 📜SRR17250615_REFSEQ_[date].ani.txt  
  ┃ ┣ 📂annotation  
  ┃ ┃ ┣ 📜SRR17250615.faa  
  ┃ ┃ ┣ 📜SRR17250615.fna  
@@ -170,14 +170,14 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┣ 📜SRR17250615_singles.fastp.html  
  ┃ ┃ ┗ 📜SRR17250615_singles.fastp.json  
  ┃ ┣ 📂gamma_ar   
- ┃ ┃ ┣ 📜SRR17250615_ResGANNCBI_20210507_srst2.gamma  
- ┃ ┃ ┗ 📜SRR17250615_ResGANNCBI_20210507_srst2.psl  
+ ┃ ┃ ┣ 📜SRR17250615_ResGANNCBI\_[date]\_srst2.gamma  
+ ┃ ┃ ┗ 📜SRR17250615_ResGANNCBI\_[date]\_srst2.psl  
  ┃ ┣ 📂gamma_hv  
- ┃ ┃ ┣ 📜SRR17250615_HyperVirulence_20220414.gamma  
- ┃ ┃ ┗ 📜SRR17250615_HyperVirulence_20220414.psl  
+ ┃ ┃ ┣ 📜SRR17250615_HyperVirulence\_[date].gamma  
+ ┃ ┃ ┗ 📜SRR17250615_HyperVirulence\_[date].psl  
  ┃ ┣ 📂gamma_pf  
- ┃ ┃ ┣ 📜SRR17250615_PF-Replicons_20220414.gamma  
- ┃ ┃ ┗ 📜SRR17250615_PF-Replicons_20220414.psl  
+ ┃ ┃ ┣ 📜SRR17250615_PF-Replicons_[date].gamma  
+ ┃ ┃ ┗ 📜SRR17250615_PF-Replicons_[date].psl  
  ┃ ┣ 📂kraken2_asmbld*  
  ┃ ┃ ┣ 📂krona  
  ┃ ┃ ┃ ┣ 📜SRR17250615_asmbld.html  
@@ -220,13 +220,14 @@ The output of PHoeNIx is structured like the following:
  ┃ ┣ 📂quast  
  ┃ ┃ ┗ 📜SRR17250615_report.tsv  
  ┃ ┣ 📂raw_stats‡  
+ ┃ ┃ ┣ 📜SRR17250615_FAIry_synopsis.txt  
  ┃ ┃ ┗ 📜SRR17250615_raw_read_counts.txt    
  ┃ ┣ 📂srst2*‡  
- ┃ ┃ ┗ 📜SRR17250615__fullgenes__ResGANNCBI_20210507_srst2__results.txt  
+ ┃ ┃ ┗ 📜SRR17250615__fullgenes__ResGANNCBI\_[date]\_srst2__results.txt  
  ┃ ┣ 📜SRR17250615.synopsis  
  ┃ ┣ 📜SRR17250615.tax  
- ┃ ┣ 📜SRR17250615_Assembly_ratio_<date>.txt  
- ┃ ┣ 📜SRR17250615_GC_content_<date>.txt  
+ ┃ ┣ 📜SRR17250615_Assembly_ratio_[date].txt  
+ ┃ ┣ 📜SRR17250615_GC_content_[date].txt  
  ┃ ┗ 📜SRR17250615_summaryline.tsv  
  ┣ 📂multiqc  
  ┃ ┣ 📂multiqc_data  
@@ -323,12 +324,12 @@ The following are an explanation of the files that are output:
 <summary>Output files</summary>
 
 * `ANI/`
-    * `*.ani.txt`: Output of FastANI. Which shows the ANI estimate between the assembly and the top 20 closest genomes (determined via the mash distance). The remaining columns are the ANI estimate, the number of genomes that were aligned as orthologous matches, and the total sequence fragments from the assembly. For further details see the [FastANI documentation](https://github.com/ParBLiSS/FastANI#an-example-run).
+    * `*_REFSEQ_[date].ani.txt`: Output of FastANI. Which shows the ANI estimate between the assembly and the top 20 closest genomes (determined via the mash distance). The remaining columns are the ANI estimate, the number of genomes that were aligned as orthologous matches, and the total sequence fragments from the assembly. For further details see the [FastANI documentation](https://github.com/ParBLiSS/FastANI#an-example-run).
     * `ANI/fastANI`
-       * `*.fastANI.txt`: This is a reformatted version of `*.ani.txt` that list matches in order of ANI and includes the top match information as the first line of the file to be extracted in downstream processes for reporting. 
+       * `*_REFSEQ_[date].fastANI.txt`: This is a reformatted version of `*.ani.txt` that list matches in order of ANI and includes the top match information as the first line of the file to be extracted in downstream processes for reporting. 
     * `ANI/mash_dist `
-       * `*.txt`: output of mash distance.F or further details see the [Mash documentation](https://mash.readthedocs.io/en/latest/distances.html)
-       * `*_best_MASH_hits.txt`: A list of the top 20 matches found via mash dist that is past to FastANI to calculate 
+       * `*_REFSEQ_[date].txt`: output of mash distance.F or further details see the [Mash documentation](https://mash.readthedocs.io/en/latest/distances.html)
+       * `*_REFSEQ_[date]_best_MASH_hits.txt`: A list of the top 20 matches found via mash dist that is past to FastANI to calculate 
 
 </details>
 
@@ -420,14 +421,14 @@ FastP is a tool designed to provide fast all-in-one preprocessing for FastQ file
 <summary>Output files</summary>
 
 * `gamma_ar/`
-    * `*_ResGANNCBI_*.gamma`: Output of GAMMA that are the best matches from the [curated AR gene database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps).
-    * `*_ResGANNCBI_*.psl`: 
+    * `*_ResGANNCBI_ResGANNCBI_[date]_srst2.gamma`: Output of GAMMA that are the best matches from the [curated AR gene database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps).
+    * `*_ResGANNCBI_ResGANNCBI_[date]_srst2.psl`: blat output in psl format
 * `gamma_hv/`
-    * `*_HyperVirulence_*.gamma`: Output of GAMMA that are the best matches from the [hypervirulence database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps).
-    * `*_HyperVirulence_*.psl`: blat output in psl format
+    * `*_HyperVirulence_ResGANNCBI_[date].gamma`: Output of GAMMA that are the best matches from the [hypervirulence database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps).
+    * `*_HyperVirulence_ResGANNCBI_[date].psl`: blat output in psl format
 * `gamma_pf/`
-    * `*_PF-Replicons_*.gamma`: Output of GAMMA-S that are the best matches from the [plasmid finder database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps) without translating them. 
-    * `*_PF-Replicons_*.psl`: blat output in psl format
+    * `*_PF-Replicons_ResGANNCBI_[date].gamma`: Output of GAMMA-S that are the best matches from the [plasmid finder database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps) without translating them. 
+    * `*_PF-Replicons_ResGANNCBI_[date].psl`: blat output in psl format
 
 </details>
 
@@ -609,6 +610,7 @@ BBDUK was developed to combine most common data-quality-related trimming, filter
 
 * `raw_stats/`
      * `*_raw_read_counts.txt`: Parsed `*.fastp.json` on raw reads and custom stat calculations.
+     * `*_FAIry_synopsis.txt`: FAIry stands for "FASTQ file Assessment of Integrity". This report will describe if the raw fastq files are corrupted and if there is a difference in the number of reads in R1 and R2.
 
 </details>
 
@@ -618,7 +620,7 @@ BBDUK was developed to combine most common data-quality-related trimming, filter
 <summary>Output files</summary>
 
 * `srst2/`
-    * `*._fullgenes__*__results.txt`: STs will be printed in tab-delim format to a file called [outputprefix]__mlst__[db]__results.txt, output is explained further [here](https://github.com/katholt/srst2#mlst-results). 
+    * `*._fullgenes__[date]__results.txt`: STs will be printed in tab-delim format to a file called [outputprefix]__mlst__[db]__results.txt, output is explained further [here](https://github.com/katholt/srst2#mlst-results). 
 
 </details>
 
@@ -676,7 +678,7 @@ G:	Klebsiella
 s:	pneumoniae
 ```
 
-* `*_Assembly_ratio_20210819.txt`: This file contains information on the assembly ratio and standard dev for the sample. This is an example output:
+* `*_Assembly_ratio_[date].txt`: This file contains information on the assembly ratio and standard dev for the sample. This is an example output:
 ```
 Tax: Klebsiella pneumoniae
 NCBI_TAXID: 573
@@ -687,7 +689,7 @@ Expected_length: 5606613
 Ratio: 1.0004
 ```
 
-* `*_GC_content_20230504.txt`: This file contains information on the assembly ratio and standard dev for the sample. This is an example output:
+* `*_GC_content_[date].txt`: This file contains information on the assembly ratio and standard dev for the sample. This is an example output:
 ```
 Tax: Enterobacter sp.MGH-14
 NCBI_TAXID: 1329823
