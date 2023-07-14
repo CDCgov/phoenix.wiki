@@ -1,6 +1,6 @@
 # Pipeline Summary:
 
-![Pipeline Workflow](https://github.com/CDCgov/phoenix/blob/v1.2.0-dev/images/PHX_v2.0.0.PNG)
+![Pipeline Workflow](https://github.com/CDCgov/phoenix/blob/v2.0.0/images/PHX_v2.0.0.PNG)
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
