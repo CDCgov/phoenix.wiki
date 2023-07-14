@@ -207,6 +207,8 @@ Once files are uploaded proceed to importing the workflow into your workspace.
 
 3. Upload the Kraken2 database, in its compressed `.tar.gz` form, into a google bucket folder either in your google cloud workspace or under the "Data" tab in your workspace use the left hand navigation pane to go to the "Files" tab and click the blue "Upload" button in the upper right hand corner. 
 
+![Steps 4](https://github.com/CDCgov/phoenix/blob/v2.0.1/images/PHX_Terra_v2_k2db.PNG)  
+
 4. Under the "Data" tab in your workspace use the left hand navigation pane to go to the "Workspace Data" tab. Create a Key/Value pair for the uploaded kraken2 database.  
   * The key is just a string of your choosing.  
   * The value should be the google bucket location of the kraken2 database folder where the `.tar.gz` compressed folder can be found. You can find the hyperlink by going to "Files" tab and right clicking on the kraken2_db folder you uploaded and then click "copy link address" in the pop up menu. This can then be copied to the value field in the "workspace data" tab.  
@@ -240,6 +242,8 @@ Once files are uploaded proceed to importing the workflow into your workspace.
     * `kraken2db`  - `workspace.kraken2_db`  (here kraken2_db should be the key you used when you added the kraken database to your workspace)  
     * `input_assembly` - `this.assembly` (here "assembly" should match the name of the 2nd column in your metadata.tsv file)  
     * `samplename` - `this.sample_assembly_id` (here "sample_assembly_id" should match the name of the 1st column in your metadata.tsv file)  
+
+Note here the orange box is an optional parameter for -entry SCAFFOLDS or CDC_SCAFFOLDS.
 
 ![Steps 13B](https://github.com/CDCgov/phoenix/blob/v2.0.1/images/PHX_Terra_v2_scaff.PNG) 
  
