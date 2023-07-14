@@ -183,11 +183,26 @@ Note: If you run the "main" branch this will run the latest version of the pipel
 
 # Running PHoeNIx >=v2.0.1 on Terra
 
-**NOTE: v2.0.0 has a bug that will allow Terra to crash so its not available on Terra. 
+### **NOTE: v2.0.0 has a bug that will cause Terra to crash so its not available on Terra.** 
 
-For states that are using [Terra.bio](https://terra.bio/) to run bioinformatic workflows like SARS-CoV-2 genomic characterization we have provided PHoeNIx as a workflow that can be imported into your workspace. 
+For those using [Terra.bio](https://terra.bio/) to run bioinformatic workflows like we have provided PHoeNIx as a workflow that can be imported into your workspace. 
 
-1. Upload your samples just as you would for other analysis. Your metadata.tsv file should contain at minimum the headers `entity:sample_id`, `Read_1`, and `Read_2` in a tab delaminated file. Once files are uploaded proceed to importing the workflow into your workspace.  
+1. Upload your samples just as you would for other analysis. 
+
+  * -entry PHOENIX and CDC_PHOENIX: Your `metadata.tsv` file should contain at minimum the headers `entity:sample_id`, `Read_1`, and `Read_2` in a tab delaminated file. 
+
+![Steps 1A](https://github.com/CDCgov/phoenix/blob/v2.0.1/images/PHX_Terra_v2_phx_upload.PNG)
+
+  * -entry SCAFFOLDS and CDC_SCAFFOLDS: Your `metadata.tsv` file should contain at minimum the headers `entity:sample_assembly_id` and `assembly` in a tab delaminated file. 
+
+![Steps 1B](https://github.com/CDCgov/phoenix/blob/v2.0.1/images/PHX_Terra_v2_scaff_upload.PNG)
+
+  * -entry SRA and CDC_SRA: Your `metadata.tsv` file contains requires only one column with the header `entity:sample_srr_id` in a tab delaminated file. 
+
+![Steps 1C](https://github.com/CDCgov/phoenix/blob/v2.0.1/images/PHX_Terra_v2_sra_upload.PNG)
+
+Once files are uploaded proceed to importing the workflow into your workspace.
+  
 2. For PHoeNIx >=2.0.0 you will need to download the public Standard-8 version kraken2 database **created on or after March 14th, 2023** from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). **You CANNOT use an older version of the public kraken databases** on Ben Langmead's github page. We thank @BenLangmead and @jenniferlu717 for taking the time to include an extra file in public kraken databases created after March 14th, 2023 to allow them to work in PHoeNIx!  
 
 3. Upload the Kraken2 database, in its compressed `.tar.gz` form, into a google bucket folder either in your google cloud workspace or under the "Data" tab in your workspace use the left hand navigation pane to go to the "Files" tab and click the blue "Upload" button in the upper right hand corner. 
