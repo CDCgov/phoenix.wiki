@@ -100,7 +100,7 @@ Work dir:
 
 You will need to go into the singularity.config file and add `singularity.autoMounts = true` in a new line at the end of the file, save and rerun the pipeline. 
 
-# Running PHoeNIx on Terra
+# Running PHoeNIx <=v1.1.1 on Terra
 
 For states that are using [Terra.bio](https://terra.bio/) to run bioinformatic workflows like SARS-CoV-2 genomic characterization we have provided PHoeNIx as a workflow that can be imported into your workspace. 
 
@@ -180,5 +180,101 @@ Note: If you run the "main" branch this will run the latest version of the pipel
  20. These fields will be the same as those in the [`Phoenix_Output_Report.tsv`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) file that is an overview of the entire run.  
  21. All files in from the phoenix run on a sample are available for download in a zipped file that is found in the `full_results` column. Or you can download a particular file by selecting the column from the "settings" button and then clicking the hyperlink found in that column.  
  22. You will probably also want to have a look at the [`synopsis`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files) file that is found in the `synopsis` column, which well explain the [WARNINGS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#warnings) and [ALERTS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#alerts) for a particular sample. 
+
+# Running PHoeNIx >=v2.0.1 on Terra
+
+**NOTE: v2.0.0 has a bug that will allow Terra to crash so its not available on Terra. 
+
+For states that are using [Terra.bio](https://terra.bio/) to run bioinformatic workflows like SARS-CoV-2 genomic characterization we have provided PHoeNIx as a workflow that can be imported into your workspace. 
+
+1. Upload your samples just as you would for other analysis. Your metadata.tsv file should contain at minimum the headers `entity:sample_id`, `Read_1`, and `Read_2` in a tab delaminated file. Once files are uploaded proceed to importing the workflow into your workspace.  
+2. For PHoeNIx >=2.0.0 you will need to download the public Standard-8 version kraken2 database **created on or after March 14th, 2023** from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). **You CANNOT use an older version of the public kraken databases** on Ben Langmead's github page. We thank @BenLangmead and @jenniferlu717 for taking the time to include an extra file in public kraken databases created after March 14th, 2023 to allow them to work in PHoeNIx!  
+
+3. Upload the Kraken2 database, in its compressed `.tar.gz` form, into a google bucket folder either in your google cloud workspace or under the "Data" tab in your workspace use the left hand navigation pane to go to the "Files" tab and click the blue "Upload" button in the upper right hand corner. 
+
+4. Under the "Data" tab in your workspace use the left hand navigation pane to go to the "Workspace Data" tab. Create a Key/Value pair for the uploaded kraken2 database.  
+  * The key is just a string of your choosing.  
+  * The value should be the google bucket location of the kraken2 database folder where the `.tar.gz` compressed folder can be found. You can find the hyperlink by going to "Files" tab and right clicking on the kraken2_db folder you uploaded and then click "copy link address" in the pop up menu. This can then be copied to the value field in the "workspace data" tab.  
+
+```diff
+- Note that you need to have the kraken2db in this "files" tab. As in Terra needs have permissions to the google bucket where the kraken2db is saved. For more information visit https://support.terra.bio/hc/en-us/articles/360045971452-Accessing-data-from-an-external-bucket
+```  
+
+![Steps 4](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra7.PNG)  
+
+5. If you already have the PHoeNIx workflow imported the v2.0.1 will be in the drop down menu. If you need to import the workflow see steps 5-10 in the section [Running PHoeNIx on Terra <1.1.1](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-on-terra) above.
+
+6. Select a version >=2.0.1 from the drop down Version menu. Click the "Outputs" table and then click the "Use defaults" hyperlink to auto fill the output names. **If you forget to do this you won't have output saved!**    
+
+![Step 11](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra5.PNG)  
+
+12. Click the "Select Data" blue button and select the samples you want to analyze from the pop up window. Then click save to close the pop up window. 
+
+13. Click the "Inputs tab" and fill in the following REQUIRED fields.  
+  * -entry PHOENIX or CDC_PHOENIX
+    * `entry`  - `"PHOENIX"` or `"CDC_PHOENIX"` (case matters so use all caps and don't forget the quotes.) 
+    * `kraken2db`  - `workspace.kraken2_db`  (here kraken2_db should be the key you used when you added the kraken database to your workspace)  
+    * `read1` - `this.read_1` (here "read_1" should match the name of the 2nd column in your metadata.tsv file)  
+    * `read2` - `this.read_2` (here "read_2" should match the name of the 3rd column in your metadata.tsv file)  
+    * `samplename` - `this.sample_id` (here "sample_id " should match the name of the 1st column in your metadata.tsv file)   
+
+![Steps 13A](https://github.com/CDCgov/phoenix/blob/v2.0.1/images/PHX_Terra_v2_phx.PNG) 
+ 
+  * -entry SCAFFOLDS or CDC_SCAFFOLDS
+    * `entry`  - `"SCAFFOLDS"` or `"CDC_SCAFFOLDS"` (case matters so use all caps and don't forget the quotes.) 
+    * `kraken2db`  - `workspace.kraken2_db`  (here kraken2_db should be the key you used when you added the kraken database to your workspace)  
+    * `input_assembly` - `this.assembly` (here "assembly" should match the name of the 2nd column in your metadata.tsv file)  
+    * `samplename` - `this.sample_assembly_id` (here "sample_assembly_id" should match the name of the 1st column in your metadata.tsv file)  
+
+![Steps 13B](https://github.com/CDCgov/phoenix/blob/v2.0.1/images/PHX_Terra_v2_scaff.PNG) 
+ 
+  * -entry SRA or CDC_SRA
+    * `entry`  - `"SRA"` or `"CDC_SRA"` (case matters so use all caps and don't forget the quotes.) 
+    * `kraken2db`  - `workspace.kraken2_db`  (here kraken2_db should be the key you used when you added the kraken database to your workspace)  
+    * `samplename` - `this.sample_srr_id` (here "sample_srr_id" should match the name of the 1st column in your metadata.tsv file)  
+
+![Steps 13C](https://github.com/CDCgov/phoenix/blob/v2.0.1/images/PHX_Terra_v2_sra.PNG) 
+
+14. There are OPTIONAL fields for `CPU`, `disk_size` and `memory` that you can adjust if there are errors regarding lack of resources. You will need at least >50GB of memory. Additionally, there are optional `coverage` and `scaffold_ext` fields.
+
+  * Coverage: If you want to increase the coverage cut off >30x enter a number >30 in this field.
+  * Scaffold_ext: String that is the FULL extension of the scaffolds files you wish to input. For example, use if your file names are `<sample_id>.fa.gz` use `--scaffolds_ext '.fa.gz'`. A regrex of this extension (ex. *.scaffolds.fa.gz) will then be used as default. Assemblies must end in '.fa.gz' or '.fasta.gz'.
+
+15. Click the blue "Save" button on the right hand side of the page and this will cause the greyed out "RUN ANAYLISIS" to turn blue. Click "RUN ANAYLISIS" and this will launch the pipeline. 
+
+![Step 12-15](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra6.PNG)
+
+16. Once your run is complete navigate to the "DATA" tab and click on "sample" on the left hand navigation pane. 
+17. Click the blue gear "SETTINGS" button above the table. This will open a pop up menu of all the output that is produced by PHoeNIx. 
+18. Select the following fields and place them in this order:  
+  * qc_outcome  
+  * warning_count  
+  * estimated_coverage  
+  * genome_length  
+  * assembly_ratio  
+  * scaffold_count  
+  * gc_percent   
+  * species  
+  * taxa_confidence  
+  * taxa_coverage  
+  * taxa_source  
+  * kraken2_trimmed  
+  * kraken2_weighted  
+  * mlst_1  
+  * mlst_scheme_1  
+  * mlst_2  
+  * mlst_scheme_2  
+  * beta_lactam_resistance_genes  
+  * other_ar_genes  
+  * hypervirulence_genes  
+  * amrfinder_point_mutations  
+  * qc_reason  
+
+ 19. Click "save this column selection" and give it a name so we can load this column selection quicker next time.  
+ 20. These fields will be the same as those in the [`Phoenix_Output_Report.tsv`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) file that is an overview of the entire run.  
+ 21. A great place to start is to download the `GRiPHin_Report.xlsx` file, which has similar information to the `Phoenix_Output_Report.tsv`, but is a easier to read and provides a summary of warnings and alerts related for the isolate. For more details see the [wiki](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files)
+ 22. All files in from the phoenix run on a sample are available for download in a zipped file that is found in the `full_results` column. Or you can download a particular file by selecting the column from the "settings" button and then clicking the hyperlink found in that column.  
+ 23. You will probably also want to have a look at the [`synopsis`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files) file that is found in the `synopsis` column, which well explain the [WARNINGS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#warnings) and [ALERTS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#alerts) for a particular sample. 
+
 
 
