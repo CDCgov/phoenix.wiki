@@ -65,6 +65,8 @@ You can change the name of the `samplesheet.csv` above to anything you want.
 
 ## Input: `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS` in versions >=2.0.0
 
+Supports scaffold files from shovill, spades and unicycler.
+
 If you already have scaffolds from PHoeNIx or another pipeline and want to run everything in the pipeline post SPAdes you can use `-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS`. To do this, you can either pass a samplesheet using `--input` or pass a directory using `--indir` which will search and look for the assemblies in the file directory passed based on the regrex `*.scaffolds.fa.gz`. If you need to change the regrex based on a different directory output structure or file extension use the argument `--scaffolds_ext`. Assemblies must end in '.fa.gz' or '.fasta.gz'.
 
 For example:
