@@ -52,6 +52,28 @@
    - Trimmed coverage (total trimmed bases / assembly length)
    - Assembly ratio (assembly size / median genome size of species)
      - The [NCBI Assembly stats file](https://github.com/CDCgov/phoenix/blob/main/assets/databases/NCBI_Assembly_stats_20220928.txt) is calculated based on [this file](https://ftp.ncbi.nlm.nih.gov/genomes/GENOME_REPORTS/prokaryotes.txt) from NCBI. 
+     - The [NCBI Assembly stats](https://github.com/CDCgov/phoenix/blob/main/assets/databases/NCBI_Assembly_stats_20220928.txt) file is written in a tab 
+        delimited format in the following order
+          1.  Species
+          2.  Assembly_Size_Min
+          3.  Assembly_ Size_Max
+          4.  Assembly_vMedian
+          5.  Assembly_ Size_Mean
+          6.  Assembly_ Size_StDev
+          7.  Assembly_count
+          8.  GC_Min
+          9.  GC_Max
+          10.  GC_Median
+          11.  GC_Mean
+          12.  GC_Stdev
+          13.  GC_count
+          14.  CDS_Min
+          15.  CDS_Max
+          16.  CDS_Median
+          17.  CDS_Mean
+          18.  CDS_Stdev
+          19.  CDS_count
+          20.  Consensus_TAXID
      - Standard dev is only calculate for cases where there are have >10 reference genomes
 
 ## Analysis of Assembled Scaffolds >= 500bps
