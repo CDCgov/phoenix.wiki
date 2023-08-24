@@ -132,7 +132,7 @@ nextflow run cdcgov/phoenix -r v2.0.0 <docker/singularity/custom> -entry SRA --i
 
 The output of PHoeNIx is structured like the following: 
 
-📦results  
+📦phx_output  
  ┣ 📂SRR17250615  
  ┃ ┣ 📂AMRFinder  
  ┃ ┃ ┣ 📜SRR17250615_AMRFinder_Organism.csv  
@@ -222,7 +222,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┣ 📜SRR17250615.bbduk.log  
  ┃ ┃ ┗ 📜SRR17250615_trimmed_read_counts.txt  
  ┃ ┣ 📂quast  
- ┃ ┃ ┗ 📜SRR17250615_report.tsv  
+ ┃ ┃ ┗ 📜SRR17250615_summary.tsv  
  ┃ ┣ 📂raw_stats‡  
  ┃ ┃ ┣ 📜SRR17250615_FAIry_synopsis.txt  
  ┃ ┃ ┗ 📜SRR17250615_raw_read_counts.txt    
@@ -287,8 +287,8 @@ The output of PHoeNIx is structured like the following:
  ┃ ┣ 📜pipeline_dag_2022-06-16_09-34-32.svg  
  ┃ ┣ 📜samplesheet.valid.csv  
  ┃ ┗ 📜software_versions.yml  
- ┣ 📜results_GRiPHin_Report.xlsx  
- ┗ 📜Phoenix_Output_Report.tsv  
+ ┣ 📜results_GRiPHin_Summary.xlsx  
+ ┗ 📜Phoenix_Summary.tsv  
 
 This is the file tree for running one sample. 
 - *Designates files that will only be generated when you use the `-entry CDC_PHOENIX` for the pipeline. 
