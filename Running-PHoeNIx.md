@@ -187,7 +187,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┣ 📜SRR17250615.asmbld_summary.txt  
  ┃ ┃ ┣ 📜SRR17250615.classified.fasta.gz  
  ┃ ┃ ┣ 📜SRR17250615.kraken2_asmbld.classifiedreads.txt  
- ┃ ┃ ┣ 📜SRR17250615.kraken2_asmbld.summary.txt 
+ ┃ ┃ ┣ 📜SRR17250615.kraken2_asmbld.summary.txt  
  ┃ ┃ ┣ 📜SRR17250615.kraken2_asmbld.top_kraken_hit.txt   
  ┃ ┃ ┣ 📜SRR17250615.mpa  
  ┃ ┃ ┗ 📜SRR17250615.unclassified.fasta.gz  
@@ -196,7 +196,7 @@ The output of PHoeNIx is structured like the following:
  ┃ ┃ ┃ ┣ 📜SRR17250615_wtasmbld.html  
  ┃ ┃ ┃ ┗ 📜SRR17250615_wtasmbld.krona  
  ┃ ┃ ┣ 📜SRR17250615.kraken2_wtasmbld.classifiedreads.txt  
- ┃ ┃ ┣ 📜SRR17250615.kraken2_wtasmbld.summary.txt 
+ ┃ ┃ ┣ 📜SRR17250615.kraken2_wtasmbld.summary.txt  
  ┃ ┃ ┣ 📜SRR17250615.kraken2_wtasmbld.top_kraken_hit.txt  
  ┃ ┃ ┗ 📜SRR17250615.wtasmbld_summary.txt  
  ┃ ┣ 📂kraken2_trimd‡  
