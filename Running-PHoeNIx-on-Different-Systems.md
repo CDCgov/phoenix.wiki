@@ -181,9 +181,9 @@ Note: If you run the "main" branch this will run the latest version of the pipel
  21. All files in from the phoenix run on a sample are available for download in a zipped file that is found in the `full_results` column. Or you can download a particular file by selecting the column from the "settings" button and then clicking the hyperlink found in that column.  
  22. You will probably also want to have a look at the [`synopsis`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files) file that is found in the `synopsis` column, which well explain the [WARNINGS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#warnings) and [ALERTS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#alerts) for a particular sample. 
 
-# Running PHoeNIx >=v2.0.1 on Terra
+# Running PHoeNIx >=v2.0.2 on Terra
 
-### **NOTE: v2.0.0 has a bug that will cause Terra to crash so its not available on Terra.** 
+### **NOTE: v2.0.0 and v2.0.1 had a bug that will cause Terra to crash so its not available on Terra.** 
 
 For those using [Terra.bio](https://terra.bio/) to run bioinformatic workflows like we have provided PHoeNIx as a workflow that can be imported into your workspace. 
 
@@ -219,9 +219,9 @@ Once files are uploaded proceed to importing the workflow into your workspace.
 
 ![Steps 4](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra7.PNG)  
 
-5. If you already have the PHoeNIx workflow imported the v2.0.1 will be in the drop down menu. If you need to import the workflow see steps 5-10 in the section [Running PHoeNIx on Terra <1.1.1](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-on-terra) above.
+5. If you already have the PHoeNIx workflow imported the v2.0.2 will be in the drop down menu. If you need to import the workflow see steps 5-10 in the section [Running PHoeNIx on Terra <1.1.1](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-on-terra) above.
 
-6. Select a version >=2.0.1 from the drop down Version menu. Click the "Outputs" table and then click the "Use defaults" hyperlink to auto fill the output names. **If you forget to do this you won't have output saved!**    
+6. Select a version >=2.0.2 from the drop down Version menu. Click the "Outputs" table and then click the "Use defaults" hyperlink to auto fill the output names. **If you forget to do this you won't have output saved!**    
 
 ![Step 11](https://github.com/CDCgov/phoenix/blob/v1.0.0/images/PHX_Terra5.PNG)  
 
@@ -294,6 +294,11 @@ Note here the orange box is an optional parameter for -entry SCAFFOLDS or CDC_SC
  21. A great place to start is to download the `GRiPHin_Report.xlsx` file, which has similar information to the `Phoenix_Output_Report.tsv`, but is a easier to read and provides a summary of warnings and alerts related for the isolate. For more details see the [wiki](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files)
  22. All files in from the phoenix run on a sample are available for download in a zipped file that is found in the `full_results` column. Or you can download a particular file by selecting the column from the "settings" button and then clicking the hyperlink found in that column.  
  23. You will probably also want to have a look at the [`synopsis`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files) file that is found in the `synopsis` column, which well explain the [WARNINGS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#warnings) and [ALERTS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#alerts) for a particular sample. 
+
+## Summarizing PHoeNIx >=v2.1.0 output.
+
+Due to how PHoeNIx is run on Terra, the output files [Phoenix_Summary.tsv](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files), [GRiPhin_Summary.tsv](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) and [GRiPHin_Summary.xlsx](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) files only contain one samples information. Ideally, a summary would show all the samples together to easy review. Terra users can run another workflow,[combine_phoenix_output]https://dockstore.org/workflows/github.com/CDCgov/phoenix/combine_phoenix_output:main?tab=info), to combine all the output for a sample set into one file.  
+
 
 
 
