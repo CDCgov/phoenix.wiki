@@ -19,6 +19,8 @@ PHoeNIx generates several files that are compatible with downstream analytic too
 
 This pipeline was developed in the [Division of Healthcare Quality Promotion (DHQP)](https://www.cdc.gov/ncezid/dhqp/index.html) at the CDC for use with pathogens commonly encountered in healthcare settings (e.g., _Acinetobacter baumannii, Klebsiella pneumoniae, Pseudomonas aeruginosa, Staphylococcus aureus_). Although, the pipeline can _theoretically_ be run on any bacterial species more caution is required for non-HAI organisms as we have less/no experience on how PHoeNIx might handle them. A list of organisms DHQP has sequenced and run through PHoeNIx is found [here](https://github.com/CDCgov/phoenix/blob/main/assets/databases/taxes_20230516.csv). If you require assistance, please contact the DHQP Clinical and Environmental Microbiology Branch (CEMB) at HAISeq@cdc.gov. You can also contact us in the [Slack #phoenix-dev channel](https://staph-b-dev.slack.com/channels/phoenix-h-dev).
 
+We highly encourage collaboration and welcome feedback on CDC’s PHoeNix pipeline. However, if you choose to fork the PHoeNix pipeline, you are assuming responsibility for that new fork. The DHQP Clinical and Environmental Microbiology Branch does not guarantee the performance or results of any pipelines or scripts that have been forked or copied from this repo.  
+
 Credits: 
 * Maria Diaz [@MzDiaz824](https://github.com/MzDiaz824)
 * Nick Vlachos [@nvlachos](https://github.com/nvlachos)
