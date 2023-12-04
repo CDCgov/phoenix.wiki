@@ -29,7 +29,7 @@
       * [Configuration for Running PHoeNIx on a HPC](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems#configuration-for-running-phoenix-on-a-high-performance-computing-hpc-cluster)
       * [Running PHoeNIx with the STaPH-B Toolkit](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems#running-phoenix-with-the-staph-b-toolkit)
       * [Running PHoeNIx <=v1.1.1 on Terra](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-v111-on-terra)
-      * [Running PHoeNIx >=v2.0.0 on Terra](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-v201-on-terra)
+      * [Running PHoeNIx >=v2.0.0 on Terra](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-v202-on-terra)
   * [Versioning Control and Reproducibility](https://github.com/CDCgov/phoenix/wiki/Versioning-and-Reproducibility)
   * [Troubleshooting](https://github.com/CDCgov/phoenix/wiki/Troubleshooting)
   * [Guidance](https://github.com/CDCgov/phoenix/wiki/Guidance)
