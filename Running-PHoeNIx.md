@@ -741,8 +741,8 @@ This `*_summaryline.tsv` file will be combined together for the full `Phoenix_Ou
 <details markdown="1">
 <summary>Output files</summary>
 
-* `Phoenix_Output_Report.tsv`: A file that is a combination of all `*_summaryline.tsv` files that is a good overview of the entire run.
-* `*_GRiPHin_Report.xlsx`: An excel file that summaries the output of PHoeNIx for all samples.  
+* `Phoenix_Summary.tsv`: A file that is a combination of all `*_summaryline.tsv` files that is a good overview of the entire run.
+* `*_GRiPHin_Summary.xlsx`: An excel file that summaries the output of PHoeNIx for all samples.  
   * **ID** - The name of the sample ID, which is determined from the samplesheet.
   * QC Metrics
     * **Minimum_QC_Check** - Either PASS or FAIL of the [Auto PASS/FAIL](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#auto-passfail)
@@ -788,6 +788,7 @@ This `*_summaryline.tsv` file will be combined together for the full `Phoenix_Ou
   * **Plasmid_Incompatibility_Replicons**
     * **Plasmid_Replicon_Database** - The database used for identifying plasmid incompatibility replicons.
     * The next series of columns are the details of each plasmid incompatibility replicons identified. These will have the same structured output to the AR and hypervirulence genes (i.e. [%Nuc_Identity/%Coverage: Contig Number the gene is found on]).
+* `*_GRiPHin_Summary.tsv`: An tsv file that summaries the output of PHoeNIx for all samples. Just a tsv version of `*_GRiPHin_Summary.xlsx`, but with less flare (aka highlighting) for easier parsing.  
 
 </details>
 
