@@ -670,16 +670,16 @@ WARNINGS: out of line with what is expected and MAY cause problems downstream.
 ALERT: something to note, does not mean it is a poor-quality assembly.
 ```
 
-* `*.tax`: This file contains the best taxa id. This is an example output:
+* `*.tax`: This file contains the best taxa id. The number after the ":" is the NCBI assigned taxID for easy lookup. This is an example output:
 ```
-(ANI_REFSEQ)-99.85%ID-94.76%COV-SRR12352153.fastANI.txt
-D:	Bacteria
-P:	Proteobacteria
-C:	Gammaproteobacteria
-O:	Enterobacterales
-F:	Enterobacteriaceae
-G:	Klebsiella
-s:	pneumoniae
+ANI_REFSEQ	99.86	2002178_REFSEQ_20230504.fastANI.txt
+K:2	Bacteria
+P:1224	Pseudomonadota
+C:1236	Gammaproteobacteria
+O:91347	Enterobacterales
+F:543	Enterobacteriaceae
+G:561	Escherichia
+s:562	coli
 ```
 
 * `*_Assembly_ratio_[date].txt`: This file contains information on the assembly ratio and standard dev for the sample. This is an example output:
