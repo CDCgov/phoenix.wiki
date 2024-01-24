@@ -297,7 +297,14 @@ Note here the orange box is an optional parameter for -entry SCAFFOLDS or CDC_SC
 
 ## Summarizing PHoeNIx >=v2.1.0 output.
 
-Due to how PHoeNIx is run on Terra, the output files [Phoenix_Summary.tsv](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files), [GRiPhin_Summary.tsv](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) and [GRiPHin_Summary.xlsx](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) files only contain one samples information. Ideally, a summary would show all the samples together to easy review. Terra users can run another workflow,[combine_phoenix_output]https://dockstore.org/workflows/github.com/CDCgov/phoenix/combine_phoenix_output:main?tab=info), to combine all the output for a sample set into one file.  
+Due to how PHoeNIx is run on Terra, the output files [Phoenix_Summary.tsv](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files), [GRiPhin_Summary.tsv](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) and [GRiPHin_Summary.xlsx](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) files only contain one samples information. Ideally, we realize a summary would show all the samples together to easy review like the PHoeNIx CLI version. To do this Terra users can run another workflow, [combine_phoenix_output](https://dockstore.org/workflows/github.com/CDCgov/phoenix/combine_phoenix_output:main?tab=info), to combine all the output for a sample set into one file. 
+
+1. Imported the `combine_phoenix_output` workflow like you did with the PHoeNIx workflow. First, click on `Workflows` tab in Terra and then click the "Find a Workflow" box. A pop-up window will appear and click "Dockstore" under the "Find Additional Workflows" to go to the Dockstore web page. Once there search for Phoenix and click the `combine_phoenix_output` workflow. 
+
+
+2. Now you should have been taken to the home page for the workflow. Under the "Launch with" section on the right hand side of the page click on the green Terra icon. Follow the steps to import the workflow to your desired workspace the same as you did with PHX. 
+
+3. To use the workflow, first run Phoenix (any entry point). Once this has completed successfully 
 
 
 
