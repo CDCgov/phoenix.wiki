@@ -304,7 +304,32 @@ Due to how PHoeNIx is run on Terra, the output files [Phoenix_Summary.tsv](https
 
 2. Now you should have been taken to the home page for the workflow. Under the "Launch with" section on the right hand side of the page click on the green Terra icon. Follow the steps to import the workflow to your desired workspace the same as you did with PHX. 
 
-3. To use the workflow, first run Phoenix (any entry point). Once this has completed successfully 
+3. To use the workflow, first run Phoenix (any entry point). Once this has completed successfully, you will find the workflow in your workflows section by clicking on `Workflows` tab in Terra. Select the version of the pipeline to run in the drop down menu (only >=v2.1.0 available). Next, select the *sample_set* you want to run. Notice we are running a *set* and not an individual sample! 
+
+**Note: this workflow is part of the PHoeNIx GitHub so the version of the `combine_phoenix_output` pipeline needs to match the version of PHoeNIx run on the samples.**
+
+4. A new pop-up menu will open for you to select a sample set you want to have output combined into the same summary file(s). For this workflow all the inputs are optional, which allows you to create only the files you want. There are 3 summary files you can pick to create:
+
+* `GRiPHin_Summary.xlsx`: An excel file that summaries the output of PHoeNIx for all samples. Includes QC, Taxa, MLST, AR genes, HV genes and plasmid indicators. Notably, the AR genes in this file are organized 1 gene (with resistance classification) per column. The rows contain %ID/%Coverage/#Contig for each gene. The column headers for Big-5 genes are highlighted for easy identification.
+* `GRiPHin_Summary.tsv`: A tab delimited file that contains the exact same information as the excel version. However, the merged cells are removed and the file is optimized for easy parsing via command line. 
+* `Phoenix_Summary.tsv`: A tab delimited file that that summaries the output of PHoeNIx for all samples. Includes the same information as the GRiPHin style files with some notable differences. First, in this file the warnings are just counted whereas in GRiPhin both alerts and warnings are provided as a short explanation so you know the exact issue. Secondly, the are genes are provided as a comma separated list in a common separated by resistance type.
+
+For a more detailed explanation of each file see the [run specific output section](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) of the wiki.
+
+For each file type you want to create provide the input in the attributes column like so:
+
+Note here we are using the `this.samples.` style of notation. The plural here denotes we are running this on a sample set rather than just one sample. The use of `samples` in this notation is because we had our entity type set as sample in the input the imported samplesheet. In other words, the header had "entity:sample" as the first column in the header. If we used "entity:sample_sra" in our input file our notation for this workflow would be `this.sample_sra.` 
+
+You have the option of changing the prefix on the file name if you want to be able to distinguish between multiple files using one of the first 3 rows that are the `*_prefix` variables. This is a string so you need to put quotes around the string or a yellow ! will appear next to the row.
+
+5. Once your input is set go into the outputs tab, select "Use defaults"  as you did with the phoenix workflow.  
+
+6. Click the blue "Save" button on the right hand side of the web page and then "run analysis" when the pop up window opens. 
+
+7. Your output will now show up in the "Data" tab like this:
+
+Click on any of the hyperlinks to download the file. 
+
 
 
 
