@@ -28,6 +28,7 @@
       * [Adjusting Memory/CPU Usage](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems#how-do-i-adjust-cpusmemory-usage)
       * [Configuration for Running PHoeNIx on a HPC](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems#configuration-for-running-phoenix-on-a-high-performance-computing-hpc-cluster)
       * [Running PHoeNIx with the STaPH-B Toolkit](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems#running-phoenix-with-the-staph-b-toolkit)
+      * [Running PHoeNIx >=2.1.0 on ICA](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-v210-on-ica)
       * [Running PHoeNIx <=v1.1.1 on Terra](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-v111-on-terra)
       * [Running PHoeNIx >=v2.0.0 on Terra](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-v202-on-terra)
       * [Summarizing PHoeNIx Output >=v2.1.0 on Terra](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#summarizing-phoenix-v210-output)
