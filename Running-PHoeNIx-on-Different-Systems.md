@@ -100,6 +100,13 @@ Work dir:
 
 You will need to go into the singularity.config file and add `singularity.autoMounts = true` in a new line at the end of the file, save and rerun the pipeline. 
 
+# Running PHoeNIx >=2.1.0 on ICA
+
+1. Email HAISeq@cdc.gov with the subject "PHoeNIx ICA Request" and provide the email address that you would like the phoenix [pipeline bundle](https://ica.illumina.com/ica/bundles) shared with. 
+
+"PHOENIX" is the default entry run, but you can run any of the phoenix entry points you want by typing this into the entry field. Make sure to use ALL CAPS.
+
+
 # Running PHoeNIx <=v1.1.1 on Terra
 
 For states that are using [Terra.bio](https://terra.bio/) to run bioinformatic workflows like SARS-CoV-2 genomic characterization we have provided PHoeNIx as a workflow that can be imported into your workspace. 
