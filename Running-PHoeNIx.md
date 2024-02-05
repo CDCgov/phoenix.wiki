@@ -106,7 +106,7 @@ This entry point will do the following for each SRR number in the input file.
 1. Download the raw fastq from the sequence read archive (SRA)
 2. Separate the fastq file into forward and reverse reads
 3. Use esearch to get the metadata for the isolate
-4. From the metadata, the forward and reverse reads will be renamed with the sample name rather than the SRR number (unless you pass `--use_sra`). 
+4. From the metadata, the forward and reverse reads will be renamed with the sample name rather than the SRR number (unless you pass `--use_sra`). **NOTE: this argument is NOT available when running PHoeNIx on Terra.bio.**
 5. Run samples through PHoeNIx
 
 By default the pipeline will name the samples according to their sample name on NCBI, however, if there are duplicate sample names in your run PHoeNIx will use the SRA number instead. If you prefer to keep samples named after their SRA number then pass the `--use_sra` argument. The file `sra_samplesheet.csv` will contain the sample name and it's matching SRA number should you need to cross reference them. 
