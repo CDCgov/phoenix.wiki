@@ -258,6 +258,7 @@ Note here the orange box is an optional parameter for -entry SCAFFOLDS or CDC_SC
     * `entry`  - `"SRA"` or `"CDC_SRA"` (case matters so use all caps and don't forget the quotes.) 
     * `kraken2db`  - `workspace.kraken2_db`  (here kraken2_db should be the key you used when you added the kraken database to your workspace)  
     * `samplename` - `this.sample_srr_id` (here "sample_srr_id" should match the name of the 1st column in your metadata.tsv file)  
+    **NOTE:** When running PHoeNIx on Terra the `--use_sra` argument is not available. The sample names will be the SRR number and not the sample name from NCBI.**
 
 ![Steps 13C](https://github.com/CDCgov/phoenix/blob/v2.0.1/images/PHX_Terra_v2_sra.PNG) 
 
