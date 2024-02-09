@@ -288,8 +288,8 @@ The output of PHoeNIx is structured like the following:
  ┃ ┣ 📜samplesheet.valid.csv  
  ┃ ┗ 📜software_versions.yml  
  ┣ 📜results_GRiPHin_Summary.xlsx  
- ┗ 📜Phoenix_Summary.tsv  
- ┗ 📜BiosampleAttributes_Microbe.1.0.xlsx  
+ ┣ 📜Phoenix_Summary.tsv  
+ ┣ 📜BiosampleAttributes_Microbe.1.0.xlsx  
  ┗ 📜SRA_Microbe.1.0.xlsx 
 
 This is the file tree for running one sample. 
