@@ -307,12 +307,13 @@ Note here the orange box is an optional parameter for -entry SCAFFOLDS or CDC_SC
 
 Due to how PHoeNIx is run on Terra, the output files [Phoenix_Summary.tsv](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files), [GRiPhin_Summary.tsv](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) and [GRiPHin_Summary.xlsx](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) files only contain one samples information. Ideally, we realize a summary would show all the samples together to easy review like the PHoeNIx CLI version. To do this Terra users can run another workflow, [combine_phoenix_output](https://dockstore.org/workflows/github.com/CDCgov/phoenix/combine_phoenix_output:main?tab=info), to combine all the output for a sample set into one file. 
 
-1. Imported the `combine_phoenix_output` workflow like you did with the PHoeNIx workflow. First, click on `Workflows` tab in Terra and then click the "Find a Workflow" box. A pop-up window will appear and click "Dockstore" under the "Find Additional Workflows" to go to the Dockstore web page. Once there search for Phoenix and click the `combine_phoenix_output` workflow. 
+1. Import the `combine_phoenix_output` workflow just like you did with the PHoeNIx workflow. First, click on `Workflows` tab in Terra and then click the "Find a Workflow" box. A pop-up window will appear, click "Dockstore" under the "Find Additional Workflows" to go to the Dockstore web page. Once there search for Phoenix and click the `combine_phoenix_output` workflow. 
 
+![image](https://github.com/CDCgov/phoenix/assets/21023514/4ebd8c51-52cb-4502-b808-c40b010dddfa)
 
-2. Now you should have been taken to the home page for the workflow. Under the "Launch with" section on the right hand side of the page click on the green Terra icon. Follow the steps to import the workflow to your desired workspace the same as you did with PHX. 
+2. The previous step should have taken you to the home page for the workflow. Under the "Launch with" section on the right hand side of the page click on the green Terra icon. Follow the steps to import the workflow to your desired workspace the same as you did with PHX. 
 
-3. To use the workflow, first run Phoenix (any entry point). Once this has completed successfully, you will find the workflow in your workflows section by clicking on `Workflows` tab in Terra. Select the version of the pipeline to run in the drop down menu (only >=v2.1.0 available). Next, select the *sample_set* you want to run. Notice we are running a *set* and not an individual sample! 
+3. To use the workflow, first run Phoenix (any entry point). Once PHoeNIx has completed successfully, you will find the imported `combine_phoenix_output` workflow by clicking on `Workflows` tab in Terra. Select the version of the pipeline to run in the drop down menu (only >=v2.1.0 available). Next, select the *sample_set* you want to run. Notice we are running a *set* and not an individual sample! 
 
 **Note: this workflow is part of the PHoeNIx GitHub so the version of the `combine_phoenix_output` pipeline needs to match the version of PHoeNIx run on the samples.**
 
@@ -321,6 +322,8 @@ Due to how PHoeNIx is run on Terra, the output files [Phoenix_Summary.tsv](https
 * `GRiPHin_Summary.xlsx`: An excel file that summaries the output of PHoeNIx for all samples. Includes QC, Taxa, MLST, AR genes, HV genes and plasmid indicators. Notably, the AR genes in this file are organized 1 gene (with resistance classification) per column. The rows contain %ID/%Coverage/#Contig for each gene. The column headers for Big-5 genes are highlighted for easy identification.
 * `GRiPHin_Summary.tsv`: A tab delimited file that contains the exact same information as the excel version. However, the merged cells are removed and the file is optimized for easy parsing via command line. 
 * `Phoenix_Summary.tsv`: A tab delimited file that that summaries the output of PHoeNIx for all samples. Includes the same information as the GRiPHin style files with some notable differences. First, in this file the warnings are just counted whereas in GRiPhin both alerts and warnings are provided as a short explanation so you know the exact issue. Secondly, the are genes are provided as a comma separated list in a common separated by resistance type.
+* `Phoenix_Summary.tsv`: A tab delimited file that that summaries the output of PHoeNIx for all samples. Includes the same information as the GRiPHin style files with some notable differences. First, in this file the warnings are just counted whereas in GRiPhin both alerts and warnings are provided as a short explanation so you know the exact issue. Secondly, the are genes are provided as a comma separated list in a common separated by resistance type.
+* `BiosampleAttributes_Microbe.1.0.xlsx` and `Sra_Microbe.1.0.xlsx` are partially filled out excel sheets for uploading to NCBI. **As a reminder, please do not submit raw sequencing data to the CDC HAI-Seq BioProject (531911) that is auto populated in this sheet unless you are a state public health laboratory, a CDC partner or have been directed to do so by DHQP. The BioProject accession IDs in this file are specifically designated for domestic HAI bacterial pathogen sequencing data, including from the Antimicrobial Resistance Laboratory Network (AR Lab Network), state public health labs, surveillance programs, and outbreaks. For inquiries about the appropriate BioProject location for your data, please contact HAISeq@cdc.gov.**
 
 For a more detailed explanation of each file see the [run specific output section](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) of the wiki.
 
@@ -328,7 +331,9 @@ For each file type you want to create provide the input in the attributes column
 
 Note here we are using the `this.samples.` style of notation. The plural here denotes we are running this on a sample set rather than just one sample. The use of `samples` in this notation is because we had our entity type set as sample in the input the imported samplesheet. In other words, the header had "entity:sample" as the first column in the header. If we used "entity:sample_sra" in our input file our notation for this workflow would be `this.sample_sra.` 
 
-You have the option of changing the prefix on the file name if you want to be able to distinguish between multiple files using one of the first 3 rows that are the `*_prefix` variables. This is a string so you need to put quotes around the string or a yellow ! will appear next to the row.
+![image](https://github.com/CDCgov/phoenix/assets/21023514/7026148a-d3dc-46aa-8cfc-8af00b7f08e6)
+
+You have the option of changing the prefix on the file name if you want to be able to distinguish between multiple files using one of the first 3 rows that are the `*_prefix` variables. This is a string so you need to put quotes around the string or a `yellow !` will appear next to the row.
 
 5. Once your input is set go into the outputs tab, select "Use defaults"  as you did with the phoenix workflow.  
 
