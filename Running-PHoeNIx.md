@@ -289,6 +289,8 @@ The output of PHoeNIx is structured like the following:
  ┃ ┗ 📜software_versions.yml  
  ┣ 📜results_GRiPHin_Summary.xlsx  
  ┗ 📜Phoenix_Summary.tsv  
+ ┗ 📜BiosampleAttributes_Microbe.1.0.xlsx  
+ ┗ 📜SRA_Microbe.1.0.xlsx 
 
 This is the file tree for running one sample. 
 - *Designates files that will only be generated when you use the `-entry CDC_PHOENIX` for the pipeline. 
@@ -789,6 +791,8 @@ This `*_summaryline.tsv` file will be combined together for the full `Phoenix_Ou
     * **Plasmid_Replicon_Database** - The database used for identifying plasmid incompatibility replicons.
     * The next series of columns are the details of each plasmid incompatibility replicons identified. These will have the same structured output to the AR and hypervirulence genes (i.e. [%Nuc_Identity/%Coverage: Contig Number the gene is found on]).
 * `*_GRiPHin_Summary.tsv`: An tsv file that summaries the output of PHoeNIx for all samples. Just a tsv version of `*_GRiPHin_Summary.xlsx`, but with less flare (aka highlighting) for easier parsing.  
+* `Biosample_Attribute_Microbe.1.0.xlsx`: To facilitate data sharing, PHoeNIx generates the required template for Biosample creation when run with ```--create_ncbi_sheet```. Metadata fields in this template are optimized for CDC partners planning to upload raw Illumina sequencing reads to the CDC's [HAISeq Umbrella BioProject](https://www.ncbi.nlm.nih.gov/bioproject/531911) on NCBI, including designating the appropriate sub-BioProject within HAISeq. Phoenix also fills out as much metadata as possible from the pipeline results. A small number of required variables (Host, Isolate Source, Collection Date) need to be filled out by the submitter before completing NCBI SRA submissions. Additional information on uploading data to the HAISeq Umbrella BioProject can be found in the [General Guidance for WGS of HAI AR Pathogens v2](https://cdcpartners.sharepoint.com/:b:/r/sites/NCEZID/DHQP/ARLN/Lab%20Testing%20Guidance/HAI_AR/Guidance%20documents/WGS%20of%20HAI%20AR%20Pathogens/General-Guidance-for-WGS-of-HAI-AR-Pathogens_v2.pdf?csf=1&web=1&e=wHFt3I).
+* `SRA_Microbe.1.0.xlsx`: To facilitate data sharing, PhoeNIx generates the required template for describing experimental data (associated with the sequencing process that generated the raw fastq files) when run with ```--create_ncbi_sheet```. Metadata fields in this template are optimized for CDC partners planning to upload raw Illumina sequencing reads to the CDC's [HAISeq Umbrella BioProject](https://www.ncbi.nlm.nih.gov/bioproject/531911) on NCBI. A small number of required variables (Instrument Model, Design Description) need to be filled out by the submitter before completing NCBI SRA submissions. Additional information on uploading data to the HAISeq Umbrella BioProject can be found in the [General Guidance for WGS of HAI AR Pathogens v2](https://cdcpartners.sharepoint.com/:b:/r/sites/NCEZID/DHQP/ARLN/Lab%20Testing%20Guidance/HAI_AR/Guidance%20documents/WGS%20of%20HAI%20AR%20Pathogens/General-Guidance-for-WGS-of-HAI-AR-Pathogens_v2.pdf?csf=1&web=1&e=wHFt3I).
 
 </details>
 
