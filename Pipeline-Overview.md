@@ -122,6 +122,12 @@ Evaluating the quality of a genome assembly is more of an art than clear cut rul
 * Assembly ratio stdev &lt;2.58  
   * The assembly ratio is the ratio between the total number of bases in the sample assembly compared to the expected genome size.
 * Min assembly length >1,000,000bp
+* &lt;500 scaffolds in assembly
+* Integrity of FASTQ files:
+  * Uncorrupted files
+  * R1 and R2 must have an equal number of reads
+  * There must be reads remaining after trimming steps
+  * There must be scaffolds remaining after filtering < 500 bp
 
 In addition to this information, staff should also consider other QC metrics (see more below), what species is being sequenced (some species complexes might have lower quality assemblies) and what you plan to do with the data. If there are particular metrics you are interested in then please submit a [feature request](https://github.com/CDCgov/phoenix/wiki/Contributing-and-Issues#requesting-changes) for consideration. 
 
@@ -130,7 +136,7 @@ In addition to this information, staff should also consider other QC metrics (se
 Warnings are defined as "out of line with what is expected and MAY cause problems downstream". The following will produce WARNINGS in the [synopsis file](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files):  
 * <1,000,000 total reads for each raw and trimmed reads   
 * % reads with Q30 average for R1 (<90%) and R2 (<70%) -- Checked for both trimmed and raw reads
-* &gt;200 scaffolds   
+* &gt;200 and < 500 scaffolds   
 * Checking that %GC content isn't >2.58 stdev away from the mean %GC content for the species determined
 * Contamination check on kraken trimmed and assembly weighted data  
   * &lt;30% unclassified reads/weighted scaffolds   
