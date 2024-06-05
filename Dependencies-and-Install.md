@@ -1,6 +1,6 @@
 # Quick Start
 
-1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`). 
+1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3,<24.01.0`). 
 
    There are several options for install if you do not already have it on your system:
 
