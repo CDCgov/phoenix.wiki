@@ -13,7 +13,7 @@
     * [Input: -entry PHOENIX or -entry CDC_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input--entry-phoenix-or--entry-cdc_phoenix)  
     * [Input: -entry SCAFFOLDS or -entry CDC_SCAFFOLDS](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input--entry-scaffolds-or--entry-cdc_scaffolds-in-versions-200)  
     * [Input: -entry SRA or -entry CDC_SRA](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input--entry-sra-or--entry-cdc_sra-in-versions-200) 
-    * [Input: -entry UPDATE_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx/_edit#input--entry-update_phoenix-in-versions-220)  
+    * [Input: -entry UPDATE_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input--entry-update_phoenix-in-versions-220)  
     * [Outputs](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#outputs)  
       * [File Structure](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#output-file-structure)  
       * [Output File Overview](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#output-file-overview)  
