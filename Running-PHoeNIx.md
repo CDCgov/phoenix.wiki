@@ -125,6 +125,57 @@ The SRA entry points are different in that you need to use `--input_sra` rather 
 ```console
 nextflow run cdcgov/phoenix -r v2.0.0 <docker/singularity/custom> -entry SRA --input_sra <path_to_samplesheet> --use_sra --kraken2db $PATH_TO_DB
 ```
+## Input: `-entry UPDATE_PHOENIX` in versions >=2.2.0  
+***🚨🚧🚧🚨This entry point is under development and will be released in the v2.2.0 release. Stay Tuned***  
+
+There are two ways to run this entry point. 
+
+1. Pass a directory and all samples in this directory will be updated. This directory needs to have a phx output folder structure and expects that all files from phx output are present. Samples that failed QC in the initial run will be excluded from the update. 
+
+```console
+nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> -entry UPDATE_PHOENIX --indir <path_to_phx_output_folder> --kraken2db $PATH_TO_DB
+```
+
+2. Pass a csv "sample sheet" that has 2 columns. The first should be the sample name, the second should be the full path to the project level phx output folder. The directory should be a the full path only to the phx output folder, **you DO NOT need to include the sample id's folder in this path**.
+
+```console
+sample,directory
+SAMPLE_1,/FULL_PATH/PROJECT_DIR
+SAMPLE_2,/FULL_PATH/PROJECT_DIR
+SAMPLE_3,/FULL_PATH/PROJECT_DIR
+```
+
+| Column         | Description                                                                                                                                                                            |
+|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `sample`       | Custom sample name. Spaces in sample names are automatically converted to underscores (`_`). |
+| `directory`     | Full path to a **project level directory** (do NOT include the sample folder in the path!) that has a phoenix style output structure. The entry expects that all phx output files are present. |
+
+```console
+nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> -entry UPDATE_PHOENIX --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
+```
+
+The following files will be created with this pipeline:  
+
+📦phx_output  
+ ┣ 📂<sample_id>  
+ ┃ ┣ 📂gamma_ar  
+ ┃ ┃ ┣ 📜<sample_id>_ResGANNCBI_<date>_srst2.gamma*  
+ ┃ ┃ ┗ 📜<sample_id>_ResGANNCBI_<date>_srst2.psl*    
+ ┃ ┣ 📂mlst  
+ ┃ ┃ ┣ 📜<sample_id>_combined.tsv  
+ ┃ ┃ ┗ 📜<sample_id>.tsv  
+ ┃ ┣ 📂AMRFinder  
+ ┃ ┃ ┣ 📜<sample_id>_AMRFinder_Organism.csv    
+ ┃ ┃ ┣ 📜<sample_id>_all_mutations.tsv  
+ ┃ ┃ ┗ 📜<sample_id>_all_genes.tsv  
+ ┃ ┣ 📜<sample_id>_updater_log.tsv  
+ ┃ ┗ 📜<sample_id>_summaryline.tsv  
+ ┣ 📂pipeline_info  
+ ┣ 📜Phoenix_Summary.tsv*   
+ ┣ 📜<project_folder>_GRiPHin_Summary.xlsx  
+ ┗ 📜<project_folder>_GRiPHin_Summary.tsv  
+ 
+Files that are produced by gamma will be new, while all other files will created new, overwriting the old files. Information on the date of the update, changes in databases and program versions will be in the `<sample_id>_updater_log.tsv` file. The first time the pipeline runs this file will be created and any time you run the entry point on this same sample or project folder the file will be updated for a running log of any changes that have been made. 
 
 # Outputs
 
