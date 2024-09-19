@@ -100,7 +100,7 @@ Work dir:
 
 You will need to go into the singularity.config file and add `singularity.autoMounts = true` in a new line at the end of the file, save and rerun the pipeline. 
 
-# Running PHoeNIx >=2.1.0 on ICA
+# Running PHoeNIx >=v2.1.0 on ICA
 
 1. Email HAISeq@cdc.gov with the subject "PHoeNIx ICA Request" and provide the email address that you would like the phoenix [pipeline bundle](https://ica.illumina.com/ica/bundles) shared with. 
 
