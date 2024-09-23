@@ -136,23 +136,28 @@ There are two ways to run this entry point.
 nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> -entry UPDATE_PHOENIX --indir <path_to_phx_output_folder> --kraken2db $PATH_TO_DB
 ```
 
-2. Pass a csv "sample sheet" that has 2 columns. The first should be the sample name, the second should be the full path to the project level phx output folder. The directory should be a the full path only to the phx output folder, **you DO NOT need to include the sample id's folder in this path**.
+2. Pass a csv "sample sheet" that has 2 columns. The first should be the sample name, the second should be the full path to the sample level phx output folder. The directory should be a the full path only to the sample output folder like the other phx entry points.
 
 ```console
 sample,directory
-SAMPLE_1,/FULL_PATH/PROJECT_DIR
-SAMPLE_2,/FULL_PATH/PROJECT_DIR
-SAMPLE_3,/FULL_PATH/PROJECT_DIR
+SAMPLE_1,/FULL_PATH/PROJECT_DIR/SAMPLE_1
+SAMPLE_2,/FULL_PATH/PROJECT_DIR/SAMPLE_2
+SAMPLE_3,/FULL_PATH/PROJECT_DIR/SAMPLE_3
 ```
 
 | Column         | Description                                                                                                                                                                            |
 |----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `sample`       | Custom sample name. Spaces in sample names are automatically converted to underscores (`_`). |
-| `directory`     | Full path to a **project level directory** (do NOT include the sample folder in the path!) that has a phoenix style output structure. The entry expects that all phx output files are present. |
+| `directory`     | Full path to a **project level directory** that has a phoenix style output structure. The entry expects that all phx output files are present. |
 
 ```console
 nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> -entry UPDATE_PHOENIX --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
 ```
+### Output options:
+
+* By default, when `--indir` is passed as the input this will be viewed as the project level directory and output will be directed there. However, this can be overridden by also passing `--outdir`, in which case it will be used as the project level output folder. 
+* If you pass `--input` AND all samples in the samplesheet have the SAME project level directory this is equivalent to running `--indir` on that folder without passing `--outdir`. 
+* If you pass `--input` AND samples in the samplesheet have DIFFERENT project level directories the sample output files will be written to their respective project and sample directories. 
 
 The following files will be created with this pipeline:  
 
@@ -177,11 +182,76 @@ The following files will be created with this pipeline:
  
 Files that are produced by gamma will be new, while all other files will created new, overwriting the old files. Information on the date of the update, changes in databases and program versions will be in the `<sample_id>_updater_log.tsv` file. The first time the pipeline runs this file will be created and any time you run the entry point on this same sample or project folder the file will be updated for a running log of any changes that have been made. 
 
+
+## Input: `-entry CENTAR` in versions >=2.2.0  
+***🚨🚧🚧🚨This entry point is under development and will be released in the v2.2.0 release. Stay Tuned***  
+
+For species specific pipelines, like `-entry CENTAR`, the expectation is that additional species specific analysis is required after PHX was already run on these samples (either you forgot to add species specific flag i.e. `--centar` or the samples were run with phx <=v2.1.1). 
+
+There are two ways to run this entry point. 
+
+1. Pass a directory and all samples in this directory will run through CENTAR. Isolates that are not _C. diff_ will be removed from analysis. This directory needs to have a phx output folder structure and expects that all files from phx output are present. Samples that failed QC in the initial run will be excluded from the update. 
+
+```console
+nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> -entry CENTAR --indir <path_to_phx_output_folder> --kraken2db $PATH_TO_DB
+```
+
+2. Pass a csv "sample sheet" that has 2 columns. The first should be the sample name, the second should be the full path to the sample level phx output folder. The directory should be a the full path only to the sample output folder like the other phx entry points.
+
+```console
+sample,directory
+SAMPLE_1,/FULL_PATH/PROJECT_DIR/SAMPLE_1
+SAMPLE_2,/FULL_PATH/PROJECT_DIR/SAMPLE_2
+SAMPLE_3,/FULL_PATH/PROJECT_DIR/SAMPLE_3
+```
+
+| Column         | Description                                                                                                                                                                            |
+|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `sample`       | Custom sample name. Spaces in sample names are automatically converted to underscores (`_`). |
+| `directory`     | Full path to a **project level directory** that has a phoenix style output structure. The entry expects that all phx output files are present. |
+
+```console
+nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> -entry UPDATE_PHOENIX --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
+```
+### Output options:
+
+* By default, when `--indir` is passed as the input this will be viewed as the project level directory and output will be directed there. However, this can be overridden by also passing `--outdir`, in which case it will be used as the project level output folder. Output will be found at project_folder --> sample_id --> CENTAR  
+* If you pass `--input` AND all samples in the samplesheet have the SAME project level directory this is equivalent to running `--indir` on that folder without passing `--outdir`. 
+* If you pass `--input` AND samples in the samplesheet have DIFFERENT project level directories the sample output files will be written to their respective project and sample directories. Likewise, the summary files will be split by project_folder and will be written to their respective project folders. If you want to have all samples in the samplesheet to be in the same summary file then you will need to provide an `--outdir`. 
+
+The following files will be created with this pipeline:  
+
+📦<project_folder>  
+ ┣ 📂<sample_id>    
+ ┃ ┣ 📂CENTAR  
+ ┃ ┃ ┗ 📜<sample_id>_centar_output.tsv  
+ ┃ ┃ ┣ 📂clade  
+ ┃ ┃ ┃ ┗ 📜<sample_id>_cdifficile_clade.tsv  
+ ┃ ┃ ┣ 📂plasmids  
+ ┃ ┃ ┃ ┗ 📜<sample_id>_plasmids.tsv    
+ ┃ ┃ ┣ 📂gamma_ar  
+ ┃ ┃ ┃ ┣ 📜<sample_id>_centar_ar_db_wt_NT_20240910.gamma   
+ ┃ ┃ ┃ ┣ 📜<sample_id>_centar_ar_db_wt_NT_20240910.psl  
+ ┃ ┃ ┃ ┣ 📜<sample_id>_centar_ar_db_wt_AA_20240910.gamma  
+ ┃ ┃ ┃ ┗ 📜<sample_id>_centar_ar_db_wt_AA_20240910.psl    
+ ┃ ┃ ┣ 📂gamma_tox  
+ ┃ ┃ ┃ ┣ 📜<sample_id>_Cdiff_toxins_srst2_20240909.gamma  
+ ┃ ┃ ┃ ┗ 📜<sample_id>_Cdiff_toxins_srst2_20240909.psl  
+ ┃ ┃ ┣ 📂ML_ribotype   
+ ┃ ┃ ┃ ┗ 📜<sample_id>_ribotype.tsv  
+ ┣ 📂centar_pipeline_info  
+ ┣ 📜Phoenix_Summary.tsv*   
+ ┣ 📜<project_folder>_GRiPHin_Summary.xlsx  
+ ┗ 📜<project_folder>_GRiPHin_Summary.tsv  
+ 
+Files that are produced by gamma will be new, while all other files will created new, overwriting the old files. Information on the date of the update, changes in databases and program versions will be in the `<sample_id>_updater_log.tsv` file. The first time the pipeline runs this file will be created and any time you run the entry point on this same sample or project folder the file will be updated for a running log of any changes that have been made. 
+
+
 # Outputs
 
 ## Output file structure
 
-The output of PHoeNIx is structured like the following: 
+The project level output (phx_output is the project folder) of PHoeNIx is structured like the following: 
 
 📦phx_output  
  ┣ 📂SRR17250615  
