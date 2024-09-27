@@ -217,7 +217,9 @@ nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> -entry UPDATE_
 
 * By default, when `--indir` is passed as the input this will be viewed as the project level directory and output will be directed there. However, this can be overridden by also passing `--outdir`, in which case it will be used as the project level output folder. Output will be found at project_folder --> sample_id --> CENTAR  
 * If you pass `--input` AND all samples in the samplesheet have the SAME project level directory this is equivalent to running `--indir` on that folder without passing `--outdir`. 
-* If you pass `--input` AND samples in the samplesheet have DIFFERENT project level directories the sample output files will be written to their respective project and sample directories. Likewise, the summary files will be split by project_folder and will be written to their respective project folders. If you want to have all samples in the samplesheet to be in the same summary file then you will need to provide an `--outdir`. 
+* If you pass `--input` AND samples in the samplesheet have DIFFERENT project level directories the sample output files will be written to the respective sample directory listed in the samplesheet. Likewise, the summary files will be split by their phx project folder and will be written there. If you want to have all sample CENTAR files and the samples in the same summary files then you will need to provide an `--outdir`. 
+
+<img src="https://github.com/CDCgov/phoenix/blob/centar-dev/images/input_output.png" alt="Sample image" width="600" height="800">
 
 The following files will be created with this pipeline:  
 
