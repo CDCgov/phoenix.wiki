@@ -1,4 +1,5 @@
-Welcome to the PHoeNIx 🔥🐦🔥 wiki!
+
+<h1 align="center">Welcome to the 🔥🐦🔥 PHoeNIx wiki!</h1>
 
 ⁠PHoeNIx was built and is maintained by the **CDC's [Division of Healthcare Quality Promotion (DHQP)](https://www.cdc.gov/ncezid/dhqp/index.html)** to standardize pathogen surveillance and support public health laboratories in their genomic analysis. Next generation sequencing (NGS) is a powerful tool to aid in characterization, prevention and control of bacteria that cause healthcare-associated infections (HAIs) - this includes surveillance, outbreak investigations, molecular epidemiology, transmission patterns, and virulence mechanisms, including antimicrobial resistance (AR) mechanisms.
 
