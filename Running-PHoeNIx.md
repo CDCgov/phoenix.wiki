@@ -219,7 +219,7 @@ nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> -entry UPDATE_
 * If you pass `--input` AND all samples in the samplesheet have the SAME project level directory this is equivalent to running `--indir` on that folder without passing `--outdir`. 
 * If you pass `--input` AND samples in the samplesheet have DIFFERENT project level directories the sample output files will be written to the respective sample directory listed in the samplesheet. Likewise, the summary files will be split by their phx project folder and will be written there. If you want to have all sample CENTAR files and the samples in the same summary files then you will need to provide an `--outdir`. 
 
-<img src="https://github.com/CDCgov/phoenix/blob/centar-dev/images/input_output.png" alt="Sample image" width="600" height="800">
+<img src="https://github.com/user-attachments/assets/ed9401c7-fca4-4048-bdf2-89cab715921d" alt="Sample image" width="600" height="800">
 
 The following files will be created with this pipeline:  
 
