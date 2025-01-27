@@ -149,3 +149,81 @@ Alerts are defined as "something to note, but doesn't mean it's a poor-quality a
 * No orphaned reads found after trimming
 * <10 reference genomes for species identified so no stdev for assembly ratio or %GC content calculated  
 * &gt;150x coverage or between 30-40x coverage
+
+
+## Database creation
+
+**We DON'T recommend changing the databases** that come with each phx version because, we typically run into new issues for each database update that require fixes to PHoeNIx's code, which can cause issues for reproduciblity and citation. However, we recognize there might be situations where this might be necessary so we are providing the following documentation for this. Be aware that due to our work load we will not be able to assist with errors related to personal changes to PHoeNIx databases. Additionally, some databases are created by editing downloaded information with internal scripts which, at this time, cannot be provided as CDC specific things like paths are hard coded. 
+
+The following databases are updated for each new release if the underlying information is new. In other words, if NCBI updates AMRFinder+ database we will add that information and if not then the file is kept the same.  
+
+#### bbdukdb
+The phiX.fasta was taken from and has **Not changed since original phx release**   
+
+#### zipped_sketch 
+"${baseDir}/assets/databases/REFSEQ_20240124_Bacteria_complete.msh.gz"  
+
+#### amrfinder_db 
+AMRFinder's db **The version of AMRFinder Database used should be the same as the one used in the AR Curated Database.**
+
+1. Download the necessary database with:  
+`wget -r -p -np -e robots=off https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/3.10/2022-08-09.1/`
+
+2. Copy the terminal folder to your current location and remove the empty parent directory tree.  
+
+```
+mkdir amrfinderdb_v3.10_20220819.1/
+
+cp -r ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/3.10/2022-08-09.1/* ./amrfinderdb_v3.10_20220819.1/.
+```
+
+3. Set up database  
+```
+cd ./amrfinderdb_v3.10_20220819.1/
+module load ncbi-blast+/2.15.0
+makeblastdb -in AMRProt -dbtype prot
+makeblastdb -in AMR_CDS -dbtype nucl
+hmmpress -f AMR.LIB
+for f in AMR_DNA-*; do makeblastdb -in $f -dbtype nucl; done
+```
+
+Note: For 3.11_20231115 - I created a conda environment for HMMER v3.2.0 with mamba create --name hmmer -c bioconda  hmmer
+
+4. tar.gz the folder  
+
+`tar -czvf amrfinderdb_v3.10_20220819.1.tar.gz amrfinderdb_v3.10_20220819.1/`  
+
+Note here that the folder is saved with the scheme amrfinderdb_v[version]_[date_of_release].tar.gz
+
+
+#### ncbi_assembly_stats
+"${baseDir}/assets/databases/NCBI_Assembly_stats_20240124.txt"  
+
+#### taxa 
+"${baseDir}/assets/databases/taxes_20230516.csv"  
+
+#### ardb
+"${baseDir}/assets/databases/ResGANNCBI_20240229_srst2.fasta"
+  
+#### gamdbpf  
+"${baseDir}/assets/databases/PF-Replicons_20240124.fasta"  
+
+#### hvgamdb  
+"${baseDir}/assets/databases/HyperVirulence_20220414.fasta"  
+The genes in the database were derived from [Identification of Biomarkers for Differentiation of Hypervirulent Klebsiella pneumoniae from Classical K. pneumoniae](https://journals.asm.org/doi/10.1128/JCM.00776-18?url_ver=Z39.88-2003&rfr_id=ori:rid:crossref.org&rfr_dat=cr_pub%20%200pubmed).
+
+The database currently has 105 sequences from the following 6 genes:
+* rmpA - 19
+* rmpA2 - 9
+* peg-334 - 16
+* iroB - 23
+* iucA - 38
+
+####custom_mlstdb
+"${baseDir}/assets/databases/mlst_db_20240124.tar.gz" 
+ 
+#### nodes
+"${baseDir}/assets/databases/nodes_20240129.dmp.gz"  
+
+#### names
+"${baseDir}/assets/databases/names_20240129.dmp.gz"  
