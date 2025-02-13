@@ -73,12 +73,12 @@ For example:
 
 - If your file names are `<sample_id>.fa.gz` then run
 ```console
-nextflow run cdcgov/phoenix -r v2.0.0 -profile <docker/singularity/custom> -entry PHOENIX --input <path_to_dir> --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v2.0.0 -profile <docker/singularity/custom> -entry SCAFFOLDS --input <path_to_dir> --kraken2db $PATH_TO_DB
 ```
 
 - If you want to look through subdirectories for files with the name `<sample_id>.fa.gz` then run 
 ```console
-nextflow run cdcgov/phoenix -r v2.0.0 -profile <docker/singularity/custom> -entry PHOENIX --indir <path_to_dir> --scaffolds_ext "/*.fa.gz" --kraken2db <path_to_db>
+nextflow run cdcgov/phoenix -r v2.0.0 -profile <docker/singularity/custom> -entry SCAFFOLDS --indir <path_to_dir> --scaffolds_ext "/*.fa.gz" --kraken2db <path_to_db>
 ```
 
 **NOTE: The pipeline does not allow "renamed" or "filtered" to be in the name of your scaffold files as this will cause file naming duplicates & confuse PHoeNIx.** 😢 
