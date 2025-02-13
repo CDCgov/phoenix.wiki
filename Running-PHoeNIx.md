@@ -73,7 +73,7 @@ For example:
 
 - If your file names are `<sample_id>.fa.gz` then run
 ```console
-nextflow run cdcgov/phoenix -r v2.0.0 -profile <docker/singularity/custom> -entry SCAFFOLDS --input <path_to_dir> --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v2.0.0 -profile <docker/singularity/custom> -entry SCAFFOLDS --input samplesheet.csv --kraken2db $PATH_TO_DB
 ```
 
 - If you want to look through subdirectories for files with the name `<sample_id>.fa.gz` then run 
