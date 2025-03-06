@@ -142,13 +142,16 @@ Warnings are defined as "out of line with what is expected and MAY cause problem
   * &lt;30% unclassified reads/weighted scaffolds   
   * &lt;50% of reads/weighted scaffolds assigned to top genus hit
   * Confirm there is only 1 genera with >25% of assigned reads/weighted scaffolds
+* FastANI identity &lt;95% or FastANI coverage &lt;90%
+* BUSCO &lt;97% match
+* SRST2 failed gene detection
 
 ### ALERTS  
 
 Alerts are defined as "something to note, but doesn't mean it's a poor-quality assembly". The following will produce ALERTS in the [synopsis file](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files):  
 * No orphaned reads found after trimming
 * <10 reference genomes for species identified so no stdev for assembly ratio or %GC content calculated  
-* &gt;150x coverage or between 30-40x coverage
+* &gt;100x coverage or between 30-40x coverage
 
 
 ## Database creation
