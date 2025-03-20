@@ -161,42 +161,55 @@ Alerts are defined as "something to note, but doesn't mean it's a poor-quality a
 The following databases are updated for each new release if the underlying information is new. In other words, if NCBI updates AMRFinder+ database we will add that information and if not then the file is kept the same.  
 
 #### bbdukdb
-The phiX.fasta was taken from and has **Not changed since original phx release**   
+The [phiX.fasta](https://www.ncbi.nlm.nih.gov/nuccore/9626372) was taken from NCBI and has **Not changed since the original PHX release**   
 
 #### zipped_sketch 
-"${baseDir}/assets/databases/REFSEQ_20240124_Bacteria_complete.msh.gz"  
+"${baseDir}/assets/databases/REFSEQ_20240124_Bacteria_complete.msh.zx"  
 
 #### amrfinder_db 
-AMRFinder's db **The version of AMRFinder Database used should be the same as the one used in the AR Curated Database.**
+Make sure **The version of AMRFinder Database used is the same as the one used in the AR Curated Database.**  
 
 1. Download the necessary database with:  
-`wget -r -p -np -e robots=off https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/3.10/2022-08-09.1/`
+`wget -r -p -np -e robots=off https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/<version>/<date_of_release>/`
 
 2. Copy the terminal folder to your current location and remove the empty parent directory tree.  
-
 ```
-mkdir amrfinderdb_v3.10_20220819.1/
-
-cp -r ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/3.10/2022-08-09.1/* ./amrfinderdb_v3.10_20220819.1/.
+mkdir amrfinderdb_v<version>_<date_of_release>/
+cp -r ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/<version>/<date_of_release>/* ./amrfinderdb_v<version>_<date_of_release>/.
 ```
 
 3. Set up database  
+
+Note:  
+For database 3.10_20220819.1 - We used hmmer/3.1b2  
+For databases >=3.11_20231115 - We created a conda environment for v3.2.0 with `mamba create --name hmmer -c bioconda  hmmer`  
+
 ```
-cd ./amrfinderdb_v3.10_20220819.1/
+cd ./amrfinderdb_v<version>_<database_date>/
 module load ncbi-blast+/2.15.0
 makeblastdb -in AMRProt -dbtype prot
 makeblastdb -in AMR_CDS -dbtype nucl
 hmmpress -f AMR.LIB
 for f in AMR_DNA-*; do makeblastdb -in $f -dbtype nucl; done
-```
+```  
 
-Note: For 3.11_20231115 - I created a conda environment for HMMER v3.2.0 with mamba create --name hmmer -c bioconda  hmmer
+4. tar.gz the folder and save in the folder `phoenix/assets/databases`  
+`tar -czvf amrfinderdb_v<version>_<date_of_release>.tar.gz amrfinderdb_v<version>_<date_of_release>/`  
 
-4. tar.gz the folder  
 
-`tar -czvf amrfinderdb_v3.10_20220819.1.tar.gz amrfinderdb_v3.10_20220819.1/`  
+If you rather use `amrfinder_update` to pull the latest database do the following to make it work in PHoeNIx.  
+In this example we are downloading v3.11 the latest release was 20230223.1.  
 
-Note here that the folder is saved with the scheme amrfinderdb_v[version]_[date_of_release].tar.gz
+`amrfinder_update -d $PWD/amrfinderdb_v3.11_20230223.1`
+
+This will create two folders in amrfinderdb_v3.11_20230223.1: latest and 2023-02-23.1. We just want the 2023-02-23.1 folder zipped.
+
+Rename the folder `mv 2023-02-23.1 amrfinderdb_v3.11_20230223.1`
+
+Zip the file `tar -czvf amrfinderdb_v3.11_20230223.1.tar.gz 2023-02-23.1/`
+
+Move the file `amrfinderdb_v3.11_20230223.1.tar.gz` to the folder `phoenix/assets/databases`
+
 
 
 #### ncbi_assembly_stats
