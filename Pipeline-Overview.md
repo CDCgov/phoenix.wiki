@@ -105,6 +105,28 @@
 19. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the weighted assembled scaffolds using the same database. This additional step allows us to check if any contamination made it into the assembly and this taxa call will be used if FastANI fails.  
    - [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) is also run in its normally on the scaffolds (non-weighted). **This step is only run with `-entry CDC_PHOENIX`**
 
+## Understanding GRiPHin Summary
+
+### AR Gene Reporting
+
+Genes IDed by [GAMMA](https://github.com/rastanton/GAMMA) are filtered to require a minimum of 98% amino acid identity and a 90% length to be included in GRiPHin Summary. Similarly for SRST2, genes are filtered with a threshold of >=98% nucleotide identity and >=90% of the length to be included in the summary files.
+
+#### Highlighting of "big-5" genes
+
+To provide clarity the “Big 5” carbapenemase genes (i.e., blaKPC, blaNDM, blaOXA48-like, blaVIM, and blaIMP) or an acquired blaOXA gene columns are highlighted in orange in the GRiPHin report. Not all alleles of these genes provide carbapenemase activity, to further refine the genes highlighted these genes are cross checked on the [β-lactamase Database - Structure and Function](http://bldb.eu/) to only highlight alleles that have carbapenemase or inhibitor-resistant (IR) carbapenemase listed in the "Functional Information" column. 
+
+### MLST Allele Symbols
+
+**If the MLST source is "assembly" the outputs is coming from MLST. Here is a list of allele markers:**  
+* '~' : full length novel allele  
+* '?' : partial match (>min_cov & > min_ID). Default min_cov = 10, Default min_ID=95%  
+* '-' : Allele is missing  
+
+**If the MLST source is "reads" the outputs is coming from SRST2. Here is a list of allele markers:**  
+* '*' : Full length match with 1+ SNP (Novel)  
+* '?' : edge depth is below N or average depth is below X (Default edge_depth = 2, Default average_depth = 5)  
+* '-' : No allele assigned, usually because no alleles achieved >90% coverage  
+
 ## Pipeline QC Checks
 
 ### Notes on Evaluating Genome Assembly Quality
