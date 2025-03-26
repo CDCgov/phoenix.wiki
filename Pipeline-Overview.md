@@ -109,7 +109,10 @@
 
 ### AR Gene Reporting
 
-Genes identified by [GAMMA](https://github.com/rastanton/GAMMA) are filtered only those with >=98% AA identity and >=90% gene length to be included in GRiPHin Summary. Similarly, for SRST2, genes are filtered to report only those with >=98% NT identity and >=90% gene length to be included in the summary files. For entry points that run SRST2 (CDC_PHOENIX, CDC_SCAFFOLDS and CDC_SRA), GRiPHin will "dedup" SRST2 calls that are also identified by GAMMA with the following algorithm:
+Genes identified by [GAMMA](https://github.com/rastanton/GAMMA) are filtered only those with >=98% AA identity and >=90% gene length to be included in GRiPHin Summary. Similarly, for SRST2, genes are filtered to report only those with >=98% NT identity and >=90% gene length to be included in the summary files.   
+
+**Updates for PHX >=2.2.0:**  
+For entry points that run SRST2 (CDC_PHOENIX, CDC_SCAFFOLDS and CDC_SRA), GRiPHin will "dedup" SRST2 calls that are also identified by GAMMA with the following algorithm:
 
 <div align="center">  
 <img src="https://github.com/user-attachments/assets/4b003207-7013-45c0-af99-b5a2ae31b144" width="650"> 
