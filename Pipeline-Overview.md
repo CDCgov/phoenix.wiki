@@ -117,7 +117,7 @@ Genes identified by [GAMMA](https://github.com/rastanton/GAMMA) are filtered onl
 
 #### Highlighting of "big-5" genes
 
-To provide clarity, the “Big 5” carbapenemase genes (i.e., blaIMP, blaKPC, blaNDM, blaOXA-48-like, and blaVIM) or an acquired blaOXA gene columns are highlighted in orange in the GRiPHin Summary. Not all alleles of these genes provide carbapenemase activity, to further refine the genes highlighted these genes are cross checked on the [β-lactamase Database - Structure and Function](http://bldb.eu/) to only highlight alleles that have carbapenemase or inhibitor-resistant (IR) carbapenemase listed in the "Functional Information" column. 
+To provide clarity, the columns in the GRiPHin summary that contain a “Big 5” carbapenemase gene (i.e., blaIMP, blaKPC, blaNDM, blaOXA-48-like, and blaVIM) or an acquired blaOXA gene are highlighted in orange. However, not all alleles of these genes confer carbapenemase activity. Thus to further refine the list of alleles that will be highlighted, the list of alleles are cross checked with data in the [β-lactamase Database - Structure and Function](http://bldb.eu/) (BLDB). Only alleles that are list to have carbapenemase or inhibitor-resistant (IR) carbapenemase activity in the "Functional Information" column of BLDB are highlighted in the GRiPHin summary. 
 
 ### MLST Allele Symbols
 
