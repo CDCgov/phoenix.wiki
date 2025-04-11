@@ -251,6 +251,18 @@ Move the file `amrfinderdb_v3.11_20230223.1.tar.gz` to the folder `phoenix/asset
 
 #### ardb
 "${baseDir}/assets/databases/ResGANNCBI_20240229_srst2.fasta"
+
+We constructed an AR gene database using the nonredundant entries from:
+
+[NCBI AMRFinder](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8208984/)  
+[ResFinder](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8914360/)  
+[ARG-ANNOT](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3910750/)  
+
+The following clean up steps are performed:  
+* Genes were set to the correct reading frame
+* Any sequences including premature stop codons (i.e., not at the end of the gene, this also included operons with multiple genes) were removed.
+* Known point mutations are removed, currently consists of only Eat(A)
+* Mark known partial genes, currently only blaSHV-39 and blaSHV-122
   
 #### gamdbpf  
 "${baseDir}/assets/databases/PF-Replicons_20240124.fasta"  
