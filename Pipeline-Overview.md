@@ -244,15 +244,15 @@ Move the file `amrfinderdb_v3.11_20230223.1.tar.gz` to the folder `phoenix/asset
 
 
 #### ncbi_assembly_stats
-"${baseDir}/assets/databases/NCBI_Assembly_stats_20240124.txt"  
+"NCBI_Assembly_stats_<date_of_creation>.txt"  
 
 #### taxa 
-"${baseDir}/assets/databases/taxes_20230516.csv"  
+"taxes_<date_of_creation>.csv"  
 
 #### ardb
-"${baseDir}/assets/databases/ResGANNCBI_20240229_srst2.fasta"
+"ResGANNCBI_<date_of_creation>_srst2.fasta"
 
-We constructed an AR gene database using the nonredundant entries from:
+We constructed an AR gene database using the non-redundant entries from:
 
 [NCBI AMRFinder](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8208984/)  
 [ResFinder](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8914360/)  
@@ -265,10 +265,10 @@ The following clean up steps are performed:
 * Mark known partial genes, currently only blaSHV-39 and blaSHV-122
   
 #### gamdbpf  
-"${baseDir}/assets/databases/PF-Replicons_20240124.fasta"  
+"PF-Replicons_<date_of_creation>.fasta"  
 
 #### hvgamdb  
-"${baseDir}/assets/databases/HyperVirulence_20220414.fasta"  
+"HyperVirulence_<date_of_creation>.fasta"  
 The genes in the database were derived from [Identification of Biomarkers for Differentiation of Hypervirulent Klebsiella pneumoniae from Classical K. pneumoniae](https://journals.asm.org/doi/10.1128/JCM.00776-18?url_ver=Z39.88-2003&rfr_id=ori:rid:crossref.org&rfr_dat=cr_pub%20%200pubmed).
 
 The database currently has 105 sequences from the following 6 genes:
@@ -279,10 +279,10 @@ The database currently has 105 sequences from the following 6 genes:
 * iucA - 38
 
 ####custom_mlstdb
-"${baseDir}/assets/databases/mlst_db_20240124.tar.gz" 
+"mlst_db_<date_of_creation>.tar.gz" 
  
 #### nodes
-"${baseDir}/assets/databases/nodes_20240129.dmp.gz"  
+"nodes_<date_of_creation>.dmp.gz"  
 
 #### names
-"${baseDir}/assets/databases/names_20240129.dmp.gz"  
+"names_<date_of_creation>.dmp.gz"  
