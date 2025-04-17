@@ -117,7 +117,7 @@ Genes identified by [GAMMA](https://github.com/rastanton/GAMMA) are filtered onl
 For entry points that run SRST2 (CDC_PHOENIX, CDC_SCAFFOLDS and CDC_SRA), GRiPHin will "dedup" SRST2 calls that are also identified by GAMMA with the following algorithm:
 
 <div align="center">  
-<img src="https://github.com/user-attachments/assets/4b003207-7013-45c0-af99-b5a2ae31b144" width="650"> 
+<img src="https://github.com/user-attachments/assets/b9459179-3fa6-41f7-9977-99a239183864" width="650"> 
 </div>
 
 #### Highlighting of "big-5" genes
