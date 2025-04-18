@@ -271,7 +271,7 @@ The following clean up steps are performed:
 "HyperVirulence_<date_of_creation>.fasta"  
 The genes in the database were derived from [Identification of Biomarkers for Differentiation of Hypervirulent Klebsiella pneumoniae from Classical K. pneumoniae](https://journals.asm.org/doi/10.1128/JCM.00776-18?url_ver=Z39.88-2003&rfr_id=ori:rid:crossref.org&rfr_dat=cr_pub%20%200pubmed).
 
-The database currently has 105 sequences from the following 6 genes:
+The database currently has 105 sequences from the following 5 genes:
 * rmpA - 19
 * rmpA2 - 9
 * peg-334 - 16
