@@ -138,6 +138,10 @@ To provide clarity, the columns in the GRiPHin summary that contain a â€œBig 5â€
 
 ## Pipeline QC Checks
 
+### Notes on Contamination detection  
+
+Internal testing with _in silico_ data shows PHoeNIx can detect approximately >=15% contamination from another species. We are developing methods to improve detection to a lower limit of >=5% as above this percentage contamination can cause false positive detection of AR genes. These methods will likely be in the v2.3.0 release of PHoeNIx. 
+
 ### Notes on Evaluating Genome Assembly Quality
 
 There are 3 "C"s we are concerned with when evaluating genome assemblies:
