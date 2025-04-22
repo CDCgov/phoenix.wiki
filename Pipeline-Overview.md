@@ -96,7 +96,7 @@
     - [ResFinder](https://bitbucket.org/genomicepidemiology/resfinder_db/src/master/)  
  
   - Additional databases are used:
-    - Database of hypervirulence genes from [Russo et al.](https://doi.org/10.1128/JCM.00776-18)    
+    - Database of hypervirulence genes (rmpA, rmpA2, peg-334, iroB, and iucA) specific to _Klebsiella pneumoniae_ from [Russo et al.](https://doi.org/10.1128/JCM.00776-18). Recent literature ([A Step Forward in Hypervirulent Klebsiella pneumoniae Diagnostics - PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11682795/)) supports the use of these genes for predicting phenotypic virulence.  
     - [PlasmidFinder](https://bitbucket.org/genomicepidemiology/plasmidfinder/src/master/)
       - [Reference paper](https://pubmed.ncbi.nlm.nih.gov/31584170/)
       - PHoeNIx v1.1.0 includes until 2022-03-30 [commit 9002e72](https://bitbucket.org/genomicepidemiology/plasmidfinder_db/commits/branch/master)    
