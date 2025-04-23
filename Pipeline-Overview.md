@@ -199,6 +199,11 @@ The following databases are updated for each new release if the underlying infor
 The [phiX.fasta](https://www.ncbi.nlm.nih.gov/nuccore/9626372) was taken from NCBI and has **Not changed since the original PHX release**   
 
 #### zipped_sketch 
+
+All complete Refseq bacteria entries are downloaded in fasta form using the [ncbi datasets tool](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/command-line-tools/download-and-install/) using the command:  
+`datasets download genome taxon bacteria --assembly-level "complete, chromosome" --include genome --annotated --assembly-source RefSeq --exclude-atypical`   
+Before, January 2024 the ncbi_genome_downloader tool was used. Next, to aid in downstream functionality the fastas are unzipped and taxonomy is added to the filenames. Filters are then applied to remove unidentified, unverified, metagenomic, and endosymbionts. Any fastas containing these identifiers are moved to a different folder and are tracked. Lastly, a mash sketch is created using the naming convention `REFSEQ_YYYYMMDD_Bacteria_complete.msh.gz`.
+
 "${baseDir}/assets/databases/REFSEQ_20240124_Bacteria_complete.msh.zx"  
 
 #### amrfinder_db 
