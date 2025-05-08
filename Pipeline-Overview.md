@@ -252,11 +252,13 @@ Move the file `amrfinderdb_v3.11_20230223.1.tar.gz` to the folder `phoenix/asset
 
 #### ncbi_assembly_stats
 "NCBI_Assembly_stats_<date_of_creation>.txt"  
-This database is created from downloading and aggregating NCBI’s Prokaryotes File ('https://ftp.ncbi.nlm.nih.gov/genomes/GENOME_REPORTS/prokaryotes.txt').   After the file is downloaded, it is converted to a TSV and the TaxID is used to group and calculate the sequence stats, min/max/mean/median/stdev for assembly length, gc content, and cds counts, for each grouping.
+This database is created from downloading and aggregating NCBI’s Prokaryotes File ('https://ftp.ncbi.nlm.nih.gov/genomes/GENOME_REPORTS/prokaryotes.txt').  
+  
+After the file is downloaded, it is converted to a TSV and the TaxID is used to group and calculate the sequence stats, min/max/mean/median/stdev for assembly length, gc content, and cds counts, for each grouping.
 
-#### taxa 
+#### taxa - DEPRECATED
 "taxes_<date_of_creation>.csv"  
-This database was a quick look-up for the upper taxonomy of known Genera, but is now deprecated. The replacement used is the set of files described below   names and nodes that are directly from NCBI, so no need to update manually.
+This database was a manually created quick look-up for the upper taxonomy of known Genera, but is now deprecated. Phoenix now uses NCBIs names and nodes files instead, described below.
 
 #### ardb
 "ResGANNCBI_<date_of_creation>_srst2.fasta"
@@ -275,7 +277,10 @@ The following clean up steps are performed:
   
 #### gamdbpf  
 "PF-Replicons_<date_of_creation>.fasta"  
-The plasmid database used in Phoenix is a slightly modified version of the PlasmidFinder database   (https://bitbucket.org/genomicepidemiology/plasmidfinder_db/src/master/). To allow ease of access, The fasta files spread across the many folders are  combined into a single fasta and are deduplicated for genes that span multiple classes.
+The plasmid database used in Phoenix is a slightly modified version of the PlasmidFinder database 
+ 
+(https://bitbucket.org/genomicepidemiology/plasmidfinder_db/src/master/).  
+To allow ease of access, the fasta files which are spread across the many folders are deduplicated since some genes occur in multiple classes and then combined into a single fasta.
 
 #### hvgamdb  
 "HyperVirulence_<date_of_creation>.fasta"  
@@ -290,7 +295,7 @@ The database currently has 105 sequences from the following 5 genes:
 
 ####custom_mlstdb
 "mlst_db_<date_of_creation>.tar.gz" 
-The current MLST DB is a representation of what is available on pubMLST. It is created using a variation on Torsten Seemans Updater (https://github.com/tseemann/mlst#updating-the-database). The only adjustments we made were for connectivity issues. For both MLST tools within Phoenix, the output must match this general structure, “db/pubMLST/species_scheme_name/profile_and_allele_files”. Custom databases can be specified as well, if they match this structure.
+The MLST DB should mirror what is available in pubMLSTs public databases. It is created using a variation on Torsten Seemans Updater (https://github.com/tseemann/mlst#updating-the-database). The only adjustments we made were for connectivity issues. For both MLST tools within Phoenix, the output must match this general structure, “db/pubMLST/species_scheme_name/profile_and_allele_files”. Custom databases can be specified as well, if they match this structure.
 *This script has recently become unusable to access data submitted to pubMLST after 12/31/2024. A new script is being developed to create this same complete database while adhering to pubMLSTs new API access requirements.
  
 
