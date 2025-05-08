@@ -258,7 +258,7 @@ After the file is downloaded, it is converted to a TSV and the TaxID is used to 
 
 #### taxa - DEPRECATED as of <=vx.x.x
 
-`taxes_<date_of_creation>.csv`: This database was a manually created quick look-up for the upper taxonomy of known Genera, but is now deprecated. Phoenix now uses NCBIs names and nodes files instead, described below.  
+`taxes_<date_of_creation>.csv`: This database was a manually created quick look-up for the upper taxonomy of known Genera, but is now deprecated in v1.1.1.  Phoenix now uses NCBIs names and nodes files instead, described below.  
 
 #### ardb
 
