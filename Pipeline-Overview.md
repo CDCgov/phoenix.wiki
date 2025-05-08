@@ -256,9 +256,9 @@ Move the file `amrfinderdb_v3.11_20230223.1.tar.gz` to the folder `phoenix/asset
   
 After the file is downloaded, it is converted to a TSV and the TaxID is used to group and calculate the sequence stats, min/max/mean/median/stdev for assembly length, gc content, and cds counts, for each grouping.
 
-#### taxa - DEPRECATED as of <=vx.x.x
+#### taxa - DEPRECATED as of <= v1.1.1
 
-`taxes_<date_of_creation>.csv`: This database was a manually created quick look-up for the upper taxonomy of known Genera, but is now deprecated in v1.1.1.  Phoenix now uses NCBIs names and nodes files instead, described below.  
+`taxes_<date_of_creation>.csv`: This database was a manually created quick look-up for the upper taxonomy of known Genera.  Phoenix now uses NCBIs names and nodes files instead, described below.  
 
 #### ardb
 
