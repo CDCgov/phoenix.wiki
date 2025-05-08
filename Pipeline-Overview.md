@@ -189,7 +189,7 @@ Alerts are defined as "something to note, but doesn't mean it's a poor-quality a
 * &gt;100x coverage or between 30-40x coverage
 
 
-## Database creation
+## Documentation for Standard Databases
 
 **We DON'T recommend changing the databases** that come with each phx version because, we typically run into new issues for each database update that require fixes to PHoeNIx's code, which can cause issues for reproduciblity and citation. However, we recognize there might be situations where this might be necessary so we are providing the following documentation for this. Be aware that due to our work load we will not be able to assist with errors related to personal changes to PHoeNIx databases. Additionally, some databases are created by editing downloaded information with internal scripts which, at this time, cannot be provided as CDC specific things like paths are hard coded. 
 
@@ -299,3 +299,21 @@ is created using [Torsten Seemans Updater](https://github.com/tseemann/mlst#upda
  
 #### Names & Nodes
 `names_<date_of_creation>.dmp.gz` and `nodes_<date_of_creation>.dmp.gz`: These files are downloaded from NCBI and are contained within the [taxonomy dump zip file](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz). These files allow linking of TaxIDs to create a fully detailed taxonomy list.
+
+## Documentation for Species Specific Databases
+
+### CENTAR
+
+#### XXX
+`Cdiff_pathogenicity_toxins_and_gyrs_srst2_<date_of_creation>.fasta`:
+`Cdiff_toxins_srst2_<date_of_creation>.fasta`:
+`Cdiff_plasmids_<date_of_creation>.fasta`:
+
+`CEMB_ST_RT_Crosswalk_<date_of_creation>.fasta`:
+`centar_ar_db_wt_<date_of_creation>.fasta`:
+`centar_ar_db_wt_AA_<date_of_creation>.fasta`:
+`centar_ar_db_wt_NT_<date_of_creation>.fasta`:
+`Diffbase_Toxin_AB_<date_of_creation>.fa`:
+`Diffbase_toxinotype_definitions_<date_of_creation>.fasta`:
+
+
