@@ -295,10 +295,11 @@ The database currently has 105 sequences from the following 5 genes:
 
 #### MLST
 "mlst_db_<date_of_creation>.tar.gz"  
-This MLST database should mirror what is available in pubMLSTs public databases.  
-It is created using Torsten Seemans Updater (https://github.com/tseemann/mlst#updating-the-database).  
+This MLST database should mirror what is available in pubMLSTs public databases, and 
+is created using Torsten Seemans Updater (https://github.com/tseemann/mlst#updating-the-database).  
 For both MLST tools within Phoenix, the output must match this general structure, “db/pubMLST/species_scheme_name/profile_and_allele_files”.  
 Custom databases can be specified as well, if they match this structure.  
+
 *This script has recently become unusable to access data submitted to pubMLST after 12/31/2024. A new script is being developed to create this same complete database while adhering to pubMLSTs new API access requirements.
  
 
