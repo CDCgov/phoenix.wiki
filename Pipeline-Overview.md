@@ -299,25 +299,8 @@ is created using [Torsten Seemans Updater](https://github.com/tseemann/mlst#upda
 *The script used to create this has recently become unusable to access data submitted to pubMLST after 12/31/2024. A new script is being developed to create this same complete database while adhering to pubMLSTs new API access requirements.  
  
 To pass a custom, or newer than packaged, mlst database to PHX, use --custom_mlstdb to a zipped file with the following contents (the number of allele files will vary depending on species)  
-   /DB  
-   |__pubmlst/  
-"      "|__species_A/  
-         |__allele_1.tfa  
-         |__allele_2.tfa  
-         |__allele_3.tfa  
-         |__allele_4.tfa  
-         |__allele_5.tfa  
-         |__allele_6.tfa  
-         |__allele_7.tfa  
-         |__species_a.txt
-      |__species_b/  
-         |__allele_1.tfa  
-         |__allele_2.tfa  
-         |__allele_3.tfa  
-         |__allele_4.tfa  
-         |__allele_5.tfa  
-         |__allele_6.tfa    
-         |__species_b.txt
+
+![mlst_db_structure](https://github.com/user-attachments/assets/59c353ba-c7f6-4ce0-a571-7f04cbe80618)
 
 #### Names & Nodes
 `names_<date_of_creation>.dmp.gz` and `nodes_<date_of_creation>.dmp.gz`:  
