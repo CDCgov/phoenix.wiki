@@ -195,7 +195,8 @@ Alerts are defined as "something to note, but doesn't mean it's a poor-quality a
 
 The following databases are updated for each new release if the underlying information is new. In other words, if NCBI updates AMRFinder+ database we will add that information and if not then the file is kept the same.  
 
-#### bbdukdb
+#### bbdukdb  
+
 The [phiX.fasta](https://www.ncbi.nlm.nih.gov/nuccore/9626372) was taken from NCBI and has **Not changed since the original PHX release**   
 
 #### zipped_sketch 
@@ -205,6 +206,7 @@ All complete Refseq bacteria entries are downloaded in fasta form using the [ncb
 Before, January 2024 the ncbi_genome_downloader tool was used. Next, to aid in downstream functionality the fastas are unzipped and taxonomy is added to the filenames. Filters are then applied to remove unidentified, unverified, metagenomic, and endosymbionts. Any fastas containing these identifiers are moved to a different folder and are tracked. Lastly, a mash sketch is created using the naming convention `REFSEQ_YYYYMMDD_Bacteria_complete.msh.zx`.  
 
 #### amrfinder_db 
+
 Make sure **The version of AMRFinder Database used is the same as the one used in the AR Curated Database.**  
 
 1. Download the necessary database with:  
@@ -248,20 +250,18 @@ Zip the file `tar -czvf amrfinderdb_v3.11_20230223.1.tar.gz 2023-02-23.1/`
 
 Move the file `amrfinderdb_v3.11_20230223.1.tar.gz` to the folder `phoenix/assets/databases`
 
-
-
 #### ncbi_assembly_stats
-"NCBI_Assembly_stats_<date_of_creation>.txt"  
-This database is created from downloading and aggregating NCBI’s Prokaryotes File ('https://ftp.ncbi.nlm.nih.gov/genomes/GENOME_REPORTS/prokaryotes.txt').  
+`NCBI_Assembly_stats_<date_of_creation>.txt`: This database is created from downloading and aggregating [NCBI’s Prokaryotes File](https://ftp.ncbi.nlm.nih.gov/genomes/GENOME_REPORTS/prokaryotes.txt).  
   
 After the file is downloaded, it is converted to a TSV and the TaxID is used to group and calculate the sequence stats, min/max/mean/median/stdev for assembly length, gc content, and cds counts, for each grouping.
 
-#### taxa - DEPRECATED
-"taxes_<date_of_creation>.csv"  
-This database was a manually created quick look-up for the upper taxonomy of known Genera, but is now deprecated. Phoenix now uses NCBIs names and nodes files instead, described below.
+#### taxa - DEPRECATED as of <=vx.x.x
+
+`taxes_<date_of_creation>.csv`: This database was a manually created quick look-up for the upper taxonomy of known Genera, but is now deprecated. Phoenix now uses NCBIs names and nodes files instead, described below.  
 
 #### ardb
-"ResGANNCBI_<date_of_creation>_srst2.fasta"
+
+`ResGANNCBI_<date_of_creation>_srst2.fasta`: 
 
 We constructed an AR gene database using the non-redundant entries from:
 
@@ -276,15 +276,12 @@ The following clean up steps are performed:
 * Mark known partial genes, currently only blaSHV-39 and blaSHV-122
   
 #### gamdbpf  
-"PF-Replicons_<date_of_creation>.fasta"  
-The plasmid database used in Phoenix is a slightly modified version of the PlasmidFinder database 
- 
-(https://bitbucket.org/genomicepidemiology/plasmidfinder_db/src/master/).  
-To allow ease of access, the fasta files which are spread across the many folders are deduplicated since some genes occur in multiple classes and then combined into a single fasta.
 
-#### hvgamdb  
-"HyperVirulence_<date_of_creation>.fasta"  
-The genes in the database were derived from [Identification of Biomarkers for Differentiation of Hypervirulent Klebsiella pneumoniae from Classical K. pneumoniae](https://journals.asm.org/doi/10.1128/JCM.00776-18?url_ver=Z39.88-2003&rfr_id=ori:rid:crossref.org&rfr_dat=cr_pub%20%200pubmed).
+`PF-Replicons_<date_of_creation>.fasta`: The plasmid database used in Phoenix is a slightly modified version of the [PlasmidFinder database](https://bitbucket.org/genomicepidemiology/plasmidfinder_db/src/master/). To allow ease of access, the fasta files which are spread across the many folders are deduplicated since some genes occur in multiple classes and then combined into a single fasta.
+
+#### hvgamdb 
+ 
+`HyperVirulence_<date_of_creation>.fasta`: The genes in the database were derived from [Identification of Biomarkers for Differentiation of Hypervirulent Klebsiella pneumoniae from Classical K. pneumoniae](https://journals.asm.org/doi/10.1128/JCM.00776-18?url_ver=Z39.88-2003&rfr_id=ori:rid:crossref.org&rfr_dat=cr_pub%20%200pubmed).
 
 The database currently has 105 sequences from the following 5 genes:
 * rmpA - 19
@@ -294,16 +291,11 @@ The database currently has 105 sequences from the following 5 genes:
 * iucA - 38
 
 #### MLST
-"mlst_db_<date_of_creation>.tar.gz"  
-This MLST database should mirror what is available in pubMLSTs public databases, and 
-is created using Torsten Seemans Updater (https://github.com/tseemann/mlst#updating-the-database).  
-For both MLST tools within Phoenix, the output must match this general structure, “db/pubMLST/species_scheme_name/profile_and_allele_files”.  
-Custom databases can be specified as well, if they match this structure.  
 
-*This script has recently become unusable to access data submitted to pubMLST after 12/31/2024. A new script is being developed to create this same complete database while adhering to pubMLSTs new API access requirements.
+`mlst_db_<date_of_creation>.tar.gz`: This MLST database mirrors what is available in pubMLST's public databases, and 
+is created using [Torsten Seemans Updater](https://github.com/tseemann/mlst#updating-the-database). For both MLST tools within PHoeNIx, the output must match this general structure, 'db/pubMLST/species_scheme_name/profile_and_allele_files'. Custom databases can be specified as well, if they match this structure.  
+
+*The script used to create this has recently become unusable to access data submitted to pubMLST after 12/31/2024. A new script is being developed to create this same complete database while adhering to pubMLSTs new API access requirements.  
  
-
-#### names & nodes
-"names_<date_of_creation>.dmp.gz"  
-"nodes_<date_of_creation>.dmp.gz"  
-These files are downloaded from NCBI and are contained within the taxonomy dump zip file (https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz). These files allow linking of TaxIDs to create a fully detailed taxonomy list.
+#### Names & Nodes
+`names_<date_of_creation>.dmp.gz` and `nodes_<date_of_creation>.dmp.gz`: These files are downloaded from NCBI and are contained within the [taxonomy dump zip file](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz). These files allow linking of TaxIDs to create a fully detailed taxonomy list.
