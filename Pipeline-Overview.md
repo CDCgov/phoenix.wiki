@@ -188,8 +188,9 @@ Alerts are defined as "something to note, but doesn't mean it's a poor-quality a
 * <10 reference genomes for species identified so no stdev for assembly ratio or %GC content calculated  
 * &gt;100x coverage or between 30-40x coverage
 
+# Documentation for Databases
 
-## Documentation for Standard Databases
+## Standard Databases
 
 **We DON'T recommend changing the databases** that come with each phx version because, we typically run into new issues for each database update that require fixes to PHoeNIx's code, which can cause issues for reproduciblity and citation. However, we recognize there might be situations where this might be necessary so we are providing the following documentation for this. Be aware that due to our work load we will not be able to assist with errors related to personal changes to PHoeNIx databases. Additionally, some databases are created by editing downloaded information with internal scripts which, at this time, cannot be provided as CDC specific things like paths are hard coded. 
 
@@ -300,7 +301,7 @@ is created using [Torsten Seemans Updater](https://github.com/tseemann/mlst#upda
 #### Names & Nodes
 `names_<date_of_creation>.dmp.gz` and `nodes_<date_of_creation>.dmp.gz`: These files are downloaded from NCBI and are contained within the [taxonomy dump zip file](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz). These files allow linking of TaxIDs to create a fully detailed taxonomy list.
 
-## Documentation for Species Specific Databases
+## Species Specific Databases
 
 ### CENTAR
 
