@@ -233,13 +233,13 @@ The following files will be created with this pipeline:
  ┃ ┃ ┣ 📂plasmids  
  ┃ ┃ ┃ ┗ 📜<sample_id>_plasmids.tsv    
  ┃ ┃ ┣ 📂gamma_ar  
- ┃ ┃ ┃ ┣ 📜<sample_id>_centar_ar_db_wt_NT_20240910.gamma   
- ┃ ┃ ┃ ┣ 📜<sample_id>_centar_ar_db_wt_NT_20240910.psl  
- ┃ ┃ ┃ ┣ 📜<sample_id>_centar_ar_db_wt_AA_20240910.gamma  
- ┃ ┃ ┃ ┗ 📜<sample_id>_centar_ar_db_wt_AA_20240910.psl    
+ ┃ ┃ ┃ ┣ 📜<sample_id>_centar_ar_db_wt_NT_[date].gamma   
+ ┃ ┃ ┃ ┣ 📜<sample_id>_centar_ar_db_wt_NT_[date].psl  
+ ┃ ┃ ┃ ┣ 📜<sample_id>_centar_ar_db_wt_AA_[date].gamma  
+ ┃ ┃ ┃ ┗ 📜<sample_id>_centar_ar_db_wt_AA_[date].psl    
  ┃ ┃ ┣ 📂gamma_tox  
- ┃ ┃ ┃ ┣ 📜<sample_id>_Cdiff_toxins_srst2_20240909.gamma  
- ┃ ┃ ┃ ┗ 📜<sample_id>_Cdiff_toxins_srst2_20240909.psl  
+ ┃ ┃ ┃ ┣ 📜<sample_id>_Cdiff_toxins_srst2_[date].gamma  
+ ┃ ┃ ┃ ┗ 📜<sample_id>_Cdiff_toxins_srst2_[date].psl  
  ┃ ┃ ┣ 📂ML_ribotype   
  ┃ ┃ ┃ ┗ 📜<sample_id>_ribotype.tsv  
  ┣ 📂centar_pipeline_info  
@@ -249,6 +249,27 @@ The following files will be created with this pipeline:
  
 Files that are produced by gamma will be new, while all other files will created new, overwriting the old files. Information on the date of the update, changes in databases and program versions will be in the `<sample_id>_updater_log.tsv` file. The first time the pipeline runs this file will be created and any time you run the entry point on this same sample or project folder the file will be updated for a running log of any changes that have been made. 
 
+## Centar Outputs
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `clade/`
+    * `*_cdifficile_clade.tsv`: For further details see the [XXX <add software name here>](link).
+* `plasmids/`
+    * `*_plasmids.tsv `:  
+* `gamma_ar/`
+    * `*_centar_ar_db_wt_NT_\[date].gamma`: Output of GAMMA that are the best matches from the [database name](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview# database location.... )
+    * `*_centar_ar_db_wt_NT_\[date].psl`: blat output in psl format
+    * `*_centar_ar_db_wt_AA_\[date].gamma`:
+    * `*_centar_ar_db_wt_AA_\[date].psl`: blat output in psl format
+* `gamma_tox/`
+    * `*_Cdiff_toxins_srst2_\[date].gamma`:
+    * `*_Cdiff_toxins_srst2_\[date].psl`: blat output in psl format
+* `ML_ribotype/`
+    * `*_ribotype.tsv`:  
+
+</details>
 
 # Outputs
 
