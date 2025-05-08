@@ -301,7 +301,7 @@ is created using [Torsten Seemans Updater](https://github.com/tseemann/mlst#upda
 To pass a custom, or newer than packaged, mlst database to PHX, use --custom_mlstdb to a zipped file with the following contents (the number of allele files will vary depending on species)  
    /DB  
    |__pubmlst/  
-      |__species_A/  
+"      "|__species_A/  
          |__allele_1.tfa  
          |__allele_2.tfa  
          |__allele_3.tfa  
@@ -320,31 +320,32 @@ To pass a custom, or newer than packaged, mlst database to PHX, use --custom_mls
          |__species_b.txt
 
 #### Names & Nodes
-`names_<date_of_creation>.dmp.gz` and `nodes_<date_of_creation>.dmp.gz`: These files are downloaded from NCBI and are contained within the [taxonomy dump zip file](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz). These files allow linking of TaxIDs to create a fully detailed taxonomy list.
+`names_<date_of_creation>.dmp.gz` and `nodes_<date_of_creation>.dmp.gz`:  
+These files are downloaded from NCBI and are contained within the [taxonomy dump zip file](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz). These files allow linking of TaxIDs to create a fully detailed taxonomy list.
 
 ## Species Specific Databases
 
 ### CENTAR
 
-#### Toxicity Genes
-`Cdiff_toxins_srst2_<date_of_creation>.fasta`:
+#### Toxicity Genes  
+`Cdiff_toxins_srst2_<date_of_creation>.fasta`:  
 This NT fasta database was created manually based on the requests of the Clostridioides difficile Subject Matter Experts. The genes have had slight modifications since initial creation, but has generally stayed static. Genes in this database include tcdA/B/C/R/E, cdtA/B/R, and known non-toxicity genes.No specific script or tools were used to find or create this database.  
 
-#### Known Cdiff plasmid sequences
-`Cdiff_plasmids_<date_of_creation>.fasta`:
+#### Known Cdiff plasmid sequences  
+`Cdiff_plasmids_<date_of_creation>.fasta`:  
  Another manually created fasta database of known Clostridioides difficile plasmid sequences from literature searches. No specific script or tools were used to find or create this database.  
 
-#### Previously linked ST-RTs
-`CEMB_ST_RT_Crosswalk_<date_of_creation>.fasta`:
+#### Previously linked ST-RTs  
+`CEMB_ST_RT_Crosswalk_<date_of_creation>.fasta`:  
 This look-up file was created based upon our previous work in trying to link STs to RTs. Although incomplete, it does add value to some of the stronger links discovered. <<Add link to publication>>
 
-#### Clostridioides difficile specific AR genes of importance
+#### Clostridioides difficile specific AR genes of importance  
 These databases were manually curated by our team as a result of a literature search to identify cdiff specific antimirobial resistance genes. The majority discovered were found to be protein sequence specific and are represented in the *AA* fasta file. One gene was found to exist as only a point mutation and is described in the *NT* fasta
 
 `centar_ar_db_wt_AA_<date_of_creation>.fasta`:
 `centar_ar_db_wt_NT_<date_of_creation>.fasta`:
 
-#### Clostridioides difficile Diffbase Files
+#### Clostridioides difficile Diffbase Files  
 These databases were downloaded from the work done by the University of Waterloo (https://diffbase.uwaterloo.ca/). The fasta file consists of protein sequence references for alleles of the tcdA and tcdB toxicity genes. The definitions file provides common designations of Toxinotypes which can be assigned using the pairing of subtypes for tcdA and tcdB.
 
 `Diffbase_Toxin_AB_<date_of_creation>.fa`:
