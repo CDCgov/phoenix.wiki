@@ -205,7 +205,7 @@ sample1,/fullpath/sample1.fastq.gz
 sample2,/fullpath/sample2.fastq.gz
 sample3,/fullpath/sample3.fastq.gz
 ```
-2. Command to use for PHOENIX_HYBRID
+2. Command to use for PHOENIX_LR
 ```console
 nextflow run cdcgov/phoenix -r ONT -profile <docker/singularity/custom> -entry PHOENIX_LR --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
 ```
