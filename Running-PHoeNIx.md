@@ -191,7 +191,8 @@ sample1,/fullpath/sample1_R1.fastq.gz,/fullpath/sample1_R2.fastq.gz,/fullpath/sa
 sample2,/fullpath/sample2_R1.fastq.gz,/fullpath/sample2_R2.fastq.gz,/fullpath/sample2.fastq.gz
 sample3,/fullpath/sample3_R1.fastq.gz,/fullpath/sample3_R2.fastq.gz,/fullpath/sample3.fastq.gz
 ```
-2. ```console
+2. Command to use for PHOENIX_HYBRID
+```console
 nextflow run cdcgov/phoenix -r ONT -profile <docker/singularity/custom> -entry PHOENIX_HYBRID --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
 ```
 
