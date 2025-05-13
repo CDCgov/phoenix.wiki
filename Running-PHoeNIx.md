@@ -195,6 +195,10 @@ sample3,/fullpath/sample3_R1.fastq.gz,/fullpath/sample3_R2.fastq.gz,/fullpath/sa
 ```console
 nextflow run cdcgov/phoenix -r ONT -profile <docker/singularity/custom> -entry PHOENIX_HYBRID --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
 ```
+Optional parameters include:
+ --qscore, which defines the minimum long read qscore for QC (default --qscore 15)
+ --length, which defines the minimum long read length for QC (default --length 1000)
+ --depth, which defines the depth of subsampling long reads based on the sample's estimated genome size (default --depth 50)
 
 ## Input: `-entry PHOENIX_LR` in versions >=2.2.0  
 ***🚨🚧🚧🚨This entry point is under development and will be released in the v2.2.0 release. Stay Tuned***  
@@ -209,6 +213,10 @@ sample3,/fullpath/sample3.fastq.gz
 ```console
 nextflow run cdcgov/phoenix -r ONT -profile <docker/singularity/custom> -entry PHOENIX_LR --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
 ```
+Optional parameters include:
+ --qscore, which defines the minimum long read qscore for QC (default --qscore 15)
+ --length, which defines the minimum long read length for QC (default --length 1000)
+ --depth, which defines the depth of subsampling long reads based on the sample's estimated genome size (default --depth 50)
 
 ## Input: `-entry CENTAR` in versions >=2.2.0  
 ***🚨🚧🚧🚨This entry point is under development and will be released in the v2.2.0 release. Stay Tuned***  
