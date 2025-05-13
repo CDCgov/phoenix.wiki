@@ -196,6 +196,20 @@ sample3,/fullpath/sample3_R1.fastq.gz,/fullpath/sample3_R2.fastq.gz,/fullpath/sa
 nextflow run cdcgov/phoenix -r ONT -profile <docker/singularity/custom> -entry PHOENIX_HYBRID --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
 ```
 
+## Input: `-entry PHOENIX_LR` in versions >=2.2.0  
+***🚨🚧🚧🚨This entry point is under development and will be released in the v2.2.0 release. Stay Tuned***  
+1.  Pass a csv "sample sheet" that has 2 columns. The first should be the sample name, the second should be the full path to the sample level long read fastq. 
+```console
+sample,long_read
+sample1,/fullpath/sample1.fastq.gz
+sample2,/fullpath/sample2.fastq.gz
+sample3,/fullpath/sample3.fastq.gz
+```
+2. Command to use for PHOENIX_HYBRID
+```console
+nextflow run cdcgov/phoenix -r ONT -profile <docker/singularity/custom> -entry PHOENIX_LR --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
+```
+
 ## Input: `-entry CENTAR` in versions >=2.2.0  
 ***🚨🚧🚧🚨This entry point is under development and will be released in the v2.2.0 release. Stay Tuned***  
 
