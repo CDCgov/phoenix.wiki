@@ -182,6 +182,18 @@ The following files will be created with this pipeline:
  
 Files that are produced by gamma will be new, while all other files will created new, overwriting the old files. Information on the date of the update, changes in databases and program versions will be in the `<sample_id>_updater_log.tsv` file. The first time the pipeline runs this file will be created and any time you run the entry point on this same sample or project folder the file will be updated for a running log of any changes that have been made. 
 
+## Input: `-entry PHOENIX_HYBRID` in versions >=2.2.0  
+***🚨🚧🚧🚨This entry point is under development and will be released in the v2.2.0 release. Stay Tuned***  
+1.  Pass a csv "sample sheet" that has 4 columns. The first should be the sample name, the second should be the full path to the sample level R1 fastq, the third should be the full path to the sample level R2 fastq and the fourth should be the full path to the sample level long read fastq. 
+```console
+sample,fastq_1,fastq_2,long_read
+sample1,/fullpath/sample1_R1.fastq.gz,/fullpath/sample1_R2.fastq.gz,/fullpath/sample1.fastq.gz
+sample2,/fullpath/sample2_R1.fastq.gz,/fullpath/sample2_R2.fastq.gz,/fullpath/sample2.fastq.gz
+sample3,/fullpath/sample3_R1.fastq.gz,/fullpath/sample3_R2.fastq.gz,/fullpath/sample3.fastq.gz
+```
+2. ```console
+nextflow run cdcgov/phoenix -r ONT -profile <docker/singularity/custom> -entry PHOENIX_HYBRID --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
+```
 
 ## Input: `-entry CENTAR` in versions >=2.2.0  
 ***🚨🚧🚧🚨This entry point is under development and will be released in the v2.2.0 release. Stay Tuned***  
