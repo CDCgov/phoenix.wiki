@@ -218,8 +218,8 @@ Optional parameters include:
  - --length, which defines the minimum long read length for QC (default --length 1000)
  - --depth, which defines the depth of subsampling long reads based on the sample's estimated genome size (default --depth 50)
 
-## Input: `-entry CENTAR` in versions >=2.2.0  
-***🚨🚧🚧🚨This entry point is under development and will be released in the v2.2.0 release. Stay Tuned***  
+## Input: `-entry CENTAR` in versions >=2.3.0  
+***🚨🚧🚧🚨This entry point is under development and will be released in the v2.3.0 release. Stay Tuned***  
 
 For species specific pipelines, like `-entry CENTAR`, the expectation is that additional species specific analysis is required after PHX was already run on these samples (either you forgot to add species specific flag i.e. `--centar` or the samples were run with phx <=v2.1.1). 
 
