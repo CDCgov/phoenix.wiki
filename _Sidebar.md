@@ -16,7 +16,7 @@
     * [Input: -entry UPDATE_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input--entry-update_phoenix-in-versions-220)  
     * [Input: -entry PHOENIX_HYBRID](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input--entry-phoenix_hybrid-in-versions-220)
     * [Input: -entry PHOENIX_LR](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input--entry-phoenix_lr-in-versions-220)
-    * [Input: -entry CENTAR](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input--entry-centar-in-versions-220)  
+    <!---* [Input: -entry CENTAR](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input--entry-centar-in-versions-220)  --->
     * [Outputs](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#outputs)  
       * [File Structure](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#output-file-structure)  
       * [Output File Overview](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#output-file-overview)  
