@@ -182,8 +182,9 @@ The following files will be created with this pipeline:
  
 Files that are produced by gamma will be new, while all other files will created new, overwriting the old files. Information on the date of the update, changes in databases and program versions will be in the `<sample_id>_updater_log.tsv` file. The first time the pipeline runs this file will be created and any time you run the entry point on this same sample or project folder the file will be updated for a running log of any changes that have been made. 
 
-## Input: `-entry PHOENIX_HYBRID` in versions >=2.2.0  
-***🚨🚧🚧🚨This entry point is under development and will be released in the v2.2.0 release. Stay Tuned***  
+<!---
+## Input: `-entry PHOENIX_HYBRID` in versions >=2.3.0  
+***🚨🚧🚧🚨This entry point is under development and will be released in the v2.3.0 release. Stay Tuned***  
 1.  Pass a csv "sample sheet" that has 4 columns. The first should be the sample name, the second should be the full path to the sample level R1 fastq, the third should be the full path to the sample level R2 fastq and the fourth should be the full path to the sample level long read fastq. 
 ```console
 sample,fastq_1,fastq_2,long_read
@@ -200,8 +201,8 @@ Optional parameters include:
  - --length, which defines the minimum long read length for QC (default --length 1000)
  - --depth, which defines the depth of subsampling long reads based on the sample's estimated genome size (default --depth 50)
 
-## Input: `-entry PHOENIX_LR` in versions >=2.2.0  
-***🚨🚧🚧🚨This entry point is under development and will be released in the v2.2.0 release. Stay Tuned***  
+## Input: `-entry PHOENIX_LR` in versions >=2.3.0  
+***🚨🚧🚧🚨This entry point is under development and will be released in the v2.3.0 release. Stay Tuned***  
 1.  Pass a csv "sample sheet" that has 2 columns. The first should be the sample name, the second should be the full path to the sample level long read fastq. 
 ```console
 sample,long_read
@@ -217,7 +218,9 @@ Optional parameters include:
  - --qscore, which defines the minimum long read qscore for QC (default --qscore 15)
  - --length, which defines the minimum long read length for QC (default --length 1000)
  - --depth, which defines the depth of subsampling long reads based on the sample's estimated genome size (default --depth 50)
+--->
 
+<!---
 ## Input: `-entry CENTAR` in versions >=2.3.0  
 ***🚨🚧🚧🚨This entry point is under development and will be released in the v2.3.0 release. Stay Tuned***  
 
@@ -250,12 +253,12 @@ nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> -entry UPDATE_
 ```
 ### Output options:
 
-* By default, when `--indir` is passed as the input this will be viewed as the project level directory and output will be directed there. However, this can be overridden by also passing `--outdir`, in which case it will be used as the project level output folder. Output will be found at project_folder --> sample_id --> CENTAR  
+* By default, when `--indir` is passed as the input this will be viewed as the project level directory and output will be directed there. However, this can be overridden by also passing `--outdir`, in which case it will be used as the project level output folder. Output will be found at <project_folder>/<sample_id>/CENTAR  
 * If you pass `--input` AND all samples in the samplesheet have the SAME project level directory this is equivalent to running `--indir` on that folder without passing `--outdir`. 
 * If you pass `--input` AND samples in the samplesheet have DIFFERENT project level directories the sample output files will be written to the respective sample directory listed in the samplesheet. Likewise, the summary files will be split by their phx project folder and will be written there. If you want to have all sample CENTAR files and the samples in the same summary files then you will need to provide an `--outdir`. **WARNING: This will overwrite any GRiPHin Summary files (xlsx and tsv) that are already in this folder.**
 
 ![Algorithm flowchart example (4)](https://github.com/user-attachments/assets/f344ce4c-2ff2-4b78-880a-01d4f5c2f5af)
-<!-- <img src="https://github.com/user-attachments/assets/f344ce4c-2ff2-4b78-880a-01d4f5c2f5af" alt="Sample image" width="600" height="800"> -->
+<img src="https://github.com/user-attachments/assets/f344ce4c-2ff2-4b78-880a-01d4f5c2f5af" alt="Sample image" width="600" height="800">
 
 
 The following files will be created with this pipeline:  
@@ -283,8 +286,6 @@ The following files will be created with this pipeline:
  ┣ 📜<project_folder>_GRiPHin_Summary.xlsx  
  ┗ 📜<project_folder>_GRiPHin_Summary.tsv  
  
-Files that are produced by gamma will be new, while all other files will created new, overwriting the old files. Information on the date of the update, changes in databases and program versions will be in the `<sample_id>_updater_log.tsv` file. The first time the pipeline runs this file will be created and any time you run the entry point on this same sample or project folder the file will be updated for a running log of any changes that have been made. 
-
 ## Centar Outputs
 
 <details markdown="1">
@@ -306,6 +307,8 @@ Files that are produced by gamma will be new, while all other files will created
     * `*_ribotype.tsv`:  
 
 </details>
+
+---> 
 
 # Outputs
 
