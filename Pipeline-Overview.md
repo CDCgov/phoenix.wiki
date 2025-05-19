@@ -192,23 +192,23 @@ Alerts are defined as "something to note, but doesn't mean it's a poor-quality a
 
 ## Standard Databases
 
-**We DON'T recommend changing the databases** that come with each phx version because, we typically run into new issues for each database update that require fixes to PHoeNIx's code, which can cause issues for reproduciblity and citation. However, we recognize there might be situations where this might be necessary so we are providing the following documentation for this. Be aware that due to our work load we will not be able to assist with errors related to personal changes to PHoeNIx databases. Additionally, some databases are created by editing downloaded information with internal scripts which, at this time, cannot be provided as CDC specific things like paths are hard coded. 
+**We DON'T recommend changing the databases** that come with each PHoeNIx version because, we typically run into new issues for each database update that require fixes to PHoeNIx's code, which can cause issues for reproducibility and citation. However, we recognize there might be situations where this might be necessary, so we are providing the following documentation for this. Be aware that due to our workload we will not be able to assist with errors related to personal changes to PHoeNIx databases. Additionally, some databases are created by editing downloaded information with internal scripts which have not been generalized yet, i.e. contain hard-coded paths. 
 
-The following databases are updated for each new release if the underlying information is new. In other words, if NCBI updates AMRFinder+ database we will add that information and if not then the file is kept the same.  
+The following databases are updated for each new release if the underlying information is new. In other words, if NCBI updates AMRFinder+ database we will add that information and if not, then the file is kept the same.  
 
 #### bbdukdb  
 
-The [phiX.fasta](https://www.ncbi.nlm.nih.gov/nuccore/9626372) was taken from NCBI and has **Not changed since the original PHX release**   
+The [phiX.fasta](https://www.ncbi.nlm.nih.gov/nuccore/9626372) was taken from NCBI and has **Not changed since the original PHX release**.   
 
 #### zipped_sketch 
 
-All complete Refseq bacteria entries are downloaded in fasta form using the [ncbi datasets tool](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/command-line-tools/download-and-install/) using the command:  
+All complete RefSeq bacteria entries are downloaded in fasta form using the [ncbi datasets tool](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/command-line-tools/download-and-install/) using the command:  
 `datasets download genome taxon bacteria --assembly-level "complete, chromosome" --include genome --annotated --assembly-source RefSeq --exclude-atypical`   
-Before, January 2024 the ncbi_genome_downloader tool was used. Next, to aid in downstream functionality the fastas are unzipped and taxonomy is added to the filenames. Filters are then applied to remove unidentified, unverified, metagenomic, and endosymbionts. Any fastas containing these identifiers are moved to a different folder and are tracked. Lastly, a mash sketch is created using the naming convention `REFSEQ_YYYYMMDD_Bacteria_complete.msh.zx`.  
+Before, January 2024 the ncbi_genome_downloader tool was used. Next, to aid in downstream functionality the fasta files are unzipped and taxonomy is added to the filenames. Filters are then applied to remove unidentified, unverified, metagenomic, and endosymbionts. Any fasta files containing these identifiers are moved to a different folder and are tracked. Lastly, a mash sketch is created using the naming convention `REFSEQ_YYYYMMDD_Bacteria_complete.msh.xz`.  
 
 #### amrfinder_db 
 
-Make sure **The version of AMRFinder Database used is the same as the one used in the AR Curated Database.**  
+Make sure **the version of AMRFinder Database used is the same as the one used in the AR Curated Database.**  
 
 1. Download the necessary database with:  
 `wget -r -p -np -e robots=off https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/<version>/<date_of_release>/`
@@ -239,7 +239,7 @@ for f in AMR_DNA-*; do makeblastdb -in $f -dbtype nucl; done
 
 
 If you rather use `amrfinder_update` to pull the latest database do the following to make it work in PHoeNIx.  
-In this example we are downloading v3.11 the latest release was 20230223.1.  
+In this example we are downloading v3.11 and the latest release was 20230223.1.  
 
 `amrfinder_update -d $PWD/amrfinderdb_v3.11_20230223.1`
 
@@ -258,7 +258,7 @@ After the file is downloaded, it is converted to a TSV and the TaxID is used to 
 
 #### taxa - DEPRECATED as of <= v1.1.1
 
-`taxes_<date_of_creation>.csv`: This database was a manually created quick look-up for the upper taxonomy of known Genera.  Phoenix now uses NCBIs names and nodes files instead, described below.  
+`taxes_<date_of_creation>.csv`: This database was a manually created quick look-up for the upper taxonomy of known genera.  PHoeNIx now uses NCBIs names and nodes files instead, described below.  
 
 #### ardb
 
@@ -278,7 +278,7 @@ The following clean up steps are performed:
   
 #### gamdbpf  
 
-`PF-Replicons_<date_of_creation>.fasta`: The plasmid database used in Phoenix is a slightly modified version of the [PlasmidFinder database](https://bitbucket.org/genomicepidemiology/plasmidfinder_db/src/master/). To allow ease of access, the fasta files which are spread across the many folders are deduplicated since some genes occur in multiple classes and then combined into a single fasta.
+`PF-Replicons_<date_of_creation>.fasta`: The plasmid database used in PHoeNIx is a slightly modified version of the [PlasmidFinder database](https://bitbucket.org/genomicepidemiology/plasmidfinder_db/src/master/). To allow ease of access, the fasta files which are spread across the many folders are deduplicated since some genes occur in multiple classes and then combined into a single fasta.
 
 #### hvgamdb 
  
@@ -312,24 +312,24 @@ These files are downloaded from NCBI and are contained within the [taxonomy dump
 
 #### Toxicity Genes  
 `Cdiff_toxins_srst2_<date_of_creation>.fasta`:  
-This NT fasta database was created manually based on the requests of the Clostridioides difficile Subject Matter Experts. The genes have had slight modifications since initial creation, but has generally stayed static. Genes in this database include tcdA/B/C/R/E, cdtA/B/R, and known non-toxicity genes.No specific script or tools were used to find or create this database.  
+This NT fasta database was created manually based on the requests of the *Clostridioides difficile* Subject Matter Experts. The genes have had slight modifications since initial creation, but has generally stayed static. Genes in this database include tcdA/B/C/R/E, cdtA/B/R, and known non-toxicity genes. No specific script or tools were used to find or create this database.  
 
 #### Known Cdiff plasmid sequences  
 `Cdiff_plasmids_<date_of_creation>.fasta`:  
- Another manually created fasta database of known Clostridioides difficile plasmid sequences from literature searches. No specific script or tools were used to find or create this database.  
+ Another manually created fasta database of known *Clostridioides difficile* plasmid sequences from literature searches. No specific script or tools were used to find or create this database.  
 
 #### Previously linked ST-RTs  
 `CEMB_ST_RT_Crosswalk_<date_of_creation>.fasta`:  
 This look-up file was created based upon our previous work in trying to link STs to RTs. Although incomplete, it does add value to some of the stronger links discovered. <<Add link to publication>>
 
-#### Clostridioides difficile specific AR genes of importance  
-These databases were manually curated by our team as a result of a literature search to identify cdiff specific antimirobial resistance genes. The majority discovered were found to be protein sequence specific and are represented in the *AA* fasta file. One gene was found to exist as only a point mutation and is described in the *NT* fasta
+#### *Clostridioides difficile* specific AR genes of importance  
+These databases were manually curated by our team as a result of a literature search to identify cdiff specific antimirobial resistance genes. The majority discovered were found to be protein sequence specific and are represented in the *AA* fasta file. One gene has a point mutation conferring resistance and is described in the *NT* fasta file.
 
 `centar_ar_db_wt_AA_<date_of_creation>.fasta`:
 `centar_ar_db_wt_NT_<date_of_creation>.fasta`:
 
-#### Clostridioides difficile Diffbase Files  
-These databases were downloaded from the work done by the University of Waterloo (https://diffbase.uwaterloo.ca/). The fasta file consists of protein sequence references for alleles of the tcdA and tcdB toxicity genes. The definitions file provides common designations of Toxinotypes which can be assigned using the pairing of subtypes for tcdA and tcdB.
+#### *Clostridioides difficile* Diffbase Files  
+These databases were downloaded from the work done by the University of Waterloo (https://diffbase.uwaterloo.ca/). The fasta file consists of protein sequence references for alleles of the tcdA and tcdB toxicity genes. The definitions file provides common designations of toxinotypes which can be assigned using the pairing of subtypes for tcdA and tcdB.
 
 `Diffbase_Toxin_AB_<date_of_creation>.fa`:
 `Diffbase_toxinotype_definitions_<date_of_creation>.tsv`:
