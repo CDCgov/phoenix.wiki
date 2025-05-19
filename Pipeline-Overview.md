@@ -274,7 +274,7 @@ The following clean up steps are performed:
 * Genes were set to the correct reading frame
 * Any sequences including premature stop codons (i.e., not at the end of the gene, this also included operons with multiple genes) were removed.
 * Known point mutations are removed, currently consists of only Eat(A)
-* Mark known partial genes, currently only blaSHV-39 and blaSHV-122
+* Delete known partial genes, currently only blaSHV-39 and blaSHV-122
   
 #### gamdbpf  
 
