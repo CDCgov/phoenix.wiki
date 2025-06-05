@@ -1,13 +1,13 @@
 # Quick Start
 
-1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3,<24.01.0`). 
+1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=24.01.0,<25.04.2`). 
 
    There are several options for install if you do not already have it on your system:
 
    * Install into conda environment, which will require a version of Anaconda to be installed on your system.
 
        ```console
-       mamba create -n nextflow -c bioconda nextflow=21.10.6  
+       mamba create -n nextflow -c bioconda nextflow=25.04.2  
        ```
 
       <!---```console
@@ -20,9 +20,7 @@
 
 3. Download kraken database that is required for the kraken2 subworkflow of PHoeNIx.
 
-* For PHoeNIx >=1.1.1 you will need to download the public Standard-8 version kraken2 database created on May 17, 2021 from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). The download link is https://genome-idx.s3.amazonaws.com/kraken/k2_standard_8gb_20210517.tar.gz.
-
-* For PHoeNIx >=2.0.0 you will need to download the public Standard-8 version kraken2 database **created on or after March 14th, 2023** from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). **You CANNOT use an older version of the public kraken databases** on Ben Langmead's github page. We thank @BenLangmead and @jenniferlu717 for taking the time to include an extra file in public kraken databases created after March 14th, 2023 to allow them to work in PHoeNIx!
+For PHoeNIx >=2.0.0 you will need to download the public Standard-8 version kraken2 database **created on or after March 14th, 2023** from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). **You CANNOT use an older version of the public kraken databases** 
 
 4. (optional) If you installed nextflow via a conda environment activate the nextflow environment with:  
 
@@ -33,7 +31,7 @@
 6. Run PHoeNIx on a test sample loaded with the package with a single command:
 
     ```console
-    nextflow run cdcgov/phoenix -r v1.0.0 -profile <singularity/docker/custom>,test -entry PHOENIX --kraken2db $PATH_TO_DB
+    nextflow run cdcgov/phoenix -r v2.1.1 -profile <singularity/docker/custom>,test -entry PHOENIX --kraken2db $PATH_TO_DB
     ```
 
 Note that this command clones (downloads) the repo to `~/.nextflow/assets/cdcgov/phoenix`. See [below](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-phoenix) for how to clone and have the software downloaded to a different location. 
@@ -45,13 +43,13 @@ Note that this command clones (downloads) the repo to `~/.nextflow/assets/cdcgov
 7. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
     ```console
-    nextflow run cdcgov/phoenix -r v1.0.0 -profile <singularity/docker/custom> -entry PHOENIX --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+    nextflow run cdcgov/phoenix -profile <singularity/docker/custom> -entry PHOENIX --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
     ```
 
 # All the Details
 ## Install and Set up Dependencies
 
-### 1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3`). 
+### 1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=25.04.2`). 
 
    There are several options for install if you do not already have it on your system:
 
@@ -70,7 +68,7 @@ Note that this command clones (downloads) the repo to `~/.nextflow/assets/cdcgov
      To install Nextflow run:
 
         ```console
-        mamba create -n nextflow -c conda-forge -c bioconda nextflow=21.10.6  
+        mamba create -n nextflow -c conda-forge -c bioconda nextflow=25.04.2  
         ```
 
      Then you can activate the environment with:  
@@ -105,8 +103,6 @@ Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularit
 
 ### 3. Download Database files for Kraken2
 
-* For PHoeNIx <=1.1.1 you will need to download the public Standard-8 version kraken2 database created on May 17, 2021 from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). The download link is https://genome-idx.s3.amazonaws.com/kraken/k2_standard_8gb_20210517.tar.gz.
-
 * For PHoeNIx >=2.0.0 you will need to download the public Standard-8 version kraken2 database **created on or after March 14th, 2023** from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). **You CANNOT use an older version of the public kraken databases** on Ben Langmead's github page. We thank @BenLangmead and @jenniferlu717 for taking the time to include an extra file in public kraken databases created after March 14th, 2023 to allow them to work in PHoeNIx!
 
 ## Run PHoeNIx  
@@ -120,10 +116,10 @@ To run PHoeNIx there are two options the difference being where you want it inst
    git clone https://github.com/CDCgov/phoenix 
    ```
 
-   If you want to run a particular version then you can download that using the `-b` argument like this:
+   If you want to run a particular version then you can download that using the `-b` argument like this (example with v2.1.1):
 
    ```console
-   git clone -b v1.0.0 https://github.com/CDCgov/phoenix 
+   git clone -b v2.1.1 https://github.com/CDCgov/phoenix 
    ```
 
    Then you can run it (make sure you activate your conda environment first, if that is how nextflow is installed!):
@@ -135,7 +131,7 @@ To run PHoeNIx there are two options the difference being where you want it inst
 2. Alternatively, PHoeNIx run directly (will download to `~/.nextflow/assests/cdcgov/phoenix`):
 
    ```console
-   nextflow run cdcgov/phoenix -r v1.0.0 -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+   nextflow run cdcgov/phoenix -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
    ```  
 
    Running PHoeNIx this way means it will just pull the version specified with `-r` on github to run and it will be installed into `~/.nextflow/assets/cdcgov/phoenix`.
@@ -151,14 +147,39 @@ To test that the pipeline was installed and configured correctly run the followi
    or 
 
    ```console
-   nextflow run cdcgov/phoenix -r v1.0.0 -profile test,<singularity/docker/custom> -entry PHOENIX --kraken2db $PATH_TO_DB
+   nextflow run cdcgov/phoenix -profile test,<singularity/docker/custom> -entry PHOENIX --kraken2db $PATH_TO_DB
    ```
 
 This command will run the pipeline on preloaded data. If all goes well you should see some output that looks like this:
 
 ![run output](https://github.com/cdcgov/phoenix/blob/main/images/Phoenix_run.PNG)
 
-As you can see from the screenshot this takes ~18mins to run 🐢. This is because the test is limited to 2 cpus. If you want to speed it up into 🐇 mode go into [phoenix/conf/test.config](https://github.com/cdcent/phoenix/blob/master/conf/test.config) and increase the `max_cpus` parameter and save the file before running. Notice there are some steps that aren't run in this pipeline, specifically some SPADES_WF stats, these will only run if you have a sample fail SPAdes where contigs are created, but not scaffolds, so the this behavior is normal. 
+As you can see from the screenshot this takes ~18mins to run 🐢. This is because the test is limited to 2 cpus. If you want to speed it up into 🐇 mode go into [phoenix/conf/test.config](https://github.com/cdcgov/phoenix/blob/master/conf/test.config) and increase the `max_cpus` parameter and save the file before running. Notice there are some steps that aren't run in this pipeline, specifically some SPADES_WF stats, these will only run if you have a sample fail SPAdes where contigs are created, but not scaffolds, so the this behaviour is normal. 
 
+# Version notes:
+These are noted differences in phx requirements, params and input, if you must use an old version. BUT PHX has [so many cool new features and improvements in new versions](https://github.com/CDCgov/phoenix/releases) so we always suggest you use the latest stable version found in the main branch!
+
+## Entry points vs profiles
+
+For PHX <v2.1.1:
+
+    ```console
+    nextflow run cdcgov/phoenix -profile <singularity/docker/custom> -entry PHOENIX --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+    ```
+## Dependency versions
+PHX <v2.1.1
+* Use [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3,<24.01.0`).  
+
+* To create conda environment to run  
+       ```console
+       mamba create -n nextflow -c bioconda nextflow=21.10.6  
+       ```
+
+## Nextflow Notation
+* Nextflow's use of `-entry` has been [deprecated since nextflow v24.10.0](https://www.nextflow.io/docs/latest/reference/cli.html). So as of v2.2.0 PHX has transitioned to using profiles so use `-profile singularity,cdcsge,phoenix' rather than '-entry PHOENIX -profile singularity,cdcsge` 
+
+## Kraken2 Database Differences
+* For PHoeNIx >=2.0.0 you will need to download the public Standard-8 version kraken2 database **created on or after March 14th, 2023** from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). **You CANNOT use an older version of the public kraken databases** on Ben Langmead's github page. We thank @BenLangmead and @jenniferlu717 for taking the time to include an extra file in public kraken databases created after March 14th, 2023 to allow them to work in PHoeNIx!
+  * For PHoeNIx >=1.1.1 you will need to download the public Standard-8 version kraken2 database created on May 17, 2021 from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). The download link is https://genome-idx.s3.amazonaws.com/kraken/k2_standard_8gb_20210517.tar.gz.
 
 
