@@ -85,13 +85,13 @@
 12. Assess genome assembly for completeness using [`BUSCO`](https://busco.ezlab.org/). **This step is only run with `-entry CDC_PHOENIX`**
 13. The [mast distance](https://mash.readthedocs.io/en/latest/distances.html) is calculated from a pre-calculated sketch of all complete refseq bacteria created with [`Mash`](https://mash.readthedocs.io/en/latest/sketches.html) and the top 20 best isolate matches based on distances are passed into [`FastANI`](https://github.com/ParBLiSS/FastANI) for increased speed in species ID.
     - Note that because we take the top 20 distances it is possible to get more than 20 isolates passed to FastANI. In other words, if the
- 20th distance has several isolates that are the same distance from the query sequence all those isolates are passed to FastANI. 
-
-14. Calculate the average nucleotide identity (between genomes) using [`FastANI`](https://github.com/ParBLiSS/FastANI) to determine species.
-15. Type multiple loci to characterize isolates of microbial species using [`MLST`](https://github.com/tseemann/mlst)
+ 20th distance has several isolates that are the same distance from the query sequence all those isolates are passed to FastANI.  
+14. If the taxa is determined to be _Shigella_ or _E. coli_, [`ShigaPass`](https://github.com/imanyass/ShigaPass) is run to confirm the taxa is correct. If ShigaPass determines the taxa is different from what FastANI said the ShigaPass call is used as the final taxa call otherwise it stays as FastANI's determination.
+15. Calculate the average nucleotide identity (between genomes) using [`FastANI`](https://github.com/ParBLiSS/FastANI) to determine species.
+16. Type multiple loci to characterize isolates of microbial species using [`MLST`](https://github.com/tseemann/mlst)
     - For PHoeNIx <v2.0.0 the database that is included in the MLST program is used. 
     - For PHoeNIx >=v2.0.0 a "custom" MLST database is used (the same one is used for SRST2). This database is created by pulling organism, scheme and allele information from a static version of PubMLST.org (https://pubmlst.org/static/data/dbases.xml) to make a database in the form expected by SRST2 and the MLST program.  
-16. AR genes and hypervirulence genes are detected using [`GAMMA`](https://github.com/rastanton/GAMMA). We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. Plasmid markers are detected with [`GAMMA-S`](https://github.com/rastanton/GAMMA).
+17. AR genes and hypervirulence genes are detected using [`GAMMA`](https://github.com/rastanton/GAMMA). We have curated an AR gene database that is a combination of three AR gene databases with redundancies removed and gene names standardized. Plasmid markers are detected with [`GAMMA-S`](https://github.com/rastanton/GAMMA).
   - The curated database includes genes from these AR gene databases (for specifics on versions see "database updates" section of [CHANGELOG.md](https://github.com/CDCgov/phoenix/blob/main/CHANGELOG.md)): 
     - [AMRFinderPlus](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/)  
     - [ARG-ANNOT](http://backup.mediterranee-infection.com/arkotheque/client/ihumed/_depot_arko/articles/2041/arg-annot-v4-aa-may2018_doc.fasta) 
@@ -103,10 +103,10 @@
       - [Reference paper](https://pubmed.ncbi.nlm.nih.gov/31584170/)
       - PHoeNIx v1.1.0 includes until 2022-03-30 [commit 9002e72](https://bitbucket.org/genomicepidemiology/plasmidfinder_db/commits/branch/master)    
 
-17. [`PROKKA`](https://github.com/tseemann/prokka) is run on the scaffolds to generated a translated `.faa` file and an annotated `.gff` file, which will be passed to AMRFinder.
-18. [`AMRFinderPlus`](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/) is run and the point mutations are reported in the `Phoenix_Output_Report.tsv`. The translated `.faa` and annotated `.gff` files from PROKKA are passed to AMRFinder as described in the [AMRFinder documentation](https://github.com/ncbi/amr/wiki/Methods#combining-translated-nucleotide-and-protein-hits).
+18. [`PROKKA`](https://github.com/tseemann/prokka) is run on the scaffolds to generated a translated `.faa` file and an annotated `.gff` file, which will be passed to AMRFinder.
+19. [`AMRFinderPlus`](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/) is run and the point mutations are reported in the `Phoenix_Output_Report.tsv`. The translated `.faa` and annotated `.gff` files from PROKKA are passed to AMRFinder as described in the [AMRFinder documentation](https://github.com/ncbi/amr/wiki/Methods#combining-translated-nucleotide-and-protein-hits).
     - The database that is included in PHX v1.1.0 is [2022-08-19.1](https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/3.10/) this matches what is in the [combined database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-using-trimmed-reads).
-19. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the weighted assembled scaffolds using the same database. This additional step allows us to check if any contamination made it into the assembly and this taxa call will be used if FastANI fails.  
+20. In addition to running [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) on the trimmed reads, KRAKEN2 is run on the weighted assembled scaffolds using the same database. This additional step allows us to check if any contamination made it into the assembly and this taxa call will be used if FastANI fails.  
    - [`Kraken2`](https://github.com/DerrickWood/kraken2/wiki/Manual) is also run in its normally on the scaffolds (non-weighted). **This step is only run with `-entry CDC_PHOENIX`**
 
 ## Understanding GRiPHin Summary
