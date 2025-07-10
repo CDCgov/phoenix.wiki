@@ -162,7 +162,7 @@ nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> --pipeline UPD
 
 * By default, when `--indir` is passed as the input this will be viewed as the project level directory and output will be directed there. However, this can be overridden by also passing `--outdir`, in which case it will be used as the project level output folder. 
 * If you pass `--input` AND all samples in the samplesheet have the SAME project level directory this is equivalent to running `--indir` on that folder without passing `--outdir`. 
-* If you pass `--input` AND samples in the samplesheet have DIFFERENT project level directories the sample output files will be written to their respective project and sample directories. 
+* If you pass `--input` AND samples in the samplesheet have DIFFERENT project level directories the sample output files will be written to their respective project and sample directories. **You CAN'T mix samples run with a CDC version (SRST2 and BUSCO run) with regular PHoeNIx samples or you will end up with an error that contains something like `groovyx.gpars.dataflow.operator.PoisonPill@3e367662, ?`**
 
 The following files will be created with this pipeline:  
 
