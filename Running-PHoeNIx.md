@@ -137,7 +137,7 @@ There are two ways to run this entry point.
 1. Pass a directory and all samples in this directory will be updated. This directory needs to have a phx output folder structure and expects that all files from phx output are present. Samples that failed QC in the initial run will be excluded from the update. 
 
 ```console
-nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> --pipeline UPDATE_PHOENIX --indir <path_to_phx_output_folder> --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v2.2.0 -profile <docker/singularity/custom> --pipeline UPDATE_PHOENIX --indir <path_to_phx_output_folder> --kraken2db $PATH_TO_DB
 ```
 
 2. Pass a csv "sample sheet" that has 2 columns. The first should be the sample name, the second should be the full path to the sample level phx output folder. The directory should be a the full path only to the sample output folder like the other phx entry points.
