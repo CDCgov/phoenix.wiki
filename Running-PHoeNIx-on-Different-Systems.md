@@ -1,10 +1,18 @@
 # How do I Adjust CPUs/Memory Usage?
 
-Nextflow uses config files to determine how many CPUs/Memory to give to jobs which are all found in the `conf` folder. The [test profile has it own config](https://github.com/CDCgov/phoenix/blob/main/conf/test.config) that can be edited to speed up the test sample as its just limited to 2 CPUs. 
+### Notes on config files 
 
-PHoeNIx is structured so that each process that is run is "labeled" high, medium or low. See [SPAdes](https://github.com/CDCgov/phoenix/blob/b91e55982d01cbba00beb3c0339f903cbc365f9e/modules/local/spades.nf#L3) as and example. The CPUs/Memory requirements are then determined by the process labels in the [`base.config`](https://github.com/CDCgov/phoenix/blob/b91e55982d01cbba00beb3c0339f903cbc365f9e/conf/base.config#L39) file. Editing the CPUs/Memory in the `base.config` for a label well cause all process with that label to use those resources. 
+Phoenix is written in Nextflow, which has a native [hierarchy](https://www.nextflow.io/docs/latest/config.html#configuration-file) for the order in which it pulls info from config files. Nextflow uses config files to determine how many CPUs/Memory to give to jobs which are all found in the [conf folder](https://github.com/CDCgov/phoenix/tree/main/conf). However, the pipeline also follows [nf-core standards](https://nf-co.re/docs/usage/getting_started/configuration), so settings for memory, CPUs and other resource constrains are found in `conf/base.config` which isn’t part of Nextflow’s hierarchy. PHoeNIx is structured so that each process is "labeled" as high, medium, or low based on its resource requirements, and the corresponding CPU and memory allocations are determined by these labels in the [`base.config`](https://github.com/CDCgov/phoenix/blob/b91e55982d01cbba00beb3c0339f903cbc365f9e/conf/base.config#L39) file. See [SPAdes](https://github.com/CDCgov/phoenix/blob/b91e55982d01cbba00beb3c0339f903cbc365f9e/modules/local/spades.nf#L3) as and example. The [test profile has it own config](https://github.com/CDCgov/phoenix/blob/main/conf/test.config) that can be edited to speed up the test sample as its just limited to 2 CPUs.
 
-If you used `git clone` for your install then simply edit the [`base.config`](https://github.com/CDCgov/phoenix/blob/main/conf/base.config) file and save it in the same place and you are good to go. However, if you used `nextflow run` or are running on nextflow tower the best way to change the number of CPUs/Memory for each process is to create a new config file with labels like the `base.config` and pass it to nextflow with the `-c` command on CLI. 
+### Options for edit resource requirement - Pick one option
+
+1. **The simplest approach** if you have computer with a known RAM cutoff then use the master resource parameters when running phoenix 
+<img width="1020" height="100" alt="image" src="https://github.com/user-attachments/assets/1e3e8e65-2c1a-4520-9944-680792badaad" />
+
+2. Edit the CPUs/Memory in the `base.config` for a label well cause all process with that label to use those resources.  
+3. Create a new config file with your desired differences to the `base.config` and pass it with `-c`. Then those SHOULD be the settings used.    
+
+If you used `git clone` for your install then edit the [`base.config`](https://github.com/CDCgov/phoenix/blob/main/conf/base.config) file and save it in the same place and you are good to go. However, if you used `nextflow run` or are running on nextflow tower the best way to change the number of CPUs/Memory for each process is to create a new config file with labels like the `base.config` and pass it to nextflow with the `-c` command on CLI. 
 
 # Configuration for Running PHoeNIx on a High Performance Computing (HPC) Cluster
 
