@@ -10,9 +10,9 @@
     * [Testing Install](https://github.com/CDCgov/phoenix/wiki/Dependencies-and-Install#testing-install)    
   * [Running PHoeNIx](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx)  
     * [Input Parameters](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input-parameters)  
-    * [Input: --pipeline PHOENIX or --pipeline CDC_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix-or---pipeline-cdc_phoenix)  
-    * [Input: --pipeline SCAFFOLDS or --pipeline CDC_SCAFFOLDS](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-scaffolds-or---pipeline-cdc_scaffolds-in-versions-200)  
-    * [Input: --pipeline SRA or --pipeline CDC_SRA](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-sra-or---pipeline-cdc_sra-in-versions-200) 
+    * [Input: --pipeline PHOENIX or CDC_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix-or---pipeline-cdc_phoenix)  
+    * [Input: --pipeline SCAFFOLDS or CDC_SCAFFOLDS](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-scaffolds-or---pipeline-cdc_scaffolds-in-versions-200)  
+    * [Input: --pipeline SRA or CDC_SRA](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-sra-or---pipeline-cdc_sra-in-versions-200) 
     * [Input: --pipeline UPDATE_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-update_phoenix-in-versions-220)  
     <!---* [Input: --pipeline PHOENIX_HYBRID](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix_hybrid-in-versions-230)--->
     <!---* [Input: --pipeline PHOENIX_LR](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix_lr-in-versions-230) --->
