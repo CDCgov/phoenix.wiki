@@ -155,7 +155,7 @@ SAMPLE_3,/FULL_PATH/PROJECT_DIR/SAMPLE_3
 | `directory`     | Full path to a **project level directory** that has a phoenix style output structure. The entry expects that all phx output files are present. |
 
 ```console
-nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> --pipeline UPDATE_PHOENIX --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v2.2.0 -profile <docker/singularity/custom> --pipeline UPDATE_PHOENIX --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
 ```
 
 ### Output options:
