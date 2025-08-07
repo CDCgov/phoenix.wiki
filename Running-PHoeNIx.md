@@ -17,7 +17,7 @@ nextflow run cdcgov/phoenix -r v2.2.0 --help
 The full PHoeNIx pipeline (`--pipeline PHOENIX` or `--pipeline CDC_PHOENIX`) **only runs on Illumina paired-end reads**. Multiple samples can be run using a `samplesheet.csv` file. However, if you have assmblies made from other pipelines you an use the `--pipeline scaffold` or `--pipeline cdc_scaffold` 
 
 ```console
-nextflow run cdcgov/phoenix -profile <docker/singularity/custom> --pipeline entry PHOENIX --input samplesheet.csv --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -profile <docker/singularity/custom> --pipeline PHOENIX --input samplesheet.csv --kraken2db $PATH_TO_DB
 ```
 
 ### Samplesheet Input
