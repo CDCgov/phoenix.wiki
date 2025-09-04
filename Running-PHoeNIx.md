@@ -585,7 +585,7 @@ The following are an explanation of the files that are output:
 
 PROKKA – ⚡ ♒ Rapid prokaryotic genome annotation – Whole genome annotation is the process of identifying features of interest in a set of genomic DNA sequences, and labelling them with useful information. Prokka is a software tool to annotate bacterial, archaeal and viral genomes quickly and produce standards-compliant output files. For further reading and documentation see [PROKKA Output Details](https://github.com/tseemann/prokka#output-files).  
 
-### BUSCO - only run with `-entry CDC_PHOENIX`
+### BUSCO - only run with `--mode CDC_PHOENIX`
 
 BUSCO output is based on evolutionarily-informed expectations of gene content of near-universal single-copy orthologs, thus the BUSCO metric is complementary to technical metrics like N50.
 
@@ -820,7 +820,7 @@ BBDUK was developed to combine most common data-quality-related trimming, filter
 
 </details>
 
-### srst2 - only run with `-entry CDC_PHOENIX`
+### srst2 - only run with `--mode CDC_PHOENIX`
 
 <details markdown="1">
 <summary>Output files</summary>
