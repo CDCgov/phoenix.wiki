@@ -10,13 +10,13 @@
     * [Testing Install](https://github.com/CDCgov/phoenix/wiki/Dependencies-and-Install#testing-install)    
   * [Running PHoeNIx](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx)  
     * [Input Parameters](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input-parameters)  
-    * [Input: --pipeline PHOENIX or CDC_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix-or---pipeline-cdc_phoenix)  
-    * [Input: --pipeline SCAFFOLDS or CDC_SCAFFOLDS](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-scaffolds-or---pipeline-cdc_scaffolds-in-versions-200)  
-    * [Input: --pipeline SRA or CDC_SRA](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-sra-or---pipeline-cdc_sra-in-versions-200) 
-    * [Input: --pipeline UPDATE_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-update_phoenix-in-versions-220)  
-    <!---* [Input: --pipeline PHOENIX_HYBRID](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix_hybrid-in-versions-230)--->
-    <!---* [Input: --pipeline PHOENIX_LR](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix_lr-in-versions-230) --->
-    <!---* [Input: --pipeline CENTAR](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-centar-in-versions-230)  --->
+    * [Input: --mode PHOENIX or CDC_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix-or---pipeline-cdc_phoenix)  
+    * [Input: --mode SCAFFOLDS or CDC_SCAFFOLDS](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-scaffolds-or---pipeline-cdc_scaffolds-in-versions-200)  
+    * [Input: --mode SRA or CDC_SRA](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-sra-or---pipeline-cdc_sra-in-versions-200) 
+    * [Input: --mode UPDATE_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-update_phoenix-in-versions-220)  
+    <!---* [Input: --mode PHOENIX_HYBRID](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix_hybrid-in-versions-230)--->
+    <!---* [Input: --mode PHOENIX_LR](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix_lr-in-versions-230) --->
+    <!---* [Input: --mode CENTAR](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-centar-in-versions-230)  --->
     * [Outputs](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#outputs)  
       * [File Structure](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#output-file-structure)  
       * [Output File Overview](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#output-file-overview)  
