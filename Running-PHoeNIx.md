@@ -12,12 +12,12 @@ nextflow run cdcgov/phoenix -r v2.2.0 --help
 
 **Note that for PHX v1.0.0 the output argument --outdir CANNOT be a relative path. If you want to put the output in the directory you are in then append $PWD to the directory name like: --outdir $PWD/results. PHX >=1.1.0 allows relative paths for inputs and outputs.** 
 
-## Input: `--pipeline PHOENIX` or `--pipeline CDC_PHOENIX`
+## Input: `--mode PHOENIX` or `--mode CDC_PHOENIX`
 
-The full PHoeNIx pipeline (`--pipeline PHOENIX` or `--pipeline CDC_PHOENIX`) **only runs on Illumina paired-end reads**. Multiple samples can be run using a `samplesheet.csv` file. However, if you have assmblies made from other pipelines you an use the `--pipeline scaffold` or `--pipeline cdc_scaffold` 
+The full PHoeNIx pipeline (`--mode PHOENIX` or `--mode CDC_PHOENIX`) **only runs on Illumina paired-end reads**. Multiple samples can be run using a `samplesheet.csv` file. However, if you have assmblies made from other pipelines you an use the `--mode scaffold` or `--mode cdc_scaffold` 
 
 ```console
-nextflow run cdcgov/phoenix -profile <docker/singularity/custom> --pipeline PHOENIX --input samplesheet.csv --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -profile <docker/singularity/custom> --mode PHOENIX --input samplesheet.csv --kraken2db $PATH_TO_DB
 ```
 
 ### Samplesheet Input
@@ -63,7 +63,7 @@ phoenix/bin/create_samplesheet.sh <directory of fastq files> > samplesheet.csv
 
 You can change the name of the `samplesheet.csv` above to anything you want. 
 
-## Input: `--pipeline SCAFFOLDS` or `--pipeline CDC_SCAFFOLDS` in versions >=2.0.0
+## Input: `--mode SCAFFOLDS` or `--mode CDC_SCAFFOLDS` in versions >=2.0.0
 
 Supports scaffold files from shovill, SPAdes, SKESA and unicycler.
 
@@ -73,13 +73,13 @@ For example:
 
 - If your file names are `<sample_id>.fa.gz` then run
 ```console
-nextflow run cdcgov/phoenix -r v2.2.0 -profile <docker/singularity/custom> --pipeline SCAFFOLDS --input samplesheet.csv --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v2.2.0 -profile <docker/singularity/custom> --mode SCAFFOLDS --input samplesheet.csv --kraken2db $PATH_TO_DB
 ```
 
 - If you want to look through subdirectories for files with the name `<sample_id>.fa.gz` then run 
 
 ```console
-nextflow run cdcgov/phoenix -r v2.2.0 -profile <docker/singularity/custom> --pipeline scaffolds --indir <path_to_dir> --scaffolds_ext "/*.fa.gz" --kraken2db <path_to_db>
+nextflow run cdcgov/phoenix -r v2.2.0 -profile <docker/singularity/custom> --mode scaffolds --indir <path_to_dir> --scaffolds_ext "/*.fa.gz" --kraken2db <path_to_db>
 ```
 
 **NOTE: The pipeline does not allow "renamed" or "filtered" to be in the name of your scaffold files as this will cause file naming duplicates & confuse PHoeNIx.** 😢 
@@ -124,9 +124,9 @@ SRR23709131
 The SRA entry points are different in that you need to use `--input_sra` rather than `--input` to pass the samplesheet. This is because the structure of the samplesheet is quite different and requires different checks. For example:
 
 ```console
-nextflow run cdcgov/phoenix -r v2.0.0 <docker/singularity/custom> --pipeline SRA --input_sra <path_to_samplesheet> --use_sra --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v2.0.0 <docker/singularity/custom> --mode SRA --input_sra <path_to_samplesheet> --use_sra --kraken2db $PATH_TO_DB
 ```
-## Input: `--pipeline UPDATE_PHOENIX` in versions >=2.2.0  
+## Input: `--mode UPDATE_PHOENIX` in versions >=2.2.0  
 
 This pipeline used to update AR gene calls and MLST information for isolates already run through PHX. For example, if you had a novel profile for MLST and its now been updated in the database or you want to see if a new gene in the AR database is in an older sample. Also, for publications this could help standardize samples that were run with different versions of PHoeNIx. The pipeline will create an update_log for each isolate that will be added to if you run this pipeline several times. Our hope is this pipeline will save you time and $$! 
 
@@ -137,7 +137,7 @@ There are two ways to run this entry point.
 1. Pass a directory and all samples in this directory will be updated. This directory needs to have a phx output folder structure and expects that all files from phx output are present. Samples that failed QC in the initial run will be excluded from the update. 
 
 ```console
-nextflow run cdcgov/phoenix -r v2.2.0 -profile <docker/singularity/custom> --pipeline UPDATE_PHOENIX --indir <path_to_phx_output_folder> --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v2.2.0 -profile <docker/singularity/custom> --mode UPDATE_PHOENIX --indir <path_to_phx_output_folder> --kraken2db $PATH_TO_DB
 ```
 
 2. Pass a csv "sample sheet" that has 2 columns. The first should be the sample name, the second should be the full path to the sample level phx output folder. The directory should be a the full path only to the sample output folder like the other phx entry points.
@@ -196,7 +196,7 @@ Date	Phoenix_Version	MLST_DB	GAMMA_DB	AMRFINDERPLUS_DB	Added_GAMMA_AR_genes	Drop
 The first time the pipeline runs this file will be created and any time you run the entry point on this same sample or project folder the file will be updated for a running log of any changes that have been made. 
 
 <!---
-## Input: `--pipeline PHOENIX_HYBRID` in versions >=2.3.0  
+## Input: `--mode PHOENIX_HYBRID` in versions >=2.3.0  
 ***🚨🚧🚧🚨This entry point is under development and will be released in the v2.3.0 release. Stay Tuned***  
 1.  Pass a csv "sample sheet" that has 4 columns. The first should be the sample name, the second should be the full path to the sample level R1 fastq, the third should be the full path to the sample level R2 fastq and the fourth should be the full path to the sample level long read fastq. 
 ```console
@@ -207,7 +207,7 @@ sample3,/fullpath/sample3_R1.fastq.gz,/fullpath/sample3_R2.fastq.gz,/fullpath/sa
 ```
 2. Command to use for PHOENIX_HYBRID
 ```console
-nextflow run cdcgov/phoenix -r ONT -profile <docker/singularity/custom> --pipeline PHOENIX_HYBRID --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r ONT -profile <docker/singularity/custom> --mode PHOENIX_HYBRID --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
 ```
 Optional parameters include:
  - --qscore, which defines the minimum long read qscore for QC (default --qscore 15)
@@ -233,7 +233,7 @@ Optional parameters include:
  - --depth, which defines the depth of subsampling long reads based on the sample's estimated genome size (default --depth 50)
 --->
 
-## Input: `--pipeline CENTAR` in versions >=2.3.0  
+## Input: `--mode CENTAR` in versions >=2.3.0  
 ***🚨🚧🚧🚨This entry point is under development and will be released in the v2.3.0 release. Stay Tuned***  
 
 For species specific pipelines, like `-entry CENTAR`, the expectation is that additional species specific analysis is required after PHX was already run on these samples (either you forgot to add species specific flag i.e. `--centar` or the samples were run with phx <=v2.1.1). 
@@ -243,7 +243,7 @@ There are two ways to run this entry point.
 1. Pass a directory and all samples in this directory will run through CENTAR. Isolates that are not _C. diff_ will be removed from analysis. This directory needs to have a phx output folder structure and expects that all files from phx output are present. Samples that failed QC in the initial run will be excluded from the update. 
 
 ```console
-nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> --pipeline CENTAR --indir <path_to_phx_output_folder> --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> --mode CENTAR --indir <path_to_phx_output_folder> --kraken2db $PATH_TO_DB
 ```
 
 2. Pass a csv "sample sheet" that has 2 columns. The first should be the sample name, the second should be the full path to the sample level phx output folder. The directory should be a the full path only to the sample output folder like the other phx entry points.
@@ -261,7 +261,7 @@ SAMPLE_3,/FULL_PATH/PROJECT_DIR/SAMPLE_3
 | `directory`     | Full path to a **project level directory** that has a phoenix style output structure. The entry expects that all phx output files are present. |
 
 ```console
-nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> --pipeline UPDATE_PHOENIX --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> --mode UPDATE_PHOENIX --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
 ```
 ### Output options:
 
@@ -271,7 +271,7 @@ nextflow run cdcgov/phoenix -r v2.2.0 <docker/singularity/custom> --pipeline UPD
 
 ![Algorithm flowchart example (4)](https://github.com/user-attachments/assets/f344ce4c-2ff2-4b78-880a-01d4f5c2f5af)
 
-The following files will be created with this pipeline:  
+The following files will be created with this PHoeNIx mode:  
 
 📦<project_folder>  
  ┣ 📂<sample_id>    
@@ -493,8 +493,8 @@ The project level output (phx_output is the project folder) of PHoeNIx is struct
  ┗ 📜SRA_Microbe.1.0.xlsx 
 
 This is the file tree for running one sample. 
-- *Designates files that will only be generated when you use the `-entry CDC_PHOENIX` for the pipeline. 
-- ‡Designates steps that are SKIPPED when you use `-entry CDC_SCAFFOLDS` or `-entry SCAFFOLDS`.
+- *Designates files that will only be generated when you use the `--mode CDC_PHOENIX` (`-entry CDC_PHOENIX` <=2.1.1) for the pipeline. 
+- ‡Designates steps that are SKIPPED when you use `--mode CDC_SCAFFOLDS` or `--mode SCAFFOLDS` (`-entry SCAFFOLDS` or `-entry CDC_SCAFFOLDS` <=2.1.1).
 
 ## Output File Overview
 
@@ -504,7 +504,7 @@ The following are an explanation of the files that are output:
 * [AMRFinder](#AMRFinder) - Output of FastANI and Mash dist
 * [assembly](#assembly) - Assembly output from SPADes and filtering/header renaming steps. 
 * [annotation](#annotation) - Annotation output from PROKKA. 
-* [BUSCO](#busco---only-run-with--entry-cdc_phoenix) - Output from BUSCO run on scaffolds summarizing assembly completeness.
+* [BUSCO](#busco---only-run-with-mode-cdc_phoenix) - Output from BUSCO run on scaffolds summarizing assembly completeness.
 * [fastp_trimd](#fastp) - Output of raw reads filtering and stats for trimmed, raw and unpaired reads. 
 * GAMMA
   * [gamma_ar](#gamma) - Output of GAMMA hits from curated AR database
@@ -518,7 +518,7 @@ The following are an explanation of the files that are output:
 * [qc_stats](#qc_stats) - Output of fastqc on trimmed reads, BBDUK log (remove adapters and PhiX reads) and Fastp summary file `_trimmed_read_counts.txt`
 * [quast](#quast) - Assembly QC metrics
 * [raw_stats](#raw_stats)- Summary file of Fastp run `_raw_read_counts.txt`
-* [srst2](#srst2---only-run-with--entry-cdc_phoenix) - Output of from SRST2 after mapping trimmed reads to a curated AR database 
+* [srst2](#srst2---only-run-with-mode-cdc_phoenix) - Output of from SRST2 after mapping trimmed reads to a curated AR database 
 * [Sample Specific Files](#sample-specific-files) - Files that summarize the results for a sample 
 * [Run Specific Files](#run-specific-files) - A file that summarizes multiple samples *A good first place to start*
 * [MultiQC](#multiqc) - Aggregate report describing results and FastQC from the whole pipeline
