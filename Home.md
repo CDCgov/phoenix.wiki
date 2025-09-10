@@ -27,5 +27,6 @@ Credits:
 * Nick Vlachos, MS [@nvlachos](https://github.com/nvlachos)
 * Alyssa Kent, MS, PhD [@Alyssa-Kent](https://github.com/Alyssa-Kent)
 * Thao Masters, PhD [@masters-thao](https://github.com/masters-thao)
-* Peng Qi, PhD [@madgenetics](https://github.com/madgenetics)
+* Peng Qi, PhD [@madgenetics](https://github.com/madgenetics) --> ML/AI workflows and modules
+* Bao, Guanhui Megan (Frank), PhD [@Baofrank](https://github.com/baofrank) --> CLIA workflows and modules
 * Rich Stanton, PhD [@rastanton](https://github.com/rastanton)
