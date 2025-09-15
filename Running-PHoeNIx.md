@@ -1045,3 +1045,20 @@ CENTAR is a Clostridioides difficile species-specific set of tools that generate
 </details>
 
 [Nextflow](https://www.nextflow.io/docs/latest/tracing.html) provides excellent functionality for generating various reports relevant to the running and execution of the pipeline. This will allow you to troubleshoot errors with the running of the pipeline, and also provide you with other information such as launch commands, run times and resource usage.
+
+# Visualizing PHoeNIx Output 
+
+## Rshiny Visualization of Phoenix_Summary.tsv
+
+Big thanks to Dr. Jen Lu ([@jenniferlu717](https://github.com/jenniferlu717)) for developing a Rshiny App to visualize [Phoenix_Summary.tsv](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files). 
+
+You just need to navigate to https://jenniferlu717.shinyapps.io/Phoenix_App/ and drag upload your Phoenix_Summary.tsv file. 
+
+## MultiQC
+
+PHoeNIx utlizies several plugins listed in [multiqc_config.yaml](https://github.com/CDCgov/phoenix/blob/main/assets/multiqc_config.yaml), including fastp, fastqc, bbduk, Quast, Kraken and BUSCO. Once PHoeNIx runs you can open the html in the [multiqc folder](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#multiqc)
+
+
+
+
+ 
