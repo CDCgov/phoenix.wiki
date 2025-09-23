@@ -178,7 +178,7 @@ Warnings are defined as "out of line with what is expected and MAY cause problem
   * &lt;30% unclassified reads/weighted scaffolds   
   * &lt;50% of reads/weighted scaffolds assigned to top genus hit
   * Confirm there is only 1 genera with >25% of assigned reads/weighted scaffolds
-* FastANI identity &lt;95% or FastANI coverage &lt;90%
+* FastANI identity &lt;95% or FastANI coverage &lt;70%
 * BUSCO &lt;97% match
 * SRST2 failed gene detection
 
