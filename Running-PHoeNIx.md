@@ -10,7 +10,14 @@ nextflow run cdcgov/phoenix -r v2.2.0 --help
 
 ![image](https://github.com/user-attachments/assets/e937de0f-d761-4163-b0d6-4bc8b3eace92)
 
-**Note that for PHX v1.0.0 the output argument --outdir CANNOT be a relative path. If you want to put the output in the directory you are in then append $PWD to the directory name like: --outdir $PWD/results. PHX >=1.1.0 allows relative paths for inputs and outputs.** 
+**Note that for PHX v1.0.0 the output argument --outdir CANNOT be a relative path. If you want to put the output in the directory you are in then append $PWD to the directory name like: --outdir $PWD/results. PHX >=1.1.0 allows relative paths for inputs and outputs.**  
+
+
+<h2 align="center">⚠️⚠️ For PHoeNIx >=v2.2.0 -entry has been replace with --mode ⚠️⚠️</h2>
+
+
+
+
 
 ## Input: `--mode PHOENIX` or `--mode CDC_PHOENIX`
 
