@@ -2,8 +2,9 @@
 
 <!-- ![Pipeline Workflow](https://github.com/CDCgov/phoenix/blob/v2.0.0/images/PHX_v2.0.0.PNG)
 ![v2 2 0-with-centar](https://github.com/user-attachments/assets/26a212f2-9c23-451d-8c9b-e3335bc431a7) -->
-![PHX v2 2 0](https://github.com/user-attachments/assets/1420ae85-6386-42c6-b6b8-125fd42c6bdc)
+![PHX v2 2 0](https://github.com/user-attachments/assets/1d248518-9528-4ba7-97ab-71602fd41dd6)
 
+<h2 align="center">⚠️⚠️ PHX v2.1.1 is the Latest Stable version, v2.2.0 will be release by the end of 2025. ⚠️⚠️</h2>
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
