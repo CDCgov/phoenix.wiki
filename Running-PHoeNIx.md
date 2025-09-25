@@ -8,7 +8,7 @@ The following are the possible parameters you can pass to PHoeNIx. You can get t
 nextflow run cdcgov/phoenix -r v2.2.0 --help
 ```
 
-![image](https://github.com/user-attachments/assets/e937de0f-d761-4163-b0d6-4bc8b3eace92)
+![image](https://github.com/user-attachments/assets/a7d9d0c8-aaaa-4f97-bd83-dfe954aa7aa7)
 
 **Note that for PHX v1.0.0 the output argument --outdir CANNOT be a relative path. If you want to put the output in the directory you are in then append $PWD to the directory name like: --outdir $PWD/results. PHX >=1.1.0 allows relative paths for inputs and outputs.**  
 
