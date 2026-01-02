@@ -288,6 +288,7 @@ Note here the orange box is an optional parameter for -entry SCAFFOLDS or CDC_SC
   * estimated_coverage  
   * genome_length  
   * assembly_ratio  
+  * assembly_ratio_stdev  
   * scaffold_count  
   * gc_percent   
   * busco -> if running CDC modes   
