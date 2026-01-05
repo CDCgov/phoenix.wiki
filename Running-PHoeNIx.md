@@ -137,7 +137,7 @@ nextflow run cdcgov/phoenix -r v2.0.0 <docker/singularity/custom> --mode SRA --i
 
 This pipeline used to update AR gene calls and MLST information for isolates already run through PHX. For example, if you had a novel profile for MLST and its now been updated in the database or you want to see if a new gene in the AR database is in an older sample. Also, for publications this could help standardize samples that were run with different versions of PHoeNIx. The pipeline will create an update_log for each isolate that will be added to if you run this pipeline several times. Our hope is this pipeline will save you time and $$! 
 
-![updater](https://github.com/user-attachments/assets/e00a3e22-4d08-490a-bde5-321cd8e34cb4)
+![updater](https://github.com/user-attachments/assets/852a92c6-5224-4786-a7c8-ce9d92197718)  
 
 There are two ways to run this entry point. 
 
