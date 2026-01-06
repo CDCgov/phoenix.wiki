@@ -44,7 +44,7 @@
     * [Running PHoeNIx >=2.1.0 on ICA](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-v210-on-ica)  
     * [Running PHoeNIx <=v1.1.1 on Terra](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-v111-on-terra)  
     * [Running PHoeNIx >=v2.0.0 on Terra](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#running-phoenix-v202-on-terra)  
-    * [Summarizing PHoeNIx Output >=v2.1.0 on Terra](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#summarizing-phoenix-v210-output)  
+    * [Summarizing PHoeNIx Output >=v2.2.0 on Terra](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx-on-Different-Systems/#summarizing-phoenix-v220-output)  
 * [Versioning Control and Reproducibility](https://github.com/CDCgov/phoenix/wiki/Versioning-and-Reproducibility)
 * [Troubleshooting](https://github.com/CDCgov/phoenix/wiki/Troubleshooting)
 * [Guidance](https://github.com/CDCgov/phoenix/wiki/Guidance)
