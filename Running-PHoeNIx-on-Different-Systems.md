@@ -338,7 +338,7 @@ Due to how PHoeNIx is run on Terra, the output files [Phoenix_Summary.tsv](https
 
 2. The previous step should have taken you to the home page for the workflow. Under the "Launch with" section on the right hand side of the page click on the green Terra icon. Follow the steps to import the workflow to your desired workspace the same as you did with PHX. 
 
-3. To use the workflow, first run Phoenix (any mode). Once PHoeNIx has completed successfully, you will find the imported `combine_phoenix_output` workflow by clicking on `Workflows` tab in Terra. Select the version of the pipeline to run in the drop down menu (only >=v2.1.0 available). Next, select the *sample_set* you want to run. Notice we are running a *set* and not an individual sample! 
+3. To use the workflow, first run Phoenix (any mode). Once PHoeNIx has completed successfully, you will find the imported `combine_phoenix_output` workflow by clicking on `Workflows` tab in Terra. Select the version of the pipeline to run in the drop down menu (only >=v2.2.0 available). Next, select the *sample_set* you want to run. Notice we are running a *set* and not an individual sample! 
 
 **Note: this workflow is part of the PHoeNIx GitHub so the version of the `combine_phoenix_output` pipeline needs to match the version of PHoeNIx run on the samples.**
 
