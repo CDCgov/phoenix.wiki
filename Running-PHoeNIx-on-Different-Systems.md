@@ -328,7 +328,7 @@ Note here the orange box is an optional parameter for -entry SCAFFOLDS or CDC_SC
  23. All files in from the phoenix run on a sample are available for download in a zipped file that is found in the `full_results` column. Or you can download a particular file by selecting the column from the "settings" button and then clicking the hyperlink found in that column.  
  24. You will probably also want to have a look at the [`synopsis`](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#sample-specific-files) file that is found in the `synopsis` column, which well explain the [WARNINGS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#warnings) and [ALERTS](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#alerts) for a particular sample. 
 
-## Summarizing PHoeNIx >=v2.1.0 output.
+## Summarizing PHoeNIx >=v2.2.0 output.
 
 Due to how PHoeNIx is run on Terra, the output files [Phoenix_Summary.tsv](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files), [GRiPhin_Summary.tsv](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) and [GRiPHin_Summary.xlsx](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) files only contain one samples information. Ideally, we realize a summary would show all the samples together to easy review like the PHoeNIx CLI version. To do this Terra users can run another workflow, [combine_phoenix_output](https://dockstore.org/workflows/github.com/CDCgov/phoenix/combine_phoenix_output:main?tab=info), to combine all the output for a sample set into one file. 
 
