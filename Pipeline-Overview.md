@@ -295,14 +295,8 @@ The database currently has 105 sequences from the following 5 genes:
 
 #### MLST
 
-`mlst_db_<date_of_creation>.tar.gz`: This MLST database mirrors what is available in pubMLST's public databases, and 
-is created using [Torsten Seemans Updater](https://github.com/tseemann/mlst#updating-the-database). For both MLST tools within PHoeNIx, the output must match this general structure, 'db/pubMLST/species_scheme_name/profile_and_allele_files'. Custom databases can be specified as well, if they match this structure.  
-
-*The script used to create this has recently become unusable to access data submitted to pubMLST after 12/31/2024. A new script is being developed to create this same complete database while adhering to pubMLSTs new API access requirements.  
- 
-To pass a custom, or newer than packaged, mlst database to PHX, use --custom_mlstdb to a zipped file with the following contents (the number of allele files will vary depending on species)  
-
-![mlst_db_structure](https://github.com/user-attachments/assets/59c353ba-c7f6-4ce0-a571-7f04cbe80618)
+`mlst_db_<date_of_creation>.tar.gz`: This MLST database mirrors what is available in pubMLST's and Pasteurs public databases using their API, and then  
+separately the remaining unique schemes from enterobase are downloaded and merged into the folder structure. For both MLST tools within PHoeNIx (MLST and SRST2_MLST), the database must match this general structure 'db/pubMLST/species_scheme_name/profile_and_allele_files'.
 
 #### Names & Nodes
 `names_<date_of_creation>.dmp.gz` and `nodes_<date_of_creation>.dmp.gz`:  
@@ -337,3 +331,5 @@ These databases were downloaded from the work done by the University of Waterloo
 `Diffbase_toxinotype_definitions_<date_of_creation>.tsv`:
 
 
+
+***
