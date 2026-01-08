@@ -4,8 +4,6 @@
 ![v2 2 0-with-centar](https://github.com/user-attachments/assets/26a212f2-9c23-451d-8c9b-e3335bc431a7) -->
 ![PHX v2 2 0](https://github.com/user-attachments/assets/1d248518-9528-4ba7-97ab-71602fd41dd6)
 
-<h2 align="center">⚠️⚠️ PHX v2.1.1 is the Latest Stable version, v2.2.0 will be release by the end of 2025. ⚠️⚠️</h2>
-
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## QC
@@ -205,8 +203,8 @@ The [phiX.fasta](https://www.ncbi.nlm.nih.gov/nuccore/9626372) was taken from NC
 #### zipped_sketch 
 
 All complete RefSeq bacteria entries are downloaded in fasta form using the [ncbi datasets tool](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/command-line-tools/download-and-install/) using the command:  
-`datasets download genome taxon bacteria --assembly-level "complete, chromosome" --include genome --annotated --assembly-source RefSeq --exclude-atypical`   
-Before, January 2024 the ncbi_genome_downloader tool was used. Next, to aid in downstream functionality the fasta files are unzipped and taxonomy is added to the filenames. Filters are then applied to remove unidentified, unverified, metagenomic, and endosymbionts. Any fasta files containing these identifiers are moved to a different folder and are tracked. Lastly, a mash sketch is created using the naming convention `REFSEQ_YYYYMMDD_Bacteria_complete.msh.xz`.  
+'datasets download genome taxon 2 --assembly-level "complete, chromosome" --include genome --annotated --assembly-source RefSeq --exclude-atypical --mag exclude --dehydrated'   
+Before, January 2024 the ncbi_genome_downloader tool was used. Before continuing the download needs to be 'rehydrated' by using 'datasets rehydrate --directory bacteria'. Next, to aid in downstream functionality the fasta files are unzipped and taxonomy is added to the filenames. Filters are then applied to remove unidentified, unverified, metagenomic, and endosymbionts. Any fasta files containing these identifiers are moved to a different folder and are tracked. Lastly, a mash sketch is created using the naming convention `REFSEQ_YYYYMMDD_Bacteria_complete.msh.xz`.  
 
 #### amrfinder_db 
 
