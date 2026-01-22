@@ -74,7 +74,7 @@ You can change the name of the `samplesheet.csv` above to anything you want.
 
 Supports scaffold files from shovill, SPAdes, SKESA and unicycler.
 
-If you already have scaffolds from PHoeNIx or another pipeline and want to run everything in the pipeline post SPAdes you can use `--pipeline SCAFFOLDS` or `--pipeline CDC_SCAFFOLDS` **(for PHX <=v2.1.0 use `-entry` rather than `--pipeline`)**. To do this, you can either pass a samplesheet using `--input` or pass a directory using `--indir` which will search and look for the assemblies in the file directory passed based on the regrex `*.scaffolds.fa.gz`. If you need to change the regrex based on a different directory output structure or file extension use the argument `--scaffolds_ext`. Assemblies must end in '.fa.gz' or '.fasta.gz'.
+If you already have scaffolds from PHoeNIx or another pipeline and want to run everything in the pipeline post SPAdes you can use `--mode SCAFFOLDS` or `--mode CDC_SCAFFOLDS` **(for PHX <=v2.1.0 use `-entry` rather than `--mode`)**. To do this, you can either pass a samplesheet using `--input` or pass a directory using `--indir` which will search and look for the assemblies in the file directory passed based on the regrex `*.scaffolds.fa.gz`. If you need to change the regrex based on a different directory output structure or file extension use the argument `--scaffolds_ext`. Assemblies must end in '.fa.gz' or '.fasta.gz'.
 
 For example:
 
@@ -108,7 +108,7 @@ SAMPLE_3,/FULL_PATH/assembly_3.fa.gz
 | `assembly`     | Full path to a scaffolds fasta file. File has to be gzipped and have the extension ".fasta.gz" or ".fa.gz".                                                             |
 
 
-## Input: `--pipeline SRA` or `--pipeline CDC_SRA` in versions >=2.0.0
+## Input: `--mode SRA` or `--mode CDC_SRA` in versions >=2.0.0
 
 This entry point will do the following for each SRR number in the input file.
 1. Download the raw fastq from the sequence read archive (SRA)
@@ -162,7 +162,7 @@ SAMPLE_3,/FULL_PATH/PROJECT_DIR/SAMPLE_3
 | `directory`     | Full path to a **project level directory** that has a phoenix style output structure. The entry expects that all phx output files are present. |
 
 ```console
-nextflow run cdcgov/phoenix -r v2.2.0 -profile <docker/singularity/custom> --pipeline UPDATE_PHOENIX --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
+nextflow run cdcgov/phoenix -r v2.2.0 -profile <docker/singularity/custom> --mode UPDATE_PHOENIX --input <path_to_samplesheet> --kraken2db $PATH_TO_DB
 ```
 
 ### Output options:
@@ -221,7 +221,7 @@ Optional parameters include:
  - --length, which defines the minimum long read length for QC (default --length 1000)
  - --depth, which defines the depth of subsampling long reads based on the sample's estimated genome size (default --depth 50)
 
-## Input: `--pipeline PHOENIX_LR` in versions >=2.3.0  
+## Input: `--mode PHOENIX_LR` in versions >=2.3.0  
 ***🚨🚧🚧🚨This entry point is under development and will be released in the v2.3.0 release. Stay Tuned***  
 1.  Pass a csv "sample sheet" that has 2 columns. The first should be the sample name, the second should be the full path to the sample level long read fastq. 
 ```console
