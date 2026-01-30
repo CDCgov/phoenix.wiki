@@ -31,7 +31,7 @@ For PHoeNIx >=2.0.0 you will need to download the public Standard-8 version krak
 6. Run PHoeNIx on a test sample loaded with the package with a single command:
 
     ```console
-    nextflow run cdcgov/phoenix -r v2.1.1 -profile <singularity/docker/custom>,test -entry PHOENIX --kraken2db $PATH_TO_DB
+    nextflow run cdcgov/phoenix -r v2.1.1 -profile <singularity/docker/custom>,test --mode PHOENIX --kraken2db $PATH_TO_DB
     ```
 
 Note that this command clones (downloads) the repo to `~/.nextflow/assets/cdcgov/phoenix`. See [below](https://github.com/cdcent/phoenix/wiki/Dependencies-and-Install#install-phoenix) for how to clone and have the software downloaded to a different location. 
@@ -43,7 +43,7 @@ Note that this command clones (downloads) the repo to `~/.nextflow/assets/cdcgov
 7. Start running your own analysis with a [samplesheet](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-input)!
 
     ```console
-    nextflow run cdcgov/phoenix -profile <singularity/docker/custom> -entry PHOENIX --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+    nextflow run cdcgov/phoenix -profile <singularity/docker/custom> --mode PHOENIX --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
     ```
 
 # All the Details
@@ -125,13 +125,13 @@ To run PHoeNIx there are two options the difference being where you want it inst
    Then you can run it (make sure you activate your conda environment first, if that is how nextflow is installed!):
 
    ```console
-   nextflow run $PATH_TO_INSTALL/phoenix/main.nf -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+   nextflow run $PATH_TO_INSTALL/phoenix/main.nf --mode PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
    ```
 
 2. Alternatively, PHoeNIx run directly (will download to `~/.nextflow/assests/cdcgov/phoenix`):
 
    ```console
-   nextflow run cdcgov/phoenix -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+   nextflow run cdcgov/phoenix --mode PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
    ```  
 
    Running PHoeNIx this way means it will just pull the version specified with `-r` on github to run and it will be installed into `~/.nextflow/assets/cdcgov/phoenix`.
@@ -141,13 +141,13 @@ To run PHoeNIx there are two options the difference being where you want it inst
 To test that the pipeline was installed and configured correctly run the following by running either:
 
    ```console
-   nextflow run phoenix/main.nf -profile test,<singularity/docker/custom> -entry PHOENIX --kraken2db $PATH_TO_DB
+   nextflow run phoenix/main.nf -profile test,<singularity/docker/custom> --mode PHOENIX --kraken2db $PATH_TO_DB
    ```
 
    or 
 
    ```console
-   nextflow run cdcgov/phoenix -profile test,<singularity/docker/custom> -entry PHOENIX --kraken2db $PATH_TO_DB
+   nextflow run cdcgov/phoenix -profile test,<singularity/docker/custom> --mode PHOENIX --kraken2db $PATH_TO_DB
    ```
 
 This command will run the pipeline on preloaded data. If all goes well you should see some output that looks like this:
@@ -159,7 +159,7 @@ As you can see from the screenshot this takes ~18mins to run 🐢. This is becau
 # Version notes:
 These are noted differences in phx requirements, params and input, if you must use an old version. BUT PHX has [so many cool new features and improvements in new versions](https://github.com/CDCgov/phoenix/releases) so we always suggest you use the latest stable version found in the main branch!
 
-## Entry points vs profiles
+## Modes vs profiles
 
 For PHX <v2.1.1:
 
@@ -176,7 +176,7 @@ PHX <v2.1.1
        ```
 
 ## Nextflow Notation
-* Nextflow's use of `-entry` has been [deprecated since nextflow v24.10.0](https://www.nextflow.io/docs/latest/reference/cli.html). So as of v2.2.0 PHX has transitioned to using profiles so use `-profile singularity,cdcsge,phoenix' rather than '-entry PHOENIX -profile singularity,cdcsge` 
+* Nextflow's use of `-entry` has been [deprecated since nextflow v24.10.0](https://www.nextflow.io/docs/latest/reference/cli.html). So as of v2.2.0 PHX has transitioned to using the parameter `--mode` so use `--mode PHOENIX' rather than '-entry PHOENIX` 
 
 ## Kraken2 Database Differences
 * For PHoeNIx >=2.0.0 you will need to download the public Standard-8 version kraken2 database **created on or after March 14th, 2023** from [Ben Langmead's github page](https://benlangmead.github.io/aws-indexes/k2). **You CANNOT use an older version of the public kraken databases** on Ben Langmead's github page. We thank @BenLangmead and @jenniferlu717 for taking the time to include an extra file in public kraken databases created after March 14th, 2023 to allow them to work in PHoeNIx!
