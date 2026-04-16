@@ -1,13 +1,15 @@
 # Quick Start
 
-1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=24.01.0,<25.04.2`). 
+1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation)(For PHX `v2.2.1` use `>=v25.10.2`)
+
+<!-- (`>=24.01.0,<25.04.2`). --> 
 
    There are several options for install if you do not already have it on your system:
 
    * Install into conda environment, which will require a version of Anaconda to be installed on your system.
 
        ```console
-       mamba create -n nextflow -c bioconda nextflow=25.04.2  
+       mamba create -n nextflow -c bioconda nextflow=25.10.2  
        ```
 
       <!---```console
@@ -49,7 +51,7 @@ Note that this command clones (downloads) the repo to `~/.nextflow/assets/cdcgov
 # All the Details
 ## Install and Set up Dependencies
 
-### 1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=25.04.2`). 
+### 1. Install [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (For PHX v2.2.1 use `>=v25.10.2`). 
 
    There are several options for install if you do not already have it on your system:
 
@@ -68,7 +70,7 @@ Note that this command clones (downloads) the repo to `~/.nextflow/assets/cdcgov
      To install Nextflow run:
 
         ```console
-        mamba create -n nextflow -c conda-forge -c bioconda nextflow=25.04.2  
+        mamba create -n nextflow -c conda-forge -c bioconda nextflow=25.10.2  
         ```
 
      Then you can activate the environment with:  
@@ -116,10 +118,10 @@ To run PHoeNIx there are two options the difference being where you want it inst
    git clone https://github.com/CDCgov/phoenix 
    ```
 
-   If you want to run a particular version then you can download that using the `-b` argument like this (example with v2.1.1):
+   If you want to run a particular version then you can download that using the `-b` argument like this (example with v2.2.1):
 
    ```console
-   git clone -b v2.1.1 https://github.com/CDCgov/phoenix 
+   git clone -b v2.2.1 https://github.com/CDCgov/phoenix 
    ```
 
    Then you can run it (make sure you activate your conda environment first, if that is how nextflow is installed!):
@@ -167,6 +169,8 @@ For PHX <v2.1.1:
     nextflow run cdcgov/phoenix -profile <singularity/docker/custom> -entry PHOENIX --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
     ```
 ## Dependency versions
+PHX v2.2.1 use Nextflow >=v25.10.2 --> v24.10.5 produced an [error](https://github.com/CDCgov/phoenix/issues)
+
 PHX <v2.1.1
 * Use [`Nextflow`](https://www.nextflow.io/docs/latest/getstarted.html#installation) (`>=21.10.3,<24.01.0`).  
 
