@@ -82,8 +82,7 @@
 
 12. Assess genome assembly for completeness using [`BUSCO`](https://busco.ezlab.org/). **This step is only run with `-entry CDC_PHOENIX`**
 13. The [mast distance](https://mash.readthedocs.io/en/latest/distances.html) is calculated from a pre-calculated sketch of all complete refseq bacteria created with [`Mash`](https://mash.readthedocs.io/en/latest/sketches.html) and the top 20 best isolate matches based on distances are passed into [`FastANI`](https://github.com/ParBLiSS/FastANI) for increased speed in species ID.
-    - Note that because we take the top 20 distances it is possible to get more than 20 isolates passed to FastANI. In other words, if the
- 20th distance has several isolates that are the same distance from the query sequence all those isolates are passed to FastANI.  
+    - Note it is possible to get more than 20 isolates passed to FastANI. If the 20th distance has several isolates that are the same distance from the query sequence all those isolates are passed to FastANI. In other words, the script includes hits only while their distance is less than or equal to the 20th hit’s distance, and only if they also have more than 5 matching k-mers and the script limits matches to not exceeded 40 total matches.  
 14. If the taxa is determined to be _Shigella_ or _E. coli_, [`ShigaPass`](https://github.com/imanyass/ShigaPass) is run to confirm the taxa is correct. If ShigaPass determines the taxa is different from what FastANI said the ShigaPass call is used as the final taxa call otherwise it stays as FastANI's determination.
 15. Calculate the average nucleotide identity (between genomes) using [`FastANI`](https://github.com/ParBLiSS/FastANI) to determine species.
 16. Type multiple loci to characterize isolates of microbial species using [`MLST`](https://github.com/tseemann/mlst)
