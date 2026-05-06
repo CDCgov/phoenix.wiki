@@ -136,6 +136,8 @@ To provide clarity, the columns in the GRiPHin summary that contain a â€œBig 5â€
 * '?' : edge depth is below N or average depth is below X (Default edge_depth = 2, Default average_depth = 5)  
 * '-' : No allele assigned, usually because no alleles achieved >90% coverage  
 
+Note: Currently PHX will break out all combinations of alleles into a list. E.g., if there are 2 rpoB alleles found, say A and B, it would show two full profiles, one with A and one with B. This can lead to large lists in low quality/contaminated samples. Having more than one profile does not indicate contamination alone, but it does raise the concern and the other QC metrics should be more closely reviewed.
+
 ## Pipeline QC Checks
 
 ### Notes on Contamination detection  
