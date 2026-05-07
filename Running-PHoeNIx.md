@@ -133,6 +133,21 @@ The SRA entry points are different in that you need to use `--input_sra` rather 
 ```console
 nextflow run cdcgov/phoenix -r v2.0.0 <docker/singularity/custom> --mode SRA --input_sra <path_to_samplesheet> --use_sra --kraken2db $PATH_TO_DB
 ```
+
+## Input: `--mode combine_griphins` in versions >=2.3.0
+
+This mode will combine all the griphin files in a given samplesheet. The samplesheet has NO HEADER and a strict requirement for there to be one column with each full path to the griphin files you want to combine. **DO NOT HAVE ANY SPACES IN THIS FILE**. For example: 
+
+```console
+/<Full_Path>/<Project_1>_GRiPHin_Summary.xlsx
+/<Full_Path>/<Project_2>_GRiPHin_Summary.xlsx
+/<Full_Path>/<Project_3>_GRiPHin_Summary.xlsx
+```
+
+```console
+nextflow run cdcgov/phoenix -r v2.3.0 -profile <docker/singularity/custom> --mode combine_griphins --input <path_to_samplesheet> --outdir combined_griphins
+```
+
 ## Input: `--mode UPDATE_PHOENIX` in versions >=2.2.0  
 
 This pipeline used to update AR gene calls and MLST information for isolates already run through PHX. For example, if you had a novel profile for MLST and its now been updated in the database or you want to see if a new gene in the AR database is in an older sample. Also, for publications this could help standardize samples that were run with different versions of PHoeNIx. The pipeline will create an update_log for each isolate that will be added to if you run this pipeline several times. Our hope is this pipeline will save you time and $$! 
