@@ -285,19 +285,20 @@ The following clean up steps are performed:
 
 **For PHX >=v2.3.0**
 
-The database was created by XXX 
+`HyperVirulence_<date_of_creation>.fasta`: The 5 hypervirulence genes were extracted from NCBI Klebsiella pneumoniae Refseq genomes using hypervirulence reference sequences from the [GCA_056237995.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_056237995.1/) genome. Resulted hypervirulence sequences were deduplicated and checked for nonsense mutations, start and stop codons. Sequences with internal stop codons, no start or stop codon were excluded. Since these sequences were in silico based, their functionality has not yet been confirmed.
 
-The database currently has XXX sequences from the following 5 genes:
-* rmpA - XX
-* rmpA2 - X
-* peg-334 - XX
-* iroB - XX
-* iucA - XX
+The database has 281 sequences from the following 5 genes:
+* rmpA - 81
+* rmpA2 - 27
+* peg-334 - 39
+* iroB - 63
+* iucA - 71
  
-For PHX <=v2.2.1
-`HyperVirulence_<date_of_creation>.fasta`: The genes in the database were derived from [Identification of Biomarkers for Differentiation of Hypervirulent Klebsiella pneumoniae from Classical K. pneumoniae](https://journals.asm.org/doi/10.1128/JCM.00776-18?url_ver=Z39.88-2003&rfr_id=ori:rid:crossref.org&rfr_dat=cr_pub%20%200pubmed). **Provide more detail on creation and limitations (truncations)**
+**For PHX <=v2.2.1**
 
-The database currently has 105 sequences from the following 5 genes:
+`HyperVirulence_<date_of_creation>.fasta`: The genes in the database were compiled from blast analysis of in silico PCR amplicon using oligoes provided in [Identification of Biomarkers for Differentiation of Hypervirulent Klebsiella pneumoniae from Classical K. pneumoniae](https://journals.asm.org/doi/10.1128/JCM.00776-18?url_ver=Z39.88-2003&rfr_id=ori:rid:crossref.org&rfr_dat=cr_pub%20%200pubmed). These sequences may contain nonsense mutations and have not yet been confirmed for their functionality.
+
+The database has 105 sequences from the following 5 genes:
 * rmpA - 19
 * rmpA2 - 9
 * peg-334 - 16
