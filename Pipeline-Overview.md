@@ -282,8 +282,20 @@ The following clean up steps are performed:
 `PF-Replicons_<date_of_creation>.fasta`: The plasmid database used in PHoeNIx is a slightly modified version of the [PlasmidFinder database](https://bitbucket.org/genomicepidemiology/plasmidfinder_db/src/master/). To allow ease of access, the fasta files which are spread across the many folders are deduplicated since some genes occur in multiple classes and then combined into a single fasta.
 
 #### hvgamdb 
+
+**For PHX >=v2.3.0**
+
+The database was created by XXX 
+
+The database currently has XXX sequences from the following 5 genes:
+* rmpA - XX
+* rmpA2 - X
+* peg-334 - XX
+* iroB - XX
+* iucA - XX
  
-`HyperVirulence_<date_of_creation>.fasta`: The genes in the database were derived from [Identification of Biomarkers for Differentiation of Hypervirulent Klebsiella pneumoniae from Classical K. pneumoniae](https://journals.asm.org/doi/10.1128/JCM.00776-18?url_ver=Z39.88-2003&rfr_id=ori:rid:crossref.org&rfr_dat=cr_pub%20%200pubmed).
+For PHX <=v2.2.1
+`HyperVirulence_<date_of_creation>.fasta`: The genes in the database were derived from [Identification of Biomarkers for Differentiation of Hypervirulent Klebsiella pneumoniae from Classical K. pneumoniae](https://journals.asm.org/doi/10.1128/JCM.00776-18?url_ver=Z39.88-2003&rfr_id=ori:rid:crossref.org&rfr_dat=cr_pub%20%200pubmed). **Provide more detail on creation and limitations (truncations)**
 
 The database currently has 105 sequences from the following 5 genes:
 * rmpA - 19
