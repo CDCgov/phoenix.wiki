@@ -13,6 +13,7 @@
     * [Input: --mode PHOENIX or CDC_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix-or---pipeline-cdc_phoenix)  
     * [Input: --mode SCAFFOLDS or CDC_SCAFFOLDS](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-scaffolds-or---pipeline-cdc_scaffolds-in-versions-200)  
     * [Input: --mode SRA or CDC_SRA](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-sra-or---pipeline-cdc_sra-in-versions-200) 
+    * [Input: --mode COMBINE_GRIPHINS](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---mode-combine_griphins-in-versions-230)
     * [Input: --mode UPDATE_PHOENIX](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---mode-update_phoenix-in-versions-220)  
     <!---* [Input: --mode PHOENIX_HYBRID](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix_hybrid-in-versions-230)--->
     <!---* [Input: --mode PHOENIX_LR](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#input---pipeline-phoenix_lr-in-versions-230) --->
