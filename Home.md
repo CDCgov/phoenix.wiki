@@ -23,7 +23,7 @@ This pipeline was developed in the [Division of Healthcare Quality Promotion (DH
 We highly encourage collaboration and welcome feedback on CDC’s PHoeNix pipeline. However, if you choose to fork the PHoeNix pipeline, you are assuming responsibility for that new fork. The DHQP Clinical and Environmental Microbiology Branch does not guarantee the performance or results of any pipelines or scripts that have been forked or copied from this repo.  
 
 Credits: 
-* Jill Hagey, MS, PhD [@jvhagey](jvhagey.github.io)
+* Jill V. Hagey, MS, PhD [@jvhagey](jvhagey.github.io)
 * Nick Vlachos, MS [@nvlachos](https://github.com/nvlachos)
 * Alyssa Kent, MS, PhD [@Alyssa-Kent](https://github.com/Alyssa-Kent)
 * Thao Masters, PhD [@masters-thao](https://github.com/masters-thao)
