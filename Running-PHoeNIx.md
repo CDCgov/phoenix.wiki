@@ -236,8 +236,8 @@ Optional parameters include:
  - --length, which defines the minimum long read length for QC (default --length 1000)
  - --depth, which defines the depth of subsampling long reads based on the sample's estimated genome size (default --depth 50)
 
-## Input: `--mode PHOENIX_LR` in versions >=2.3.0  
-***🚨🚧🚧🚨This entry point is under development and will be released in the v2.3.0 release. Stay Tuned***  
+## Input: `--mode PHOENIX_LR` in versions >=2.4.0  
+***🚨🚧🚧🚨This entry point is under development and will be released in the v2.4.0 release. Stay Tuned***  
 1.  Pass a csv "sample sheet" that has 2 columns. The first should be the sample name, the second should be the full path to the sample level long read fastq. 
 ```console
 sample,long_read
@@ -255,8 +255,8 @@ Optional parameters include:
  - --depth, which defines the depth of subsampling long reads based on the sample's estimated genome size (default --depth 50)
 --->
 
-## Input: `--mode CENTAR` in versions >=2.3.0  
-***🚨🚧🚧🚨This entry point is under development and will be released in the v2.3.0 release. Stay Tuned***  
+## Input: `--mode CENTAR` in versions >=2.4.0  
+***🚨🚧🚧🚨This entry point is under development and will be released in the v2.4.0 release. Stay Tuned***  
 
 For species specific pipelines, like `-mode CENTAR`, the expectation is that additional species specific analysis is required after PHX was already run on these samples (either you forgot to add species specific flag i.e. `--centar` or the samples were run with phx <=v2.1.1). 
 
