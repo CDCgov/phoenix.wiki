@@ -218,8 +218,8 @@ Date	Phoenix_Version	MLST_DB	GAMMA_DB	AMRFINDERPLUS_DB	Added_GAMMA_AR_genes	Drop
 The first time the pipeline runs this file will be created and any time you run the entry point on this same sample or project folder the file will be updated for a running log of any changes that have been made. 
 
 <!---
-## Input: `--mode PHOENIX_HYBRID` in versions >=2.3.0  
-***🚨🚧🚧🚨This entry point is under development and will be released in the v2.3.0 release. Stay Tuned***  
+## Input: `--mode PHOENIX_HYBRID` in versions >2.4.0  
+***🚨🚧🚧🚨This entry point is under development and will be released in the v2.4.0 release. Stay Tuned***  
 1.  Pass a csv "sample sheet" that has 4 columns. The first should be the sample name, the second should be the full path to the sample level R1 fastq, the third should be the full path to the sample level R2 fastq and the fourth should be the full path to the sample level long read fastq. 
 ```console
 sample,fastq_1,fastq_2,long_read
